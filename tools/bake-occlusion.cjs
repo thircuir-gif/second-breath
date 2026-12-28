@@ -88,5 +88,5 @@ for(let [id,m] of Object.entries(scans)){
  console.log(id,values.length,'median / 90th / 99th percentile',...[.5,.9,.99].map(p=>order[Math.floor(values.length*p)]));
  baked[id]=values.toString('base64');
 }
-assert.equal(Object.keys(baked).length,15);
+assert.equal(Object.keys(baked).length,16);
 fs.writeFileSync('scans/occlusion.js','// Derived from the accompanying scans. See README.md for individual credits and terms.\nwindow.SCAN_OCCLUSION='+JSON.stringify(baked,null,1)+';\n');

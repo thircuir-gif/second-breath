@@ -14,7 +14,7 @@ for(const [NU,NV] of [[80,52],[112,68]]){
   const {makeGlass,shapeGlass,updateGlassWall,glassSeedUnit}=Function('THREE','NU','NV',
     section('const clamp=', 'const rgb=')+section('function rng(seed)', '/* ───── noise')+
     section('const lerpPts=', 'function glassMaterial(')+
-    'const col3=c=>new THREE.Color(...c),glassTints=()=>({}),glassMaterial=()=>new THREE.MeshPhysicalMaterial();'+
+    'const col3=c=>new THREE.Color(...c),glassTints=col=>({top:col.deep,low:col.low}),glassMaterial=()=>new THREE.MeshPhysicalMaterial();'+
     section('function makeGlass(', '// Use the deformed foot')+
     ';return {makeGlass,shapeGlass,updateGlassWall,glassSeedUnit}')(THREE,NU,NV);
   const cols=NU+1;
@@ -30,6 +30,20 @@ for(const [NU,NV] of [[80,52],[112,68]]){
       assert.equal(m.geometry.drawRange.start,6*NU*rows[0]);
       for(let u=0;u<NU;u++)assert(vec(at.position,u).distanceTo(vec(m.geometry.attributes.position,rows[0]*cols+u))<1e-6);
       assert(vec(at.position,0).length()>.1);
+      assert.equal(cavity.material,m.material,'Open bowls must tint the visible inner wall');
+      if(seeds){
+        const source=m.geometry.attributes;
+        assert.equal(at.color.count,at.position.count);
+        assert.equal(at.wallRatio.count,at.position.count);
+        for(let u=0;u<=NU;u++){
+          const lip=rows[0]*cols+u;
+          assert(vec(at.color,u).distanceTo(vec(source.color,lip))<1e-6);
+          assert.equal(at.wallRatio.getX(u),source.wallRatio.getX(lip));
+          assert.equal(at.uv.getX(u),source.uv.getX(lip));
+          assert(at.color.getX(u)>at.color.getZ(u),'Recipe must tint the inside as well as the outside');
+          assert(at.color.getX(cols+u)>at.color.getZ(cols+u),'Rolled lip must retain the recipe');
+        }
+      }
     }
     for(let j=0;j<rows.length;j++)assert(vec(at.position,j*cols).distanceTo(vec(at.position,j*cols+NU))<1e-6);
     const j=Math.floor(.53*rows.length),a=vec(at.position,j*cols),n=vec(at.normal,j*cols);
@@ -75,8 +89,13 @@ for(const [NU,NV] of [[80,52],[112,68]]){
     const thin=gap(0);
     updateGlassWall(m,1,1.8,0);const heavy=gap(0);assert(heavy>thin*1.35);
     const sectors=Array.from({length:48},(_,i)=>i%3===1?.17*Math.cos(i*Math.PI/24):0);
-    shapeGlass(m.geometry,kind,{R:1,rimW:.58,phase:0,sectors});
+    shapeGlass(m.geometry,kind,{R:1,rimW:.58,phase:0,sectors,top:[120,44,20],low:[235,120,50]});
     updateGlassWall(m,1,1,0);assert(gap(0)>gap(NU/2)*1.2);
+    if(kind==='bowl'){
+      assert.equal(g.attributes.wallRatio.getX(j*cols),m.geometry.attributes.wallRatio.getX(rows[j]*cols));
+      assert(g.attributes.wallRatio.getX(j*cols)>g.attributes.wallRatio.getX(j*cols+NU/2));
+      assert(g.attributes.color.getX(j*cols)<g.attributes.color.getX(j*cols+NU/2));
+    }
     const bubble=m.userData.seeds.geometry.attributes.position;
     const before=vec(bubble,0);
     const args={R:.65,rimW:.58,phase:1.19,tn:1.18,sectors,seed:3,lump:.2,sag:.14};

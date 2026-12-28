@@ -7,6 +7,49 @@
 
 Start with **Hermanubis**. A single ruby head against pale marble exposes the quality of the glass, the seam and the player’s touch. Then try **Child with a dog** to check an opaque supporting bowl, and **The Cosmic Buddha** to see whether head, hands and base read as one intervention.
 
+## Eighth pass · Inside the rim
+
+The inner wall of an open vessel now carries the glass recipe and local wall thickness around the rolled lip. This replaces the white highlight layer that let the gallery show through untinted. Closed spheres retain their internal reflections. Compare the Cosmic Buddha’s amber rim in profile and from above, then try a cobalt base.
+
+The title has four actions. All sixteen works are available through the gallery. The browser check covered the amber and cobalt interiors, and the shell tests check colour continuity at both lathe resolutions.
+
+## Seventh pass · The Stargazer
+
+The Stargazer appears as sculpture 16 in the regular gallery. The other 15 retain their order and identifiers. Practising from the gallery returns to the selected object.
+
+The revised glassblower has a tapered shirt, a straighter posture and softer shading on the cheeks. The figure is a procedural interpretation. No reference portraits are embedded.
+
+The [Cleveland Museum of Art’s open-access views of 1993.165](https://www.clevelandart.org/art/1993.165) informed the new model. The face turns skyward before the neck breaks. Blow a small cobalt and opal sphere, then compare the resulting profile with an oversized one. Does either still seem to look up?
+
+The automated checks cover reaching the sixteenth sculpture through the gallery in both languages. The browser review included the face and stance in the hot shop, the neck joint and the title at 375 × 667. The integration tests exercise all 16 reveals and 32 glass placements, language changes, practice return, hot-shop contacts and retries. A separate simulated save test retained 15 existing records. A physical phone and an artist review are still outstanding.
+
+## Sixth pass · The figure in the hot shop
+
+Start **Practice** and press **V**. Hold **Space** for a breath, release it and watch the chest settle as the weight returns to the heels. Switch back to the wide view, then hold **G** to see the glass cross the yoke. The warm streaks on the forearm and the shadows under the sleeve should move as the pipe turns.
+
+The figure has a fuller torso, sloping shoulders and a more relaxed standing posture. Separate deformations lift the rib cage and round the upper back, leaving the shirt hem close to the hips. The print follows the cotton. The trousers have a diagonal weave and folds across the knees and cuffs. The hands curl around a clear bore for the shaft.
+
+Look for chips at the furnace mouth, soot above it, the edge of the rolled steel table and wear along the timber bench. Daylight casts a second set of shadows across the room. The textures are generated locally at startup. The figure is an interpretation, with hand-shaped contours and procedural movement. Cloth folds respond to the pose without simulating fabric collisions.
+
+The studio tests check material maps, the movement of the chest and hem, and clearance inside the hands. The movement tests still cover the pipe, lips, yoke and stance at three update rates. Physical phone performance remains unmeasured.
+
+## Fifth pass · The yoke
+
+Hold **G** in Practice and keep turning. Watch the glass clear the two bearings, then the shaft settle on them and slide through. Release **G** to withdraw. Try it again with a larger bubble and reverse halfway. The glass should clear the stand each time.
+
+The stand is fixed to the floor. The animation calculates the pipe angle and height from the bearings and raises the tip according to the size and sag of the glass. Gathering now begins once the pipe rests on the yoke and its tip reaches the furnace. The game still uses one furnace for gathering and reheating. This is a guided movement with geometric contact. It does not model bearing forces.
+
+## Fourth pass · The body at the bench
+
+In **Practice**, switch to **Side view** with the button or **V**. Try a sustained breath, let the pipe settle, then try two short breaths close together. Watch the mouth, the turn of the wrists and the light on the glass. Hold **G**, then **M**, and follow the feet as the work moves between stations.
+
+- The fingers curl around the pipe. Continuous surfaces follow the elbows and knees. The shoulders rise before the lips seal, and the cheeks respond to simulated air pressure.
+- The workshop combines cool light from above with radiant heat from the furnace mouth. The marver and furnace have distinct surface wear. A separate light follows the gather.
+- The gather moves to the selected pile of crushed glass. Reheating and rolling start near the furnace mouth and steel respectively. A quick release can interrupt the journey. Giving the animation time to arrive changes how long the player needs to hold the controls.
+- The rig is procedural. Fast reversals can still stretch a reach slightly. The movement was not captured from the artist. A useful next reference would be one uninterrupted side view of a complete working cycle from pickup to release.
+
+The studio test checks both grips against the shaft, lip contact at full seal, foot support, projection and travel at 20, 60 and 120 frames per second. It also covers the exchange for jacks, both rows of frit and all five practice steps. The WebGL scene was inspected in a desktop browser, including a phone-sized frame. Actual mobile hardware performance remains untested.
+
 ## Third pass · Look at the join
 
 The reveal and catalogue card keep the line of the maker’s breath. The end screen no longer counts or times puffs. Earlier saves play their original trace. New saves retain only the samples.
@@ -33,7 +76,7 @@ Start with Hermanubis and make two ruby heads. Keep the pipe turning on the firs
 | Exhibition · 12, 39 | Preview the latest piece, the previous display and the best score when distinct. An explicit choice changes the display. Technical records and notebook discoveries remain intact. | Only the exhibit and technical record persist. Choose before leaving the reveal. |
 | Offline playtest · 46 | One HTML file contains the renderer and all 15 scans. Author credits and scan notices travel with it. | Requires WebGL. Uses system fonts. A kiosk reset and an approved-work archive remain open. |
 
-The build is for private review on `studio/glass-realism`. No feedback from Qi Zhuo is recorded for this pass. The next test is whether a player can point to the shoulder formed during a pause before seeing either score.
+The development branch is `studio/glass-realism`. No feedback from Qi Zhuo is recorded for this pass. The next test is whether a player can point to the shoulder formed during a pause before seeing either score.
 
 ## First pass
 
@@ -107,7 +150,7 @@ The numbered proposals are retained for reference. The pass notes record the wor
 42. Offer a clean still, a detail of the join and a short turntable clip. Render exports at a chosen resolution independently of screen size.
 43. With the artist’s permission, pair one game result with a specific *Bubble Game* work. Label the original, the museum scan, the fictional break and the player’s intervention clearly.
 44. Review English and Simplified Chinese together with a glassworker. Check tool names, short prompts, failure explanations and the tone of the curator.
-45. Load the first antique before the other fourteen. Recover from a missing scan or dropped connection without losing the current piece.
+45. Load the first antique before the other fifteen. Recover from a missing scan or dropped connection without losing the current piece.
 46. Package an offline exhibition build with local fonts and dependencies. Add a visitor reset, an idle attract loop and a separate archive for approved results.
 47. Test small phones, large projections, headphones, noisy galleries, keyboard-only play, reduced motion and colour-independent cues. Keep the simulation timing consistent.
 48. Add save export, import and migration checks. Verify each scan’s existing credits and permitted uses before changing the distribution of the game or any captured footage.
@@ -125,7 +168,7 @@ The numbered proposals are retained for reference. The pass notes record the wor
 
 ## Test notes
 
-Run `node tests/breath.cjs` at the repository root. The checks cover 29 parts across 15 antiques, three gather masses and four update rates, plus the five training steps, heat exchange, old save parameters and rim targets. These are deterministic code tests. The game still needs a visual pass on the target hardware and a session with a glassblower. No live release is implied by this branch.
+Run `node tests/breath.cjs` at the repository root. The checks cover 30 parts across 16 sculptures, three gather masses and four update rates, plus the five training steps, heat exchange, old save parameters and rim targets. These are deterministic code tests. The game still needs a visual pass on the target hardware and a session with a glassblower. No live release is implied by this branch.
 
 
 Run `node tests/local-glass.cjs` to compare heating, steel contact, movement and saved geometry at both mesh resolutions. In one scripted trial the radial spread fell from 16.0% to 7.2% after a second of rolling. These numbers describe this model only. Run `node tests/gallery.cjs` to check both languages, earlier saves, ties, previews and exhibit selection.
