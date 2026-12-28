@@ -7,6 +7,21 @@
 
 Start with **Hermanubis**. A single ruby head against pale marble exposes the quality of the glass, the seam and the player’s touch. Then try **Child with a dog** to check an opaque supporting bowl, and **The Cosmic Buddha** to see whether head, hands and base read as one intervention.
 
+## Third pass · Look at the join
+
+The reveal and catalogue card keep the line of the maker’s breath. The end screen no longer counts or times puffs. Earlier saves play their original trace. New saves retain only the samples.
+
+Choose **Inspect glass** after the reveal. Drag or use the left and right arrow keys to turn the sculpture. **Next detail** moves to the other glass parts. **Full sculpture** or Escape returns to the original view. Try the Kneeling Winged Monster in profile, the rolled lip under Child with a dog and both hands of The Cosmic Buddha.
+
+| Area | Implemented | Limits |
+| --- | --- | --- |
+| Hollow glass · 13, 14, 17 | A second surface follows the worked profile and local thickness. Bowls open through a rolled rim. A few stretched inclusions sit between the two surfaces and move with the material. | Refraction uses Three.js screen-space transmission. The inner reflections and small inclusions are approximations. |
+| Hot glass · 1, 2, 3 | Expansion of the gather drives an estimated air cavity. The glow varies with temperature and the length of hot glass along a viewing ray. Long highlights cross the turning surface. | The optical calculation assumes a spherical shell. The underlying timing and failure thresholds are unchanged. |
+| Stone and contact · 21, 22, 24 | Visibility from 128 directions is baked into the 553,824 vertices of the existing scans. Contact shading follows the glass at the head, wrists and base. The actual lowest point of each bowl rests on the plinth. The Monster uses the neck depth from its scan. | Contact shadows use approximate volumes. No new scans or invented surface markings were added. |
+| Detail · 42 | The close view tracks the selected join as the piece turns. The reveal stops its automatic turn so the player can study it. | A catalogue card uses the full view. |
+
+The automated check loads all 15 scans and inspects 31 glass parts from four angles at two viewport sizes. It checks camera placement, both languages, the plinth height and older traces. Run `node tests/shell.cjs` with Three.js 0.160.0 to check the inner surfaces and entrained bubbles. The studio check substitutes WebGL draw calls. The shaders were compiled and linked offline. Browser preview timed out. The first question on hardware is whether the seam still reads at a grazing angle in clear and opal glass.
+
 ## Second pass · The mark of a pause
 
 Start with Hermanubis and make two ruby heads. Keep the pipe turning on the first. On the second, pause briefly while blowing and then resume turning. Look for the heavier shoulder as the piece cools. On the second reveal, switch between **Latest** and **Previous display**. Choose **Exhibit this** on the one you want to keep.
@@ -35,7 +50,7 @@ These are working changes to test. The original game remains on main.
 
 ## Original improvement list
 
-The numbered proposals are retained for reference. The second-pass table records the work done against them. The game's museum accident is fictional. Decisions about Qi Zhuo’s practice and the presentation of his work belong in a conversation with him.
+The numbered proposals are retained for reference. The pass notes record the work done against them. The game's museum accident is fictional. Decisions about Qi Zhuo’s practice and the presentation of his work belong in a conversation with him.
 
 ### First priority · Let the player see what their hands did
 
@@ -54,11 +69,11 @@ The numbered proposals are retained for reference. The second-pass table records
 
 ### Second priority · Make close-ups worth looking at
 
-13. Build an inner surface with a real opening, a lip and a visible transition into the thick base. The current inner highlight is a scaled copy.
+13. Build an inner surface with a real opening, a lip and a visible transition into the thick base. The first version used a scaled copy for the inner highlight.
 14. Distort the stone visible through the bubble. Test lettering, facial features and a straight plinth edge behind clear glass.
 15. Move the pool of refracted light when the light or the glass moves. Let thick coloured regions tint the table.
 16. Attach striations to points in the material. Let a short turn followed by a long pull stretch one streak into a recognisable line.
-17. Trap small air bubbles in the wall and elongate them along the direction of work. The existing seed pattern repeats between pieces.
+17. Trap small air bubbles in the wall and elongate them along the direction of work. The first version repeated one seed pattern.
 18. Let players roll one side through coloured frit. Preserve islands of colour, clear windows and trails as the glass expands.
 19. Separate colour concentration from opacity. Three non-opal scoops currently push the recipe towards opacity. Offer deep transparent colour as a separate possibility.
 20. Give opal, sandblasted and clear glass different responses to edge light. Check whether the three remain legible in greyscale.

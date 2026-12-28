@@ -17,10 +17,10 @@ html=html.replace(/<script src="([^"]+)"><\/script>/g,(_,url)=>{
   new vm.Script(source,{filename:file});
   return "<script>\n"+source+"\n</script>";
 });
-assert.equal(entries.size,16);
+assert.equal(entries.size,17);
 assert(!/<script src|<link .*fonts\.google/i.test(html));
 const credits=[read('LICENSE'),read(path.join(three,'LICENSE')),read("README.md").split("## Credits and licences")[1]].join("\n\n");
 assert(credits.includes("CC BY-NC-SA"));
 html+="\n<!--\n"+credits.replaceAll("--","–")+"\n-->\n";
 fs.writeFileSync(out,html,{flag:'wx'});
-console.log("Packed all 15 scans, renderer and licence notices.",fs.statSync(out).size,"bytes");
+console.log("Packed all 15 scans, occlusion, renderer and licence notices.",fs.statSync(out).size,"bytes");
