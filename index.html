@@ -79,6 +79,21 @@ html[lang^=zh] #title h1{letter-spacing:.02em;line-height:1.1}
 #card .small{font-size:13px;color:var(--gallery-mute)}
 #bNote{position:relative}#bNote.new::after{content:'';position:absolute;right:0;top:3px;width:6px;height:6px;border-radius:50%;background:var(--heat)}
 #air{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 74% at 52% 42%,rgba(28,33,40,0) 34%,rgba(28,33,40,.2) 100%);transition:opacity .8s}body.shop #air{opacity:0}
+/* Keep the reveal comparison in the same visual register as the notebook links. */
+#acts .takes{align-items:center;gap:clamp(7px,2vw,18px);max-width:100%;flex-wrap:wrap}
+#acts .takes button{min-height:34px;font-size:14px;white-space:nowrap}
+#acts .takes button[aria-pressed=true]{font-weight:700;text-decoration:none}
+#acts .takes .exhibit{border-left:1px solid #999;padding-left:12px;color:var(--seal)}
+#acts .takes .exhibit[aria-disabled=true]{text-decoration:none;cursor:default}
+@media (max-width:520px),(max-height:550px){
+  #panel:has(.takes){gap:4px}
+  #panel:has(.takes) #say{font-size:13px}
+  #panel:has(.takes) #acts{gap:4px}
+  #acts:has(.takes) .btn{padding:8px 7px;font-size:13px}
+  #acts .takes button{font-size:13px;min-height:38px;padding:5px 1px}
+  #acts .takes .exhibit{padding-left:7px}
+}
+@media (max-width:365px){#acts .takes{gap:4px}#acts .takes button{font-size:12px}}
 </style>
 
 <canvas id="gl" aria-label="Glassblowing game"></canvas>
@@ -362,6 +377,7 @@ const ZH={
 "<em>In the annealer.</em> Held near 480 °C, then cooled for twelve hours so the stress leaves the glass.":"<em>退火炉中。</em>保持在约 480 °C,再缓慢冷却十二小时,让应力从玻璃中释放。",
 "<em>One down.</em>":"<em>完成一件。</em>",
 /* verdicts */
+"Latest":"本次","Previous display":"上次展出","Top score":"最高分","On display":"展出中","Exhibit this":"展出这件","Compare versions":"比较作品","Best result":"最佳成绩","Every slip left a mark.":"每一次失手都留下了印记。",
 "A happy accident: ":"美丽的意外:","Slumped":"塌","It leans the way the heat left it.":"热量离开的方向,就是它倾斜的方向。","Restless":"不安","Every hesitation of the turning stayed in the wall.":"转动时的每一次犹豫,都留在了壁上。","Too much breath":"气太多","It is larger than the figure asked for, and the figure has to live with it.":"它比造像需要的大,造像只好与它共处。","Held breath":"屏息","It stopped early. The figure is left waiting.":"它停得太早,造像还在等待。","The wrong sky":"错的天色","Not the colour on the chip. Nobody would have chosen it on purpose.":"不是样片上的颜色。没有人会故意选它。","Thin skin":"薄皮","The wall is close to nothing, and the light goes straight through.":"壁薄得几乎不存在,光直接穿了过去。",
 "The glass is too large for the figure.":"玻璃对造像来说太大了。","The glass is too small for the figure.":"玻璃对造像来说太小了。","The colour has drifted from the chip.":"颜色偏离了样片。","It has slumped to one side.":"它塌向了一侧。","The wall is lumpy.":"壁面凹凸不平。","The wall came out thin.":"壁太薄。","The wall came out heavy.":"壁太厚。",
 "The glass sits as though it had always been there.":"玻璃就坐在那里,仿佛一直都在。","The curator nods. It holds.":"策展人点了点头。立得住。","It stands, but the curator is frowning.":"它立住了,但策展人皱起了眉。","This one will stay in the stockroom.":"这件要留在库房了。",
@@ -607,29 +623,63 @@ function profile(kind,rimW){
   if(kind==="orb"){const p=[];for(let i=0;i<=22;i++){const a=i/22*Math.PI;let r=Math.sin(a),y=Math.cos(a);if(y<-.86){y=-.86+(y+.86)*.22}p.push([r,y])}p[0][0]=0;p[p.length-1][0]=0;return lerpPts(p,NV)}
   const w=Math.max(.2,rimW),sh=Math.max(w+.09,.9);
   return lerpPts([[0,.5],[w*.5,.51],[w*.86,.55],[w-.012,.635],[w+.035,.645],[w+.07,.6],[(w+.09+sh)/2,.55],[sh,.47],[1,.13],[.99,-.24],[.84,-.6],[.55,-.84],[.2,-.905],[.07,-.91],[0,-.885]],NV)}
-function newGeo(){const g=new THREE.BufferGeometry(),n=(NU+1)*NV;g.setAttribute("position",new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute("color",new THREE.BufferAttribute(new Float32Array(n*3),3));const uv=new Float32Array(n*2),ind=[];
+function newGeo(){const g=new THREE.BufferGeometry(),n=(NU+1)*NV;g.setAttribute("wallRatio",new THREE.BufferAttribute(new Float32Array(n),1));g.setAttribute("position",new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute("color",new THREE.BufferAttribute(new Float32Array(n*3),3));const uv=new Float32Array(n*2),ind=[];
   for(let v=0;v<NV;v++)for(let u=0;u<=NU;u++){uv[(v*(NU+1)+u)*2]=u/NU;uv[(v*(NU+1)+u)*2+1]=1-v/(NV-1);if(v<NV-1&&u<NU){const a=v*(NU+1)+u,b=a+1,c=a+NU+1,d=c+1;ind.push(a,b,c,b,d,c)}}
   g.setAttribute("uv",new THREE.BufferAttribute(uv,2));g.setIndex(ind);return g}
 // Preserve where the last turn stopped. Earlier saves used a vertical,
 // reduced sag and a decorative lean. Reopen them with their original profile.
 function glassMemory(record,kind){
   if(!Number.isFinite(record.phase))return {sag:record.sag*.45,lean:kind==="bowl"?0:(record.sag||0)*.8};
-  return {phase:record.phase,sag:record.sag,sagDir:[-1,0,0],lean:0}
+  const o={phase:record.phase,sag:record.sag,sagDir:[-1,0,0],lean:0};
+  const ring=record.sectors;
+  if(Array.isArray(ring)&&ring.length===48&&ring.every((v,i)=>Number.isFinite(v)&&Math.abs(v)<=(i%3 ? .25 : 110)))o.sectors=ring;
+  return o;
 }
 function hotSeed(lv,part){return lv.seed+(part==="foot"?1:part==="hand"?2:0)}
+function glassBand(g,sectors,phase){
+  if(!sectors)return null;
+  const samples=g.userData.glassBand||(g.userData.glassBand=new Float32Array((NU+1)*3));
+  for(let u=0;u<NU;u++){
+    const x=16*(u/NU+phase/(Math.PI*2)),i=Math.floor(x),t=x-i,s=1-t;
+    const a=3*((i-1)&15),b=3*(i&15),c=3*((i+1)&15),d=3*((i+2)&15);
+    const wa=s*s*s/6,wb=(4-6*t*t+3*t*t*t)/6,wc=(4-6*s*s+3*s*s*s)/6,wd=t*t*t/6;
+    for(let j=0;j<3;j++)samples[u*3+j]=sectors[a+j]*wa+sectors[b+j]*wb+sectors[c+j]*wc+sectors[d+j]*wd;
+  }
+  for(let j=0;j<3;j++)samples[NU*3+j]=samples[j];
+  return samples;
+}
 function shapeGlass(g,kind,o){
   const P=g.attributes.position.array,C=g.attributes.color.array,pr=profile(kind,o.rimW||.5),R=o.R,lump=o.lump||0,sag=o.sag||0,seed=o.seed||1,ph=o.phase||0,dir=o.sagDir||[0,-1,0],lean=o.lean||0;
   const top=col3(o.top||[255,255,255]),low=col3(o.low||[255,255,255]);let i=0;
+  const band=glassBand(g,o.sectors,ph),wallRatio=g.attributes.wallRatio;
   for(let v=0;v<NV;v++){const[rr,yy]=pr[v];
+    // Keep the pole, neck, opening and sitting surface in their seats.
+    const mask=band?sstep(.13,.92,rr)*(kind==="bowl"?sstep(.57,.04,yy)*sstep(-.9,-.45,yy):1):0;
     for(let u=0;u<=NU;u++){const a=u/NU*6.28319,ca=Math.cos(a),sa=Math.sin(a);
-      const w=1+lump*.1*(Math.sin(3*a+seed+yy*2.4+ph)+.6*Math.sin(5*a+seed*2-yy*3-ph*1.3));
+      const w=band
+        ?1+lump*.031*mask*(Math.sin(3*(a+ph)+seed+yy*2.4)+.6*Math.sin(5*(a+ph)+seed*2-yy*3))
+        :1+lump*.1*(Math.sin(3*a+seed+yy*2.4+ph)+.6*Math.sin(5*a+seed*2-yy*3-ph*1.3));
       let x=ca*rr*R*w,y=yy*R*(1+(w-1)*.6),z=sa*rr*R*w;
+      if(band){const stretch=1+mask*band[3*u+2];x*=stretch;z*=stretch;}
       if(kind==="bowl"&&yy>.38)y+=(.012+.05*lump+.02)*R*Math.sin(3*a+seed)*sstep(.38,.6,yy);
       if(sag){const dt=(x*dir[0]+y*dir[1]+z*dir[2])/R,k=(dt+1)/2,s=sag*R*.5*k*k;x+=dir[0]*s;y+=dir[1]*s;z+=dir[2]*s;const sh=1-sag*.16*(1-k);x*=sh;z*=sh;if(dir[1]===0)y*=sh}
       if(lean)x+=lean*R*.26*clamp(.5-yy*.5);
       P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;
-      const t=kind==="bowl"?sstep(.62,-.15,yy):sstep(.9,-.8,yy),c0=top.r+(low.r-top.r)*t,c1=top.g+(low.g-top.g)*t,c2=top.b+(low.b-top.b)*t;C[i*3]=c0;C[i*3+1]=c1;C[i*3+2]=c2;i++}}
-  g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;g.computeVertexNormals();
+      const t=kind==="bowl"?sstep(.62,-.15,yy):sstep(.9,-.8,yy),c0=top.r+(low.r-top.r)*t,c1=top.g+(low.g-top.g)*t,c2=top.b+(low.b-top.b)*t;
+      wallRatio.array[i]=band?1+mask*band[3*u+1]:1;
+      if(band&&kind==="hot"){
+        const h=mask*band[u*3],wall=mask*band[u*3+1];
+        C[i*3]=1+.0015*h-.13*wall;
+        C[i*3+1]=1+.0043*h-.16*wall;
+        C[i*3+2]=1+.0062*h-.19*wall;
+      }else{
+        // Tint finished transparent glass by optical path. Untinted lip
+        // work and the initial gather keep the neutral hot-material input.
+        const tint=band&&o.top?1-.59*mask*band[u*3+1]:1;
+        C[i*3]=c0*tint;C[i*3+1]=c1*tint;C[i*3+2]=c2*tint;
+      }
+      i++}}
+  g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=wallRatio.needsUpdate=true;g.computeVertexNormals();
   /* close the lathe seam */
   const N=g.attributes.normal.array;for(let v=0;v<NV;v++){const a=v*(NU+1)*3,b=(v*(NU+1)+NU)*3;for(let j=0;j<3;j++){const m=(N[a+j]+N[b+j])/2;N[a+j]=N[b+j]=m}}
   g.computeBoundingSphere()}
@@ -642,8 +692,22 @@ function glassMaterial(col,matte,wallK=1,kind="orb",lump=0){
   if(!isOpaque){
     m.thicknessMap=opticalMaps[kind];m.thickness=.535*clamp(.58+.42*wallK,.68,1.55);
     m.attenuationColor.copy(col3(mix(WHITE,col.deep,.26)));m.attenuationDistance=1.47;
-    m.userData.edge={value:edge};m.onBeforeCompile=s=>{s.uniforms.uEdge=m.userData.edge;s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nuniform vec3 uEdge;").replace("#include <transmission_fragment>",`#include <transmission_fragment>
-      float nv=clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.);float rimK=pow(1.-nv,1.7);totalDiffuse=mix(totalDiffuse,totalDiffuse*uEdge*1.25,rimK);`)}}
+    m.userData.edge={value:edge};
+    m.onBeforeCompile=s=>{
+      s.uniforms.uEdge=m.userData.edge;
+      // The lathe supplies a local multiplier, independent of the texture seam.
+      // Apply it before Three computes both the exit ray and colour absorption.
+      s.vertexShader="attribute float wallRatio; varying float vWallRatio;\n"+s.vertexShader
+        .replace("#include <begin_vertex>","#include <begin_vertex>\nvWallRatio=wallRatio;");
+      const transmission=THREE.ShaderChunk.transmission_fragment
+        .replace(/material\.thickness\s*=\s*thickness\s*;/,"material.thickness = thickness * vWallRatio;");
+      s.fragmentShader="varying float vWallRatio; uniform vec3 uEdge;\n"+s.fragmentShader
+        .replace("#include <transmission_fragment>",transmission+`
+          float nv=clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.);
+          float rimK=pow(1.-nv,1.7);
+          totalDiffuse=mix(totalDiffuse,totalDiffuse*uEdge*1.25,rimK);`);
+    }
+  }
   return m}
 const deepen=c=>c.map(v=>255*Math.pow(v/255,1.5));
 function glassTints(col,tn=1){const dep=clamp(.6+.4*tn,.5,1);return{top:deepen(mix(WHITE,col.deep,dep)),low:deepen(mix(WHITE,mix(col.low,col.deep,.22),dep))}}
@@ -816,12 +880,13 @@ if(renderer){
   const post=cyl(.13,.13,3,steel,0,-3,0);post.visible=false;shop3.post=post;
   /* hot glass */
   const streakCv=document.createElement("canvas");streakCv.width=256;streakCv.height=64;shop3.streakCtx=streakCv.getContext("2d");shop3.streak=new THREE.CanvasTexture(streakCv);shop3.streak.wrapS=THREE.RepeatWrapping;shop3.streak.colorSpace=THREE.SRGBColorSpace;
-  shop3.hotMat=new THREE.MeshStandardMaterial({color:0x221810,emissive:0xff7a18,emissiveIntensity:1,emissiveMap:shop3.streak,roughness:.32,metalness:0,envMapIntensity:.55,toneMapped:false});
+  shop3.hotMat=new THREE.MeshStandardMaterial({color:0x221810,vertexColors:true,emissive:0xff7a18,emissiveIntensity:1,emissiveMap:shop3.streak,roughness:.32,metalness:0,envMapIntensity:.55,toneMapped:false});
   shop3.hotU={uWall:{value:1},uBubble:{value:0},uCore:{value:new THREE.Color(0xff7a18)}};
   shop3.hotMat.normalMap=opticalMaps.normal;shop3.hotMat.normalScale.setScalar(.052);
   shop3.hotMat.onBeforeCompile=s=>{s.uniforms.uCore=shop3.hotU.uCore;s.uniforms.uWall=shop3.hotU.uWall;s.uniforms.uBubble=shop3.hotU.uBubble;s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nuniform vec3 uCore;uniform float uWall;uniform float uBubble;").replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
     float nv2=clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.);float cav=smoothstep(1.-.55*uWall,1.,nv2);// Facing the light path through the bubble reveals the warmer interior.
     totalEmissiveRadiance=mix(totalEmissiveRadiance,uCore,(.15+.46*cav)*(.8-.22*uBubble));
+    totalEmissiveRadiance*=clamp(vColor.rgb,vec3(.66),vec3(1.34));
     totalEmissiveRadiance*=mix(1.15,mix(1.,.58,uBubble),cav)*mix(.82,1.,pow(1.-nv2,.8)+.3);`)};
   shop3.gobGeo=newGeo();shop3.gob=new THREE.Mesh(shop3.gobGeo,shop3.hotMat);sc.add(shop3.gob);
   const hc=document.createElement("canvas");hc.width=hc.height=128;{const x=hc.getContext("2d"),g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(.32,"rgba(255,255,255,.28)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128)}
@@ -898,7 +963,7 @@ function placeGob(x,y,z,R,T,col,o={}){
   /* the pipe runs from the glass, up to the hands or lips */
   shop3.b+=((o.blow?1:0)-shop3.b)*.14;const b=shop3.b;
   const E=lerp(y+1.7,LIPS,b),th=Math.asin(clamp((E-y)/PIPE_L,-.9,.9)),d=V3(Math.cos(th),-Math.sin(th),0),C=V3(x,y,0).addScaledVector(d,-R*1.2),ret=o.retract||0;C.x-=ret;const P=C.clone().addScaledVector(d,-PIPE_L);
-  shapeGlass(shop3.gobGeo,"hot",{R,sag:o.sag,lump:o.lump,phase:o.phase,seed:o.seed,sagDir:[-1,0,0]});
+  shapeGlass(shop3.gobGeo,"hot",{R,sag:o.sag,lump:o.lump,phase:o.phase,seed:o.seed,sectors:o.sectors,sagDir:[-1,0,0]});
   shop3.gob.position.set(x,y,0);shop3.gob.rotation.z=Math.PI/2-th;
   shop3.hotMat.emissive.copy(hc);shop3.hotMat.emissiveIntensity=glow*1.25;shop3.hotMat.color.copy(col3(mix(col.deep,[20,14,12],col.op>.3?.2:.55)));
   shop3.streak.offset.x=o.phase?o.phase*.16:0;
@@ -974,6 +1039,27 @@ function ghostMesh(geo,col,o=0){const m=new THREE.Mesh(geo,ghostMat(col));m.mate
 const G={scene:null,t:0,sn:null,lv:0,part:null,recipe:{},run:null,saved:store.get("sb2.saved",{}),blow:false,keys:{},turnImpulse:0,holds:{},yaw:0,drag:0};
 for(const k in G.saved)if(!LEVELS.some(l=>l.id===k))delete G.saved[k];
 function saveAll(){store.set("sb2.saved",G.saved)}
+
+/* The old res/total pair is always the technical record. A chosen alternative
+   occupies the plinth until the player changes it. Never nest whole saves. */
+function displayedTake(record){return record && (record.exhibit || record)}
+function chooseExhibit(record,take){
+  if(take.res===record.res)delete record.exhibit;
+  else record.exhibit={res:take.res,total:take.total};
+}
+function recordTakes(id,res){
+  const latest={res,total:totalOf(res)},prior=G.saved[id],shown=displayedTake(prior);
+  const acc=accidentOf(res),accs=new Set(prior?.accs || []);
+  if(acc)accs.add(acc.name);
+  const best=prior && prior.total>=latest.total?prior:latest;
+  const record=G.saved[id]={...prior,res:best.res,total:best.total,accs:[...accs]};
+  chooseExhibit(record,shown || latest);
+  saveAll();
+  const takes=[{...latest,label:"Latest"}];
+  if(shown)takes.push({res:shown.res,total:shown.total,label:"Previous display"});
+  if(!takes.some(t=>t.res===best.res))takes.push({res:best.res,total:best.total,label:"Top score"});
+  return takes;
+}
 const go=(name,arg)=>{dim(1);if(G.sn&&G.sn.exit)G.sn.exit();G.scene=name;G.sn=SC_[name];G.t=0;$("say").innerHTML="";$("acts").innerHTML="";$("title").hidden=true;G.holds={};G.blow=false;G.yaw=0;renderer.toneMappingExposure=1;if(G.sn.enter)G.sn.enter(arg);clearTimeout(G.nt);if(['pick','interlude','reveal','room'].includes(name))G.nt=setTimeout(()=>NOTE.later(),name==='reveal'?9000:1800)};
 const shop=b=>document.body.classList.toggle("shop",b);
 const RAW={say:"",acts:"",crumb:""};const say=h=>{RAW.say=h;$("say").innerHTML=L(h)};
@@ -987,15 +1073,63 @@ function newRun(lv,part,mass,recipe){
   const p=lv.parts[part],Rt=p.r,Vt=4*Math.PI*Rt*Rt*p.wall;
   const R0=.92*Math.cbrt(3*mass*Vt/(4*Math.PI));
   return{Rt,tStar:p.wall,Vt,V:mass*Vt,R:R0,R0,tn:mass*(Rt/R0)**2,
-    T:1070,skinT:1070,coreT:1070,p:0,turn:.8,sag:0,lump:0,stress:0,
+    T:1070,skinT:1070,coreT:1070,sectors:Array(48).fill(0),p:0,turn:.8,sag:0,lump:0,stress:0,
     phase:0,place:"air",k:lv.sagK,fail:null,recipe,blown:0,time:0};
+}
+// Sixteen rotating sectors. Each carries skin heat, wall and radial offsets.
+function turnGlass(s,dt,growth,pressure,off,steel,fire){
+  const old=s.sectors||Array(48).fill(0), next=new Array(48);
+  const phase=s.phase-dt*s.turn*2.5, strain=growth/Math.max(.01,s.R);
+  const air=!steel&&!fire;
+  let sumH=0,sumW=0,sumR=0;
+  for(let q=0;q<48;q+=3){
+    // Lathe X points up in the workshop. Positive pipe rotation takes
+    // material towards decreasing lathe angles, matching the streak map.
+    const a=q*Math.PI/24-phase, down=-Math.cos(a);
+    const contact=steel?Math.max(0,(down-.38)/.62)**2:0;
+    const jet=fire ? .76*Math.sin(a)-.65*down : 0;
+    const h=old[q], wall=old[q+1], radius=old[q+2];
+    const left=q?q-3:45,right=q===45?0:q+3;
+    const heatFlow=fire?104*jet+38*(jet*jet-.5):steel?-168*contact:-4*down+wall*(12+9*pressure);
+    const h1=h+dt*(heatFlow-1.38*h+1.7*(old[left]+old[right]-2*h));
+    const pliant=clamp((s.skinT+(h+h1)*.5-745)/290,0,1.52);
+    // Thin, hotter regions yield first. The hot lower edge creeps,
+    // while the patch against steel chills, flattens and gains thickness.
+    const stretch=strain*clamp((h+h1)*.0037-.86*wall+.16*down*off,-.54,.62);
+    const pull=dt*.027*s.k*pliant*(.074+.926*off)*(down+.40*(2*down*down-1));
+    const press=dt*.195*contact*pliant;
+    const relief=dt*pliant*(steel ? .21+1.24*s.turn : fire ? .32 : .055);
+    const flow=stretch+pull-press;
+    const radial=radius*(1-relief)+flow;
+    const thickness=wall*(1-relief*.62)-flow*1.62-dt*.011*pliant*off*down*(air?pressure:0);
+    next[q]=h1;next[q+1]=thickness;next[q+2]=radial;
+    sumH+=h1;sumW+=thickness;sumR+=radial;
+  }
+  // Only redistribution is modelled here. The gauge, inflation, wall
+  // budget and failure rules all retain their original mean values.
+  const maxH=Math.max(0,Math.min(108,s.skinT-20,1290-s.skinT));
+  let hottest=0,thickest=0,widest=0;
+  for(let q=0;q<48;q+=3){
+    hottest=Math.max(hottest,Math.abs(next[q]-=sumH/16));
+    thickest=Math.max(thickest,Math.abs(next[q+1]-=sumW/16));
+    widest=Math.max(widest,Math.abs(next[q+2]-=sumR/16));
+  }
+  const ht=maxH/Math.max(.0001,maxH,hottest), drift=Math.min(1,.21/Math.max(.001,thickest),.098/Math.max(.001,widest));
+  for(let q=0;q<48;q+=3){
+    next[q]*=ht;next[q+1]*=drift;next[q+2]*=drift;
+  }
+  s.sectors=next;
+}
+function setGlass(sectors){
+  if(!sectors)return undefined;
+  return sectors.map((value,j)=>j%3?Math.round(value*1e6)/1e6:0);
 }
 function simStep(s,dt,inp){
   // Two-zone, time-compressed game model. T remains the working heat
   // shown on the gauge. The lesson can deliberately set it between steps.
   const surface=.4, inside=1-surface;
   if(!Number.isFinite(s.skinT+s.coreT)||Math.abs(s.T-surface*s.skinT-inside*s.coreT)>.0001)
-    s.skinT=s.coreT=s.T;
+    {s.skinT=s.coreT=s.T;if(s.sectors)s.sectors=s.sectors.map((v,i)=>i%3?v:0)}
   s.time+=dt;s.place=inp.place;
   const air=s.place==="air", steel=s.place==="marver", fire=s.place==="hole";
   const target=air&&inp.blow?(inp.k==null?1:inp.k):0;
@@ -1033,6 +1167,7 @@ function simStep(s,dt,inp){
   const mass=s.V/s.Vt,off=(1-s.turn)**2;
   const growth=air?dt*s.Rt*.0586*Math.pow(pressure,1.4)*Math.pow(mobility,1.25)*Math.pow(mass,-.35):0;
   s.R+=growth;s.blown+=growth;
+  turnGlass(s,dt,growth,pressure,off,steel,fire);
   s.tn=s.V/(4*Math.PI*s.R*s.R*s.tStar);
   const soft=clamp((s.T-820)/260,.06,2.6);
   s.sag+=dt*.2*s.k*soft*off*Math.sqrt(mass)*(s.R/s.Rt+.35);
@@ -1181,11 +1316,11 @@ function needsText(lv){return lv.parts.hand?(lv.hands.length===1?"a glass head, 
 SC_.pick={orbit:true,cam:camG,scene:sceneG,
  enter(i){galleryMode();crumb("");A.set(0,0);this.sel=clamp(i==null?0:i,0,LEVELS.length-1);this.gap=PORTRAIT?8.6:8.2;this.camX=(this.sel-(LEVELS.length-1)/2)*this.gap;this.sw=0;this.lastSel=-1;this.items=[];setStage([]);
    LEVELS.forEach((lv,idx)=>{const x=(idx-(LEVELS.length-1)/2)*this.gap,S=getStatue(lv),saved=G.saved[lv.id];let root,h,w;
-     if(saved){const wk=buildWork(lv,saved.res);root=wk.root;h=wk.height;w=wk.width}
+     if(saved){const wk=buildWork(lv,displayedTake(saved).res);root=wk.root;h=wk.height;w=wk.width}
      else{root=new THREE.Group();for(const p of[S.body,S.head,S.foot]){if(!p)continue;const m=pieceMesh(p);m.position.y=(SH-10)*S3;root.add(m)}h=(SH-10)*S3-Math.min(S.body.top,S.head?S.head.top:1e9);w=S.body.hw*2}
      root.position.x=x;const pl=makePlinth(Math.max(Math.min(w*1.2,6.6),2.8));pl.position.x=x;stageG.add(pl,root);this.items.push({lv,x,root,pl,h,idx})});
    acts(`<button class="btn" data-act="prev" type="button" aria-label="Previous antique">‹</button><button class="btn main" data-act="go" type="button">Choose this one<kbd>Enter</kbd></button><button class="btn" data-act="next" type="button" aria-label="Next antique">›</button><div class="mini"><button data-act="label" type="button">Read the label</button><button data-act="train" type="button">Practice</button><button data-act="notes" type="button">Notebook</button></div>`);this.describe()},
- describe(){const it=this.items[this.sel],lv=it.lv,d=lv.diff,saved=G.saved[lv.id],dots="●".repeat(d[1])+"○".repeat(3-d[1]),seals=saved?` · <span style="color:#a8261d">${"息".repeat(grade(saved.total))||"no seals"}${saved.accs&&saved.accs.length?" 偶":""}</span>${saved.accs&&saved.accs.length?` <span style="opacity:.75">${saved.accs.join(", ")}</span>`:""}`:"";
+ describe(){const it=this.items[this.sel],lv=it.lv,d=lv.diff,saved=G.saved[lv.id],dots="●".repeat(d[1])+"○".repeat(3-d[1]),seals=saved?` · Best result <span style="color:#a8261d">${"息".repeat(grade(saved.total))||"no seals"}${saved.accs&&saved.accs.length?" 偶":""}</span>${saved.accs&&saved.accs.length?` <span style="opacity:.75">${saved.accs.join(", ")}</span>`:""}`:"";
    say(`<em>${lv.name}</em> <span style="opacity:.7">${lv.period}</span><br>Needs ${needsText(lv)}. <span aria-label="Difficulty ${d[0]}" style="letter-spacing:.08em">${dots}</span> ${d[0]}${seals}`);
    const g=document.querySelector('#acts [data-act="go"]');if(g)g.firstChild.textContent=L(saved?"Blow it again":"Choose this one")},
  move(d){const n=clamp(this.sel+d,0,LEVELS.length-1);if(n===this.sel)return;this.sel=n;A.tone(620+n*40,.09,.05,"triangle");this.describe()},
@@ -1319,10 +1454,10 @@ SC_.blow={spaceBlows:true,cam:camH,scene:sceneH,inset:true,
    else{const place=hold.hole?"hole":hold.marver?"marver":"air";const turnIn=Math.min(G.turnImpulse,.5);G.turnImpulse=0;
      MIC.tick(dt);const breath=MIC.active&&!G.blow;simStep(s,dt,{blow:G.blow||MIC.active,k:breath?MIC.k:1,turn:turnIn,place});if(!s.br){s.br=[];s.bt=0}s.bt+=dt;if(s.bt>=.1&&s.br.length<900){s.bt=0;s.br.push(Math.round(clamp(s.p)*99))}if(G.train)trainTick(s,dt,this);if(s.turn<.25||s.sag>.25)NOTE.unlock("turn");if(s.T<790||s.T>1130)NOTE.unlock("range");if(s.tn<.62)NOTE.unlock("wall");if(place==="marver")NOTE.unlock("marver");if(place==="hole")NOTE.unlock("hole");if(s.stress>.2)NOTE.unlock("crack");
      this.pos+=((hold.hole?1:0)-this.pos)*dt*7;this.mar+=((hold.marver?1:0)-this.mar)*dt*7;A.set(.35+this.pos*.6,s.p);
-     if(s.fail){A.set(.3,0);if(s.fail==="drip")A.thud();else A.shatter();this.failDialog(s.fail);go("failed");return}this.coach(s)}
+     if(s.fail){this.failDialog(s.fail);go("failed");return}this.coach(s)}
    const px=hotR/s.Rt,Rw=s.R*px,x=lerp(l.home.x,l.hole.x+1.9,this.pos),y=l.home.y-this.mar*Math.max(0,l.home.y-mY-Rw);
    const col=glassColour(s.recipe),wob=reduceMotion?0:Math.sin(s.phase*1.7)*s.sag*.08;
-   placeGob(x,y+wob,0,Rw,s.T,col,{sag:s.sag,lump:s.lump,tn:s.tn,phase:s.phase,seed:hotSeed(this.lv,G.part),skinT:s.skinT,coreT:s.coreT,bubble:clamp((s.R/s.R0-1)*3),blow:(G.blow||MIC.active)&&!hold.hole&&!hold.marver&&!this.ending,onMarver:this.mar,z:MAR_Z*sstep(0,1,this.mar),snap:true,retract:this.ending*3});
+   placeGob(x,y+wob,0,Rw,s.T,col,{sag:s.sag,lump:s.lump,tn:s.tn,phase:s.phase,seed:hotSeed(this.lv,G.part),skinT:s.skinT,coreT:s.coreT,sectors:s.sectors,bubble:clamp((s.R/s.R0-1)*3),blow:(G.blow||MIC.active)&&!hold.hole&&!hold.marver&&!this.ending,onMarver:this.mar,z:MAR_Z*sstep(0,1,this.mar),snap:true,retract:this.ending*3});
    insetUpdate(s)},
  pulse(){document.querySelectorAll("#acts .pulse").forEach(b=>b.classList.remove("pulse"));const st=G.train&&TRAIN[G.train.i],b=st&&st.btn&&document.querySelector(`[data-hold="${st.btn}"]`);if(b)b.classList.add("pulse")},
  coach(s){if(G.train){const r=s.R/s.Rt,t=TRAIN[G.train.i].t(r);if(G.train.i===4){const c=$("bCrack");if(c)c.classList.toggle("pulse",r>=.975)}if(t!==this.coachText){this.coachText=t;const el=$("coach");if(el)el.innerHTML=L(t);this.pulse()}return}if(this.coachHold&&G.t<this.coachHold)return;let t="";const r=s.R/s.Rt;
@@ -1356,12 +1491,154 @@ SC_.blow={spaceBlows:true,cam:camH,scene:sceneH,inset:true,
    gauge(c,gx,gy+6+gs*2,gw,"Centre",1-s.sag,s.sag>.55?"sagging":s.sag>.25?"off":"true",[[0,.3,"rgba(255,70,40,.55)"]],s.sag>.55);
    gauge(c,gx,gy+6+gs*3,gw,"Turning",s.turn,s.turn<.25?"stopped":"turning",[[.6,1,"rgba(255,154,61,.4)"]],s.turn<.25);if(MIC.on)gauge(c,gx,gy+6+gs*4,gw,"Your breath",MIC.cal>0?0:clamp(MIC.over/36),MIC.cal>0?"listening":MIC.active?"blowing":"quiet",[[10/36,1,"rgba(255,154,61,.35)"]],false)}
 };
+/* A failure takes the last hot mesh off the pipe. The simulation and the rig stay intact. */
 SC_.failed={cam:camH,scene:sceneH,
- enter(){shop(true);A.set(.3,0);const m=G.failMsg;const r=rng(5);this.parts=[];const mat=new THREE.MeshBasicMaterial({color:col3(kelvin(1000)),toneMapped:false});
-   for(let i=0;i<28;i++){const b=new THREE.Mesh(shardGeo[i%3],mat);b.scale.setScalar(.06+r()*.2);b.position.copy(shop3.lastG);sceneH.add(b);this.parts.push({b,vx:(r()-.5)*9,vy:r()*5,vz:(r()-.5)*4})}this.mat=mat;
+ enter(){
+   shop(true);A.set(.3,0);shop3.sizzle.material.opacity=0;this.cause=G.run.fail;
+   this.done=false;this.parts=[];this.sound=false;this.fx=null;
+   if(reduceMotion){
+     shop3.gobL.intensity=0;
+     if(this.cause==="drip")A.thud();else if(this.cause==="burst")A.shatter();else A.clink();
+     this.report();return
+   }
+   const cold=this.cause==="crack",drop=this.cause==="drip",s=G.run;
+   this.R=Math.max(.12,hotR*s.R/s.Rt);this.fx=new THREE.Group();
+   this.fx.position.copy(shop3.lastG);sceneH.add(this.fx);
+   this.light=shop3.gobL.intensity;this.origin=shop3.gobL.position.clone();
+   const p=this.fx.position;
+   this.ground=(Math.abs(p.z-MAR_Z)<2&&Math.abs(p.x-.2)<3.7?-2.75:FLOOR)-p.y;
+   this.mat=new THREE.MeshStandardMaterial({color:shop3.hotMat.color,emissive:shop3.hotMat.emissive,
+     emissiveMap:shop3.streak,roughness:cold?.2:.29,metalness:0,side:THREE.DoubleSide,toneMapped:false});
+   this.heat=shop3.hotMat.emissiveIntensity;this.mat.emissiveIntensity=this.heat;
+   this.duration=drop?.99:cold?.91:.78;
+   // Copy once, rotating into the shop's gravity frame before separating the skin.
+   const shell=shop3.gobGeo.clone().applyQuaternion(shop3.gob.quaternion);
+   if(drop){
+     this.drop=new THREE.Mesh(shell,this.mat);this.drop.frustumCulled=false;this.fx.add(this.drop);
+     this.rest=shell.attributes.position.array.slice();
+     this.anchor=shop3.collar.position.clone().sub(shop3.gob.position);
+     this.landing=Math.sqrt(Math.max(.01,(-this.ground-this.R*1.27)/11.8))
+   }else{
+     this.split(shell,cold);shell.dispose();
+     if(cold){A.tone(2280,.14,.11);A.tone(3420,.09,.06,"sine",.035)}
+     else A.shatter()
+   }
+ },
+ report(){if(this.done)return;this.done=true;const m=G.failMsg;
    showDialog(`<h2>${m[0]}</h2><p>${m[1]}</p><button class="btn" id="dOk" type="button">Gather again</button>`,()=>go("gather"))},
- exit(){this.parts.forEach(p=>sceneH.remove(p.b));this.mat.dispose()},
- update(dt){shopLayout();setShopFurniture();this.mat.color.copy(col3(kelvin(Math.max(560,1000-G.t*130))));for(const p of this.parts){p.vy-=11*dt;const q=p.b.position;q.x+=p.vx*dt;q.y+=p.vy*dt;q.z+=p.vz*dt;if(q.y<FLOOR+.1){q.y=FLOOR+.1;p.vy*=-.2;p.vx*=.5;p.vz*=.5}}}
+ // Use the lathe's own topology. A cold seam divides it in two, excess air frees
+ // irregular, curved plates. Every triangle belongs to exactly one plate.
+ split(shell,cold){
+   const r=rng(781+G.lv*47),R=this.R,n=cold?2:32,idx=shell.index.array;
+   const {position:P,normal:N,uv:UV,wallRatio}=shell.attributes;
+   // Release the first plate at the thinnest part of the last blown shape.
+   let weak=0;
+   for(let i=1;i<P.count;i++)if(wallRatio.getX(i)<wallRatio.getX(weak))weak=i;
+   const origin=V3(0,0,0).fromBufferAttribute(P,weak).normalize();
+   const cells=Array.from({length:n},(_,i)=>{
+     const y=1-2*(i+.5)/n,w=Math.sqrt(1-y*y),a=i*2.399963+.26*r();
+     return{dir:V3(w*Math.cos(a),y,w*Math.sin(a)),ids:[]}
+   });
+   const edge=new Map(),line=[],mid=V3(0,0,0),v=V3(0,0,0);
+   for(let i=0;i<idx.length;i+=3){
+     mid.set(0,0,0);for(let j=0;j<3;j++)mid.add(v.fromBufferAttribute(P,idx[i+j]));
+     mid.multiplyScalar(1/(3*R));
+     let k=0;
+     if(cold){
+       const {x,y,z}=mid;
+       k=y-.31*x+.12*z+.061*Math.sin(12*x+4*z)+.034*Math.sin(21*z-8*x)<0?1:0;
+       for(let j=0;j<3;j++){
+         const a=idx[i+j],b=idx[i+(j+1)%3],key=Math.min(a,b)*P.count+Math.max(a,b);
+         if(edge.has(key)&&edge.get(key)!==k)line.push(a,b);else edge.set(key,k)
+       }
+     }else{
+       let best=-Infinity;
+       for(let j=0;j<n;j++){const d=mid.dot(cells[j].dir);if(d>best){best=d;k=j}}
+     }
+     cells[k].ids.push(idx[i],idx[i+1],idx[i+2])
+   }
+   for(const [i,cell] of cells.entries()){
+     if(!cell.ids.length)continue;
+     const g=new THREE.BufferGeometry(),center=V3(0,0,0);
+     for(const j of cell.ids)center.add(v.fromBufferAttribute(P,j));
+     center.multiplyScalar(1/cell.ids.length);
+     for(const attr of [P,N,UV]){
+       const size=attr.itemSize,data=new Float32Array(cell.ids.length*size);
+       cell.ids.forEach((j,t)=>{for(let k=0;k<size;k++)data[t*size+k]=attr.array[j*size+k]});
+       g.setAttribute(attr===P?"position":attr===N?"normal":"uv",new THREE.BufferAttribute(data,size))
+     }
+     g.translate(-center.x,-center.y,-center.z);const b=new THREE.Mesh(g,this.mat);
+     b.position.copy(center);this.fx.add(b);
+     const vel=cold?V3(.72,-.1,.42):cell.dir.clone().multiplyScalar(3.7+r()*4.7);
+     if(!cold)vel.y+=1.08;
+     const delay=cold?.24:.02+.086*(1-origin.dot(cell.dir));
+     this.parts.push({b,center,vel,delay,fixed:cold&&i===0,spin:cold?V3(.66,-.34,-.91):V3(r()-.5,r()-.5,r()-.5).multiplyScalar(10)})
+   }
+   if(cold){
+     // Order both fronts of the fissure from the near face to the back.
+     const edges=[];
+     for(let i=0;i<line.length;i+=2){
+       const j=line[i];edges.push([Math.abs(Math.atan2(P.getX(j),P.getZ(j))),j,line[i+1]])
+     }
+     edges.sort((a,b)=>a[0]-b[0]);
+     const g=new THREE.BufferGeometry();g.setAttribute("position",P.clone());
+     g.setIndex(edges.flatMap(([,a,b])=>[a,b]));g.setDrawRange(0,0);
+     this.seam=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xc1e4f6,transparent:true,depthWrite:false}));
+     this.seam.scale.setScalar(1.007);this.fx.add(this.seam)
+   }
+ },
+ stretch(t){
+   const g=this.drop.geometry,pos=g.attributes.position,uv=g.attributes.uv,R=this.R;
+   const pull=sstep(0,.34,t),snap=sstep(.32,.5,t),land=sstep(this.landing,this.landing+.115,t);
+   const h=R*(1-.68*land),wide=R*(.8+.39*land);
+   const y=Math.max(this.ground+h,-.27*R-11.8*t*t),neck=this.anchor;
+   const a=this.rest;
+   for(let i=0;i<pos.count;i++){
+     const v=1-uv.getY(i),phi=uv.getX(i)*Math.PI*2;
+     const theta=clamp((v-.3)/.7)*Math.PI,q=clamp(v/.3),thin=(1-snap)*R*.125*Math.pow(1-q,2);
+     const rr=wide*Math.sin(theta)+thin,join=lerp(q,1,snap);
+     const x=neck.x*(1-join)+rr*Math.cos(phi),z=neck.z*(1-join)+rr*Math.sin(phi);
+     const yy=lerp(neck.y,y+h*Math.cos(theta),join);
+     pos.setXYZ(i,lerp(a[3*i],x,pull),lerp(a[3*i+1],yy,pull),lerp(a[3*i+2],z,pull))
+   }
+   pos.needsUpdate=true;g.computeVertexNormals();
+   shop3.gobL.position.y=this.origin.y+y*pull;
+   if(t>=this.landing&&!this.sound){this.sound=true;A.thud()}
+ },
+ update(){
+   shopLayout();setShopFurniture();
+   if(!this.fx||this.done)return;
+   const t=G.t,cold=this.cause==="crack",drop=this.cause==="drip";
+   const heat=1-sstep(0,this.duration,t)*(cold?.96:drop?.32:.89);
+   this.mat.emissiveIntensity=this.heat*heat;shop3.gobL.intensity=this.light*heat*(drop?1:1-sstep(0,.65,t));
+   if(drop)this.stretch(t);
+   else{
+     if(cold){
+       const line=this.seam.geometry;
+       line.setDrawRange(0,2*Math.ceil(line.index.count*.5*sstep(.015,.226,t)));
+       this.seam.material.opacity=sstep(0,.09,t)*(1-sstep(.24,.52,t));
+       if(t>.24&&!this.sound){this.sound=true;A.noise(.055,.19,2650)}
+     }
+     for(const {b,center,vel,fixed,spin,delay} of this.parts){
+       if(fixed)continue;
+       const dt=Math.max(0,t-delay);
+       b.position.copy(center).addScaledVector(vel,dt);
+       b.position.y-=12.8*dt*dt;
+       b.rotation.set(spin.x*dt,spin.y*dt,spin.z*dt);
+       if(!cold)b.scale.setScalar(1-.23*sstep(0,.55,dt));
+       if(b.position.y<this.ground)b.visible=false
+     }
+   }
+   // Let the cause read before the centred retry card covers it. No deferred callbacks.
+   if(t>=this.duration&&$("dialog").hidden)this.report()
+ },
+ exit(){
+   if(!this.fx)return;
+   this.fx.removeFromParent();this.fx.traverse(o=>{if(o.geometry)o.geometry.dispose()});
+   if(this.seam)this.seam.material.dispose();
+   this.mat.dispose();shop3.gobL.intensity=0;shop3.gobL.position.copy(this.origin);
+   this.parts=[];this.seam=this.rest=this.drop=this.mat=this.fx=null
+ }
 };
 
 /* — opening the lip for the feet — */
@@ -1388,7 +1665,7 @@ SC_.lip={spaceBlows:true,cam:camH,scene:sceneH,
 SC_.anneal={cam:camG,scene:sceneG,
  enter(){shop(true);const lv=LEVELS[G.lv];this.lv=lv;const s=G.run;this.dur=reduceMotion?1.2:4.4;
    const sc=scoreRun(s,lv,G.part,G.part==="foot"?(G.rimErr||0):0);
-   const r={br:packBreath(s.br),phase:s.phase,R:s.R,rRatio:s.R/s.Rt,sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,score:sc,rimW:G.part==="foot"?G.rimW:undefined};G.done[G.part]=r;this.r=r;
+   const r={br:packBreath(s.br),phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,score:sc,rimW:G.part==="foot"?G.rimW:undefined};G.done[G.part]=r;this.r=r;
    A.set(.12,0);say((NOTE.unlock("anneal"),0)||`<em>In the annealer.</em> Held near 480 °C, then cooled for twelve hours so the stress leaves the glass.`);
    const p=lv.parts[G.part],col=glassColour(r.recipe),R=G.part==="head"?(lv.headR||70)*S3*r.rRatio:G.part==="hand"?(lv.handR||50)*S3*r.rRatio*1.5:(lv.footR||120)*S3*r.rRatio,kind=G.part==="foot"?"bowl":"orb";
    const m=makeGlass(kind,col,p.matte,{R,rimW:r.rimW,...glassMemory(r,kind),lump:r.lump,tn:r.tn,seed:hotSeed(lv,G.part)});m.position.y=kind==="orb"?R*.84:R*.91;m.material.emissive=new THREE.Color(0);this.m=m;this.R=R;
@@ -1428,14 +1705,29 @@ function totalOf(res){const v=Object.values(res);return v.reduce((a,r)=>a+r.scor
 function plaque(lv,res){const hcm=Math.round((lv.bottom-lv.neckY)*lv.cmpx+(res.head?res.head.R*1.7:lv.neckY*lv.cmpx)+(res.foot?res.foot.R*1.52:0)),w=Math.round(Math.max(res.foot?res.foot.R*2:lv.baseW*2*lv.cmpx,res.head?res.head.R*2:0));
   const acc=accidentOf(res);return{title:`Second Breath No. ${lv.i+1}${acc?`, “${acc.name}”`:""}, ${new Date().getFullYear()}`,mat:`${lv.dims}, blown glass`,dim:`${hcm} × ${w} × ${w} cm`}}
 SC_.reveal={orbit:true,cam:camG,scene:sceneG,
- enter(){const lv=LEVELS[G.lv];this.lv=lv;galleryMode();A.set(0,0);this.res=G.done;this.total=totalOf(this.res);this.n=grade(this.total);A.clink();
-   this.hush=false;this.seq=breathSeq(this.res);this.note=breathNote(this.seq);NOTE.unlock("team");this.acc=accidentOf(this.res);const prev=G.saved[lv.id],accs=[...new Set([...((prev&&prev.accs)||[]),...(this.acc?[this.acc.name]:[])])];if(!prev||prev.total<this.total)G.saved[lv.id]={res:this.res,total:this.total,accs};else prev.accs=accs;saveAll();
+ enter(){
+   const lv=this.lv=LEVELS[G.lv];galleryMode();A.set(0,0);A.clink();NOTE.unlock("team");
+   this.takes=recordTakes(lv.id,G.done);this.preview(0);
    crumb(`No. ${lv.i+1} of ${LEVELS.length} · ${lv.name}`);
-   const w=buildWork(lv,this.res);this.w=w;setStage([w.root,makePlinth(Math.max(w.width*1.2,3))]);
-   const lines=verdict(this.res),good=this.n===3?"The glass sits as though it had always been there.":this.n===2?"The curator nods. It holds.":this.n===1?"It stands, but the curator is frowning.":"This one will stay in the stockroom.";
-   setTimeout(()=>{if(G.scene!=="reveal")return;A.bell();say(this.acc?`<em>A happy accident: ${this.acc.name}.</em> ${this.acc.line} <span style="opacity:.7">${DRAG_HINT}</span>`:`<em>${good}</em> ${lines.join(" ")}${this.note?" It glows with the breath you blew into it.":""} <span style="opacity:.7">${DRAG_HINT}</span>`);const allDone=LEVELS.every(l=>G.saved[l.id]);
-     acts(`<button class="btn" data-act="card" type="button">Save the card</button><button class="btn" data-act="again" type="button">Blow it again</button>`+`<button class="btn${allDone?"":" main"}" data-act="next" type="button">Choose another</button>`+(allDone?`<button class="btn main" data-act="room" type="button">Walk into the room</button>`:""))},reduceMotion?200:3500)},
- exit(){A.set(0,0);sceneG.background=col3(GALLERY_BG);sceneG.fog.color.copy(sceneG.background)},
+   this.revealTimer=setTimeout(()=>{if(G.scene!=="reveal")return;A.bell();this.controls()},reduceMotion?200:3500);
+ },
+ preview(index){
+   const t=this.takes[index];this.index=index;this.res=t.res;this.total=t.total;this.n=grade(t.total);
+   this.hush=false;this.breathStart=G.t;this.seq=breathSeq(t.res);this.note=breathNote(this.seq);this.acc=accidentOf(t.res);
+   const w=this.w=buildWork(this.lv,t.res);setStage([w.root,makePlinth(Math.max(w.width*1.2,3))]);
+ },
+ controls(focus){
+   const lines=verdict(this.res),good=this.n===3?"The glass sits as though it had always been there.":this.n===2?"The curator nods. It holds.":this.n===1?"It stands, but the curator is frowning.":"Every slip left a mark.";
+   say(this.acc?`<em>A happy accident: ${this.acc.name}.</em> ${this.acc.line} <span style="opacity:.7">${DRAG_HINT}</span>`:`<em>${good}</em> ${lines.join(" ")}${this.note?" It glows with the breath you blew into it.":""} <span style="opacity:.7">${DRAG_HINT}</span>`);
+   const allDone=LEVELS.every(l=>G.saved[l.id]);
+   const shown=displayedTake(G.saved[this.lv.id]).res===this.res;
+   const compare=this.takes.length<2?"":`<div class="mini takes" role="group" aria-label="Compare versions">`+
+     this.takes.map((t,k)=>`<button type="button" data-act="take-${k}" aria-pressed="${k===this.index}">${t.label}</button>`).join("")+
+     `<button type="button" class="exhibit" aria-live="polite" data-act="exhibit" aria-disabled="${shown}">${shown?"On display":"Exhibit this"}</button></div>`;
+   acts(compare+`<button class="btn" data-act="card" type="button">Save the card</button><button class="btn" data-act="again" type="button">Blow it again</button>`+`<button class="btn${allDone?"":" main"}" data-act="next" type="button">Choose another</button>`+(allDone?`<button class="btn main" data-act="room" type="button">Walk into the room</button>`:""));
+   if(focus)document.querySelector(`#acts [data-act="${focus}"]`)?.focus({preventScroll:true});
+ },
+ exit(){clearTimeout(this.revealTimer);A.set(0,0);sceneG.background=col3(GALLERY_BG);sceneG.fog.color.copy(sceneG.background)},
  card(){const w=this.w,lv=this.lv,pl=plaque(lv,this.res),cw=1200,ch=1600,cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const c=cv.getContext("2d");c.fillStyle=rgb(GALLERY_BG);c.fillRect(0,0,cw,ch);
    renderer.render(sceneG,camG);const k=SC*DPR,t=toScreen(new THREE.Vector3(0,w.height+.5,0),camG),b=toScreen(new THREE.Vector3(0,-1.3,0),camG),sh=Math.max(40,(b.y-t.y)*k),sw=Math.min(gl.width,sh*1.03),sx=clamp(t.x*k-sw/2,0,gl.width-sw),sy=clamp(t.y*k,0,gl.height-1),hh=Math.min(sh,gl.height-sy),q=Math.min(cw/sw,1160/hh),dw=sw*q,dh=hh*q;
    c.imageSmoothingQuality="high";const dx=(cw-dw)/2;c.drawImage(gl,sx,sy,sw,hh,dx,20,dw,dh);
@@ -1447,13 +1739,24 @@ SC_.reveal={orbit:true,cam:camG,scene:sceneG,
    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));let dl=null;try{if(window.claude&&claude.use)dl=await Promise.race([claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),2500))])}catch(_){}
    const showIt=()=>{showDialog(`<h2>Your catalogue card</h2><p>Press and hold the image, or right-click it, to save it.</p><img alt="Catalogue card for ${this.lv.name}" src="${cv.toDataURL("image/png")}" style="width:100%;height:auto"><button class="btn" id="dOk" type="button">Close</button>`);set("Save the card")};
    if(!dl){showIt();return}try{await dl.save({filename:name,data:blob});set("Card saved")}catch(e){if(e&&e.code==="declined")set("Save the card");else if(e&&e.code==="rate_limited")set("Try again in a moment");else showIt()}},
- act(a,b){if(a==="card"){this.saveCard(b);return}if(a==="again")go("intro",G.lv);if(a==="next"){const j=LEVELS.findIndex((l,n)=>n>G.lv&&!G.saved[l.id]),k=j>=0?j:LEVELS.findIndex(l=>!G.saved[l.id]);go("pick",k>=0?k:G.lv)}if(a==="room")go("room")},
+ act(a,b){
+   if(/^take-[0-2]$/.test(a)){
+     const index=Number(a.slice(5));
+     if(this.takes[index]&&index!==this.index){this.preview(index);this.controls(a)}
+     return;
+   }
+   if(a==="exhibit"){
+     const record=G.saved[this.lv.id];
+     if(displayedTake(record).res!==this.res){chooseExhibit(record,this.takes[this.index]);saveAll();this.controls(a)}
+     return;
+   }
+   if(a==="card"){this.saveCard(b);return}if(a==="again")go("intro",G.lv);if(a==="next"){const j=LEVELS.findIndex((l,n)=>n>G.lv&&!G.saved[l.id]),k=j>=0?j:LEVELS.findIndex(l=>!G.saved[l.id]);go("pick",k>=0?k:G.lv)}if(a==="room")go("room")},
  update(dt){G.drag*=.93;G.yaw+=G.drag*dt*18;const w=this.w;w.root.rotation.y=G.yaw+Math.sin(G.t*.4)*.38;
    const up=reduceMotion?1:sstep(.9,3.4,G.t);dim(lerp(.16,1,up));sceneG.background=col3(mix([52,55,60],GALLERY_BG,up));sceneG.fog.color.copy(sceneG.background);
-   const e=breatheWork(w,this.seq,G.t-.5,lerp(.55,.36,up));if(G.t<this.seq.total+1)A.set(0,e*.75);else if(!this.hush){this.hush=true;A.set(0,0)}
+   const elapsed=G.t-this.breathStart,e=breatheWork(w,this.seq,elapsed-.5,lerp(.55,.36,up));if(elapsed<this.seq.total+1)A.set(0,e*.75);else if(!this.hush){this.hush=true;A.set(0,0)}
    if(PORTRAIT)frame(camG,0,0,w.height/.53,w.width,0,-.1,0,1);else frame(camG,0,w.height*.5-1.05,w.height+3.5,w.width,-.09,0,0,1.02)},
  draw(c){const a=reduceMotion?1:sstep(2.2,3.4,G.t);if(!a)return;c.save();c.globalAlpha=a;const P=PORTRAIT,pl=plaque(this.lv,this.res),px=P?36:W*.62,py=P?H*.655:H*.58,q=P?1.5:1;c.fillStyle="#2b2d2f";c.font=`italic ${P?34:27}px ${LANG==="zh"?'"Noto Serif SC","Songti SC",serif':"Cormorant,Georgia,serif"}`;c.textAlign="left";let title=pl.title;c.fillText(title,px,py,W-px-24);c.font=`${14*q}px Karla,Arial`;c.fillStyle="#4b4f52";c.fillText(pl.mat+", "+pl.dim,px,py+25*q);
-   const bw=P?300:236,by=py+70*q;breathLine(c,this.seq,px,by,bw,28*q,G.t-.5,1.5*q);c.fillStyle="#4b4f52";c.font=`${12.5*q}px Karla,Arial`;if(this.note)c.fillText(this.note,px,by+20*q);
+   const bw=P?300:236,by=py+70*q;breathLine(c,this.seq,px,by,bw,28*q,G.t-this.breathStart-.5,1.5*q);c.fillStyle="#4b4f52";c.font=`${12.5*q}px Karla,Arial`;if(this.note)c.fillText(this.note,px,by+20*q);
    const sx=P?px+bw+90:px+36,sy=P?by-14:by+56;sealDraw(c,sx,sy,this.n,P?40:28);if(this.acc)stampDraw(c,sx+(P?150:100),sy,P?25:17);c.restore()}
 };
 
@@ -1464,7 +1767,7 @@ SC_.room={orbit:true,cam:camG,scene:sceneG,
    const n=Object.keys(G.saved).length;say(n?`<em>${n} of ${LEVELS.length} pieces on their plinths.</em> <span style="opacity:.7">Drag to walk along the row.</span>`:`<em>The room is empty.</em> Break something first.`);
    acts(`<button class="btn main" data-act="back" type="button">${n<LEVELS.length?"Keep working":"Back to the antiques"}</button>`);
    const self=this,list=LEVELS.slice();let i=0;this.gap=7;this.span=(list.length-1)*this.gap;
-   (function step(){if(G.scene!=="room")return;if(i>=list.length){self.ready=true;return}const lv=list[i],idx=i++,x=(idx-(list.length-1)/2)*self.gap,saved=G.saved[lv.id];
+   (function step(){if(G.scene!=="room")return;if(i>=list.length){self.ready=true;return}const lv=list[i],idx=i++,x=(idx-(list.length-1)/2)*self.gap,saved=displayedTake(G.saved[lv.id]);
      const pl=makePlinth(saved?Math.max(buildPlW(lv,saved.res),2.4):2.6);pl.position.x=x;stageG.add(pl);
      if(saved){const w=buildWork(lv,saved.res);w.root.position.x=x;stageG.add(w.root);self.items.push({lv,w,x,saved,seq:breathSeq(saved.res)})}else{const w=buildWork(lv,{},{mount:false});[w.body,w.extra,w.headM,w.footM].forEach(m=>{if(m){m.material=waitMat;m.castShadow=false}});const add=(r,X,Y,Z,c)=>{const g=ghostMesh(new THREE.SphereGeometry(r,32,20),c,.2);g.position.set(X,Y,Z);w.root.add(g)};
        if(lv.parts.head)add(w.headR,(lv.hx-240)*S3,w.neckY+w.headR*.72,lv.hz||0,lv.parts.head.col);if(lv.parts.foot)add(w.footR*.94,0,w.footR*.9,0,lv.parts.foot.col);if(lv.hands)lv.hands.forEach(q=>add(w.handR,q[0],lv.bottom*S3+w.y0+q[1]-8.5,q[2],lv.parts.hand.col));w.root.position.x=x;stageG.add(w.root);self.items.push({lv,x,wait:w})}setTimeout(step,10)})()},

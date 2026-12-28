@@ -7,7 +7,20 @@
 
 Start with **Hermanubis**. A single ruby head against pale marble exposes the quality of the glass, the seam and the player’s touch. Then try **Child with a dog** to check an opaque supporting bowl, and **The Cosmic Buddha** to see whether head, hands and base read as one intervention.
 
-## What the first branch changes
+## Second pass · The mark of a pause
+
+Start with Hermanubis and make two ruby heads. Keep the pipe turning on the first. On the second, pause briefly while blowing and then resume turning. Look for the heavier shoulder as the piece cools. On the second reveal, switch between **Latest** and **Previous display**. Choose **Exhibit this** on the one you want to keep.
+
+| Change | What to look for | Limits |
+| --- | --- | --- |
+| Heat and weight · 1, 2, 4, 5, 8 | Sixteen sectors rotate with the glass. A hot patch yields sooner. A patch resting on steel cools, flattens and thickens. A rolling pass evens out the distortion. The changing surface affects the glow. The cooled wall affects refraction, absorption and the silhouette in the room. | This is one circumferential band with a smooth falloff towards the ends. The gauge and failure thresholds still use mean values. The glass changes base profile on detachment. |
+| Failure · 10 | A sagging gather necks and drops. A burst opens near the thinnest patch. A crack travels across the surface before part of the shell comes away. Reduced motion goes straight to the retry prompt. | These are animations built from the last mesh. Crack paths are stylised. |
+| Exhibition · 12, 39 | Preview the latest piece, the previous display and the best score when distinct. An explicit choice changes the display. Technical records and notebook discoveries remain intact. | Only the exhibit and technical record persist. Choose before leaving the reveal. |
+| Offline playtest · 46 | One HTML file contains the renderer and all 15 scans. Author credits and scan notices travel with it. | Requires WebGL. Uses system fonts. A kiosk reset and an approved-work archive remain open. |
+
+The build is for private review on `studio/glass-realism`. No feedback from Qi Zhuo is recorded for this pass. The next test is whether a player can point to the shoulder formed during a pause before seeing either score.
+
+## First pass
 
 These are working changes to test. The original game remains on main.
 
@@ -20,9 +33,9 @@ These are working changes to test. The original game remains on main.
 | Stone and light | Fine pits affect roughness and shading. Split reflections, darker panels, a stronger rim light and a patterned pool of light give the surfaces more contrast. | Verify the new shaders on a real GPU. The pool of light is a texture, not a ray-traced result. |
 | Fit | The opening guide accounts for the actual size of the blown bowl. | The contact region is still estimated from a width. Some undersized bowls cannot reach the target. |
 
-## What to improve next
+## Original improvement list
 
-The priorities below are proposals for playtesting. The game's museum accident is fictional. Decisions about Qi Zhuo’s practice and the presentation of his work belong in a conversation with him.
+The numbered proposals are retained for reference. The second-pass table records the work done against them. The game's museum accident is fictional. Decisions about Qi Zhuo’s practice and the presentation of his work belong in a conversation with him.
 
 ### First priority · Let the player see what their hands did
 
@@ -35,7 +48,7 @@ The priorities below are proposals for playtesting. The game's museum accident i
 7. **Give the jacks two jobs.** Let the player choose where to grip and how quickly to open. A cold rim should resist. A hot one should flare.
 8. **Keep a continuous shape through detachment.** Follow the neck, the separation mark and the lip into the cooling piece. Preserve the player's asymmetry through the profile change.
 9. **Show the fit.** Place the actual footprint over the bowl from above. Reveal an unsupported edge or a pinch at the join before the player commits.
-10. **Give each failure a different ending.** Let a drip stretch and fall, a thin wall open locally and a cold crack travel across the surface. Currently all three use the same 28 fragments.
+10. **Give each failure a different ending.** Let a drip stretch and fall, a thin wall open locally and a cold crack travel across the surface. The original used the same 28 fragments for all three.
 11. **Make recovery a choice.** Offer one last turn, reheat or return to the bench before failure. Let players keep a slightly crooked rescue.
 12. **Let the player choose the exhibited version.** Put the best technical result beside the latest one. Allow the less perfect object to stay in the room.
 
@@ -95,6 +108,11 @@ The priorities below are proposals for playtesting. The game's museum accident i
 | Two technically different takes | A player can keep the piece they prefer and explain their choice. |
 | One phone and one exhibition screen | The same gesture has a comparable outcome and the small screen keeps the contact point visible. |
 
-## Verification of the first branch
+## Test notes
 
 Run `node tests/breath.cjs` at the repository root. The checks cover 29 parts across 15 antiques, three gather masses and four update rates, plus the five training steps, heat exchange, old save parameters and rim targets. These are deterministic code tests. The game still needs a visual pass on the target hardware and a session with a glassblower. No live release is implied by this branch.
+
+
+Run `node tests/local-glass.cjs` to compare heating, steel contact, movement and saved geometry at both mesh resolutions. In one scripted trial the radial spread fell from 16.0% to 7.2% after a second of rolling. These numbers describe this model only. Run `node tests/gallery.cjs` to check both languages, earlier saves, ties, previews and exhibit selection.
+
+For an offline build, install Three.js 0.160.0 locally and run `node tools/pack.cjs node_modules/three Second-Breath-Glass-Study.html` from the repository root. Choose a new filename for each build. To run the optional integration check with jsdom and @napi-rs/canvas installed, use `node tests/studio.cjs Second-Breath-Glass-Study.html`. Add `phone` for portrait dimensions. This loads all scans and exercises the shop, three failures, retry, cooling, exhibition and the room with the WebGL draw calls stubbed. It cannot verify the appearance of a browser frame or real touch input.
