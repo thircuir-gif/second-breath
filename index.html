@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Second Breath</title>
-<meta name="claude:search" content="Second Breath is a glassblowing game made for the artist Qi Zhuo. Pick one of sixteen sculptures, watch it break, then gather, colour and blow the glass sphere that replaces what was lost. The finished glass glows with the rhythm of the breath you blew into it, and finished works stand in a room you can walk along. Pale museum gallery, dark hot shop, in English and Chinese.">
+<meta name="claude:search" content="Second Breath is a glassblowing game made for the artist Qi Zhuo. Pick one of sixteen sculptures, watch it break, then gather, colour and blow the glass sphere that replaces what was lost. Cool the glass and fit it to the stone. Walk among the finished works in the gallery. Pale museum gallery, dark hot shop, in English and Chinese.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500;700&family=Noto+Serif+SC:wght@400&display=swap">
@@ -152,7 +152,7 @@ body.contact #acts .btn.main:hover{background:#236144}
 <div id="title" hidden>
   <div class="cn">第二口气</div>
   <h1>Second Breath</h1>
-  <p>An antique breaks in its gallery. Gather molten glass, colour it, and blow the sphere that takes the place of what was lost. The glass keeps your breath.</p>
+  <p>An antique breaks in its gallery. Gather molten glass, colour it, and blow the sphere that takes the place of what was lost. Fit the glass to the stone.</p>
   <div class="row"><button class="btn main" id="bStart" type="button">Begin</button><button class="btn" id="bRoom2" type="button">See the room</button><button class="btn" id="bArtist2" type="button">The artist</button><button class="btn" id="bTrain" type="button">Practice</button></div>
 </div>
 <div id="panel"><div id="say"></div><div id="acts"></div></div>
@@ -380,7 +380,9 @@ const ZH={
  "How much of the upward gaze survives when the face becomes a sphere?": "当面孔变成球体，还能看出她在仰望吗？",
  "3D study after the museum object": "根据馆藏实物重塑的三维模型",
  "The Stargazer · 1993.165 · Cleveland Museum of Art, Open Access": "《观星者》 · 1993.165 · 克利夫兰艺术博物馆，开放获取",
-"The glass keeps your breath.":"玻璃会留住你的气息。"," It glows with the breath you blew into it.":"它随着你吹进去的气息发光。","Still waiting":"还在等","True colour":"真实颜色","New notebook pages":"新的笔记",
+"Fit the glass to the stone.":"让玻璃与石像相合。",
+"The glass is cold. Turn the sculpture to inspect the neck.":"玻璃已经冷却。转动雕像，看看颈部的断面。",
+"Place the head":"安放头部","Still waiting":"还在等","True colour":"真实颜色","New notebook pages":"新的笔记",
 "Needs a glass head, a glass base and a glass hand.":"需要玻璃头部、玻璃底座和一只玻璃手。",
 "The same mist grey again, small, for the hand she lost.":"还是同样的雾灰色,小一点,补上她失去的那只手。",
 "A small sphere of the same turquoise, for the hand he lost.":"一个同样青绿的小球,补上他失去的那只手。",
@@ -849,7 +851,7 @@ function makeGlass(kind,col,matte,o){const g=newGeo();const t=glassTints(col,o.t
   // Rotate the cords across the UV seam for each object, without cloning textures.
   const uv=g.attributes.uv,phase=((o.seed||1)*.618033989)%1;
   for(let j=0;j<uv.count;j++)uv.setX(j,uv.getX(j)+phase);
-  const m=new THREE.Mesh(g,glassMaterial(col,matte,o.tn,kind,o.lump));m.castShadow=col.op>.5;m.receiveShadow=false;m.userData.kind=kind;m.userData.radius=o.R;m.userData.glow=col3(mix(col.low,col.deep,.35));
+  const m=new THREE.Mesh(g,glassMaterial(col,matte,o.tn,kind,o.lump));m.castShadow=col.op>.5;m.receiveShadow=false;m.userData.kind=kind;m.userData.radius=o.R;
   if(col.op<.55||kind==="bowl")fitGlassWall(m,kind,o,col.op<.55);
   return m}
 const innerMat=new THREE.ShaderMaterial({depthWrite:false,side:THREE.FrontSide,blending:THREE.AdditiveBlending,uniforms:{uD:{value:1}},vertexShader:`varying vec3 vN,vV;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-p.xyz;gl_Position=projectionMatrix*p;}`,
@@ -3053,28 +3055,6 @@ function chipRect(){return PORTRAIT?{x:16,y:78,w:W-32,h:172}:{x:W-322,y:52,w:306
 
 /* lowers the gallery lights themselves, so what is seen through the glass dims with the room */
 function dim(x){key.intensity=2.15*x;fillG.intensity=.73*x;rimG.intensity=1.03*x;innerMat.uniforms.uD.value=x;const f=m=>{if(!m||m.envMapIntensity==null)return;if(m.userData.e0==null)m.userData.e0=m.envMapIntensity;m.envMapIntensity=m.userData.e0*x};f(floorG.material);stageG.traverse(o=>{if(Array.isArray(o.material))[...new Set(o.material)].forEach(f);else f(o.material)})}
-/* ───── the second breath ─────
-   While you blow, the strength of your breath is written down ten times a second. The finished glass glows with that same rhythm. */
-function packBreath(a){if(!a||!a.length)return null;const o=[];let z=0;for(const v of a){if(v<6){if(++z>9||!o.length)continue}else z=0;o.push(v)}while(o.length&&o[o.length-1]<6)o.pop();if(!o.length)return null;if(o.length<4){o.unshift(0);o.push(0)}
-  const N=Math.min(90,o.length),d=[];for(let i=0;i<N;i++){const f=i/(N-1)*(o.length-1),k=f|0;d.push(Math.round(lerp(o[k],o[Math.min(o.length-1,k+1)],f-k)))}return{d}}
-// An unblown piece stays quiet. A missing record never generates a pulse.
-function breathSeq(res){
-  let at=0;const q=[];
-  for(const k of ["foot","head","hand"]){
-    const r=res?.[k],b=r?.br;
-    if(!Array.isArray(b?.d)||b.d.length<2||!b.d.some(v=>v>0))continue;
-    const dur=clamp(b.d.length/90*10,1.5,9);
-    q.push({k,b,at,dur,own:true,col:glassColour(r.recipe)});at+=dur+.5;
-  }
-  q.total=at;return q;
-}
-const envAt=(s,t)=>{const u=(t-s.at)/s.dur;if(u<0||u>1)return 0;const f=u*(s.b.d.length-1),i=f|0;return lerp(s.b.d[i],s.b.d[Math.min(s.b.d.length-1,i+1)],f-i)/99*sstep(0,.06,u)*sstep(1,.94,u)};
-function glowGlass(m,k,swell=1){if(!m)return;const u=m.userData,e=m.material;if(!u.c0){u.c0=e.emissive.clone().multiplyScalar(e.emissiveIntensity);e.emissiveIntensity=1}e.emissive.setRGB(u.c0.r+u.glow.r*k,u.c0.g+u.glow.g*k,u.c0.b+u.glow.b*k);if(swell)m.scale.setScalar(1+.035*Math.min(1,k)*swell)}
-/* one work, one moment: returns how strongly it is breathing */
-function breatheWork(w,seq,t,amp=.6){const tt=((t%(seq.total+2.2))+seq.total+2.2)%(seq.total+2.2);let m=0;for(const s of seq){const e=envAt(s,tt);m=Math.max(m,e);if(s.k==="head")glowGlass(w.orb,e*amp);else if(s.k==="foot"){glowGlass(w.bowl,e*amp,0);if(w.caus)w.caus.material.opacity=.62+.38*e}else(w.handsM||[]).forEach((h,i)=>{if(!i)glowGlass(h,e*amp);else h.scale.copy(w.handsM[0].scale)})}return m}
-/* the breath as a line, in the colours of the glass, with a point that travels along it */
-function breathLine(c,seq,x,y,w,h,t,lw=1.6){if(!seq.length)return;const T=seq.total-.5,now=t==null?-1:t%(seq.total+2.2);for(const s of seq){const x0=x+s.at/T*w,ww=s.dur/T*w,d=s.b.d;c.beginPath();for(let i=0;i<d.length;i++){const X=x0+i/(d.length-1)*ww,Y=y-d[i]/99*h;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle=rgb(mix(s.col.deep,[60,62,66],s.col.op>.5&&s.col.deep[0]>190?.45:.12));c.lineWidth=lw;c.lineJoin="round";c.stroke();
-    if(now>=s.at&&now<=s.at+s.dur){const u=(now-s.at)/s.dur;c.beginPath();c.arc(x0+u*ww,y-envAt(s,now)*h,lw*2.4,0,7);c.fillStyle="#2b2d2f";c.fill()}}}
 /* what is missing, drawn as breath on a cold window: only its edge, in the colour it is waiting for */
 const ghostMats=[];
 function ghostMat(col){const l=(col.deep[0]+col.deep[1]+col.deep[2])/3,m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uC:{value:col3(mix(col.deep,[78,86,98],l>150?.5:.1))},uO:{value:0},uB:{value:0}},vertexShader:`varying vec3 vN,vV;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-p.xyz;gl_Position=projectionMatrix*p;}`,
@@ -3119,7 +3099,7 @@ function recordTakes(id,res){
   return takes;
 }
 const go=(name,arg)=>{dim(1);if(G.sn&&G.sn.exit)G.sn.exit();G.scene=name;
-  $("bView").hidden=name!=="blow";$("bRoom").hidden=["blow","lip","anneal","gather","contact"].includes(name);
+  $("bView").hidden=name!=="blow";$("bRoom").hidden=["blow","lip","anneal","gather","contact","mountHead"].includes(name);
   if(name==="gather"||(name==="blow"&&G.train)){
     shop3.motion=null;shop3.yoke.seated=false;shop3.lastG.set(0,0,0);shop3.rig.position.z=0
   }
@@ -3311,8 +3291,11 @@ addEventListener("keydown",e=>{
   if(G.scene==="blow"&&e.key.toLowerCase()==="v"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){
     e.preventDefault();$("bView").click();return
   }
-  if(G.scene==="reveal"){
-    if(e.key==="Escape"&&G.sn.detail>=0){G.sn.act("full");return}
+  if(G.scene==="mountHead"&&!e.repeat&&(e.key==="Enter"||e.code==="Space")&&e.target?.tagName!=="BUTTON"){
+    e.preventDefault();G.sn.act("mount");return
+  }
+  if(G.scene==="reveal"||G.scene==="mountHead"){
+    if(G.scene==="reveal"&&e.key==="Escape"&&G.sn.detail>=0){G.sn.act("full");return}
     if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
       e.preventDefault();G.drag=0;G.yaw+=(e.key==="ArrowLeft"?-1:1)*.10;return
     }
@@ -3418,7 +3401,7 @@ SC_.title={orbit:true,cam:camG,scene:sceneG,
    $("bStart").dataset.en=Object.keys(G.saved).length?"Continue":"Begin";$("bStart").textContent=L($("bStart").dataset.en);$("title").hidden=false;
    setStage([]);setTimeout(()=>{if(G.scene!=="title")return;const lv=LEVELS.find(l=>l.id==="crossed");const ideal=(r)=>({rRatio:1,sag:0,lump:0,tn:1,recipe:r,rimW:(lv.baseW/lv.footR)*1.04});
      const w=buildWork(lv,{head:ideal(lv.parts.head.recipe),foot:ideal(lv.parts.foot.recipe),hand:ideal(lv.parts.hand.recipe)});this.w=w;setStage([w.root,makePlinth(w.width*1.2)]);this.ready=true},30)},
- update(dt){if(!this.w)return;G.drag*=.94;G.yaw+=G.drag*dt*18;this.w.root.rotation.y=G.yaw+Math.sin(G.t*.35)*.34+.1;const br=reduceMotion?.4:Math.pow(.5-.5*Math.cos(G.t*1.15),1.4);glowGlass(this.w.orb,br*.42);glowGlass(this.w.bowl,br*.34,0);this.w.handsM.forEach((h,i)=>i?h.scale.copy(this.w.handsM[0].scale):glowGlass(h,br*.36));if(this.w.caus)this.w.caus.material.opacity=.55+.4*br;
+ update(dt){if(!this.w)return;G.drag*=.94;G.yaw+=G.drag*dt*18;this.w.root.rotation.y=G.yaw+Math.sin(G.t*.35)*.34+.1;
    const h=this.w.height;if(PORTRAIT){
      // Reserve the upper part of the canvas between the navigation and the live, localised title.
      const top=58/innerHeight,bottom=$("title").getBoundingClientRect().top/innerHeight-.024;
@@ -3700,7 +3683,7 @@ SC_.blow={spaceBlows:true,cam:camH,scene:sceneH,inset:true,
      const strength=G.blow||this.puffTime>0?1:MIC.k;
      simStep(s,dt,{blow:blowing,k:strength,turn:turnIn,place,contactR:m.contactR,rollZ:prev.z-MAR_Z});
      if(blowing)this.puffTime=this.puffTime<=dt+1e-7?0:this.puffTime-dt;
-     if(!s.br){s.br=[];s.bt=0}s.bt+=dt;if(s.bt>=.1-1e-7&&s.br.length<900){s.bt=Math.max(0,s.bt-.1);s.br.push(Math.round(clamp(s.p)*99))}if(G.train)trainTick(s,dt,this);if(s.turn<.25||s.sag>.25)NOTE.unlock("turn");if(s.T<790||s.T>1130)NOTE.unlock("range");if(s.tn<.62)NOTE.unlock("wall");if(place==="marver")NOTE.unlock("marver");if(place==="hole")NOTE.unlock("hole");if(s.stress>.2)NOTE.unlock("crack");
+     if(G.train)trainTick(s,dt,this);if(s.turn<.25||s.sag>.25)NOTE.unlock("turn");if(s.T<790||s.T>1130)NOTE.unlock("range");if(s.tn<.62)NOTE.unlock("wall");if(place==="marver")NOTE.unlock("marver");if(place==="hole")NOTE.unlock("hole");if(s.stress>.2)NOTE.unlock("crack");
      const blend=-Math.expm1(-dt*7.3);
      this.pos+=((hold.hole?1:0)-this.pos)*blend;this.mar+=((hold.marver&&!hold.hole?1:0)-this.mar)*blend;A.set(.35+this.pos*.6,s.p,clamp(s.rolled*m.contactR*5/4.6));
      if(s.fail){this.failDialog(s.fail);go("failed");return}this.coach(s)}
@@ -4051,14 +4034,14 @@ SC_.lip={spaceBlows:true,cam:camH,scene:sceneH,
 /* — the moment of contact · every sculpture with a glass base — */
 $("studyPick").onchange=e=>contactStudy(Number(e.target.value));
 function bowlRecord(s){
-  return {br:packBreath(s.br),phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,
+  return {phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,
     sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,rimW:G.rimW};
 }
 function contactStudy(index=LEVELS.findIndex(l=>l.id==="dragonguanyin")){
   if(!LEVELS[index]?.parts.foot)return;
   G.lv=index;G.part="foot";G.done={};G.train=null;G.drag=0;
   const lv=LEVELS[G.lv],p=lv.parts.foot;
-  // A prepared study has no invented breath and never writes to the collection.
+  // A prepared study never writes to the collection.
   const s=G.run=newRun(lv,G.part,1,{...p.recipe});
   s.R=s.Rt;s.phase=1.8;s.tn=1;s.sag=.036;s.lump=.045;
   G.rimW=1.04*lv.baseW/lv.footR;
@@ -4209,7 +4192,7 @@ addEventListener("keydown",e=>{
 SC_.anneal={cam:camG,scene:sceneG,
  enter(){shop(true);const lv=LEVELS[G.lv];this.lv=lv;const s=G.run;this.dur=reduceMotion?1.2:4.4;
    const sc=scoreRun(s,lv,G.part,G.part==="foot"?(G.rimErr||0):0);
-   const r={br:packBreath(s.br),phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,score:sc,rimW:G.part==="foot"?G.rimW:undefined};if(G.part==="foot"&&s.imprint)r.imprint={...s.imprint};G.done[G.part]=r;this.r=r;
+   const r={phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,score:sc,rimW:G.part==="foot"?G.rimW:undefined};if(G.part==="foot"&&s.imprint)r.imprint={...s.imprint};G.done[G.part]=r;this.r=r;
    A.set(.12,0);say((NOTE.unlock("anneal"),0)||`<em>In the annealer.</em> Held near 480 °C, then cooled for twelve hours so the stress leaves the glass.`);
    const p=lv.parts[G.part],col=glassColour(r.recipe),R=G.part==="head"?(lv.headR||70)*S3*r.rRatio:G.part==="hand"?(lv.handR||50)*S3*r.rRatio*1.5:bowlRadius(lv,r),kind=G.part==="foot"?"bowl":"orb";
    const m=makeGlass(kind,col,p.matte,{R,rimW:r.rimW,...glassMemory(r,kind),lump:r.lump,tn:r.tn,seed:hotSeed(lv,G.part)});if(r.imprint)pressBowl(m,stoneSeat(m,lv,r),r.imprint.depth,r);const foot=this.footShade=restGlass(m,R);m.material.emissive=new THREE.Color(0);this.m=m;this.R=R;
@@ -4225,9 +4208,71 @@ SC_.anneal={cam:camG,scene:sceneG,
    frame(camG,0,this.R*.72-.3,this.R*3.5+.6,this.R*3,0,0,0,1);
    document.body.classList.toggle("shop",e<.5);
    if(G.t>this.dur){sceneG.background=col3(GALLERY_BG);sceneG.fog.color.copy(sceneG.background);this.m.material.emissiveIntensity=0;
-     const lv=this.lv,rest=partsOrder(lv).filter(k=>!G.done[k]);if(rest.length){G.part=rest[0];G.recipe={};go("interlude")}else go("reveal")}},
+     if(G.part==="head")go("mountHead");else afterCooling()}},
  draw(c){const k=clamp(G.t/this.dur);c.fillStyle=rgb(mix([239,230,218],[60,62,66],sstep(.2,.8,k)));c.font=`${PORTRAIT?23:13}px Karla,Arial`;c.textAlign="center";c.fillText(`${Math.round(lerp(482,20,k))} °C · hour ${Math.round(k*12)} of 12`,W*.5,PORTRAIT?H*.2:H*.11);c.textAlign="left"}
 };
+function afterCooling(yaw){
+  const rest=partsOrder(LEVELS[G.lv]).filter(k=>!G.done[k]);
+  if(rest.length){
+    G.part=rest[0];G.recipe={};go("interlude");
+  }else go("reveal",yaw!==undefined);
+  if(yaw!==undefined)G.yaw=yaw;
+}
+
+/* The player places the cold head. Keep the exact neck seat from buildWork,
+   including the offset of a stone already seated in a glass base. */
+SC_.mountHead={orbit:true,cam:camG,scene:sceneG,
+ enter(){
+   galleryMode();A.set(0,0);
+   const lv=LEVELS[G.lv],w=this.w=buildWork(lv,G.done);
+   setStage([w.root,makePlinth(Math.max(w.width*1.2,3))]);
+   this.dest=w.orb.position.clone();this.r=w.orb.userData.radius;
+   this.gap=Math.max(.48,this.r*1.52);
+   this.placed=false;this.elapsed=0;this.moving=false;
+   G.drag=0;
+   crumb(lv.name);
+   say("The glass is cold. Turn the sculpture to inspect the neck.");
+   acts('<button type="button" class="btn main" data-act="mount">Place the head</button>');
+   this.update(0);
+ },
+ act(a){
+   if(a!=="mount"||this.moving)return;
+   this.moving=true;G.drag=0;say("");acts("");
+ },
+ update(dt){
+   const w=this.w;
+   G.drag*=.91;G.yaw+=G.drag*dt*18;
+   w.root.rotation.y=G.yaw;
+   if(this.moving)this.elapsed+=dt;
+   const t=this.elapsed;
+   const drop=this.moving&&reduceMotion?1:sstep(0,1.04,t);
+   const height=(1-drop)*this.gap;
+   w.orb.position.y=this.dest.y+height;
+   // The darkening at the neck belongs to the glass, not to the gap.
+   const port=w.ports[0];
+   port.y=w.orb.position.y-w.body.position.y;
+   port.w=this.r*(1-sstep(0,.5*this.r,height));
+   if(drop===1&&!this.placed){this.placed=true;A.clink()}
+   const full=reduceMotion?+this.placed:sstep(1.42,2.54,t);
+   const more=partsOrder(LEVELS[G.lv]).some(k=>!G.done[k]);
+   if(more)frame(camG,0,w.height*.5-1.05,w.height+3.5,w.width,0,0,0,1.02);
+   else if(PORTRAIT)frame(camG,0,0,w.height/.53,w.frameWidth,0,-.1,0,1);
+   else frame(camG,0,w.height*.5-1.05,w.height+3.5,w.frameWidth,-.09,0,0,1.02);
+   if(full<1){
+     const p=this.dest.clone().applyQuaternion(w.root.quaternion);
+     const extent=Math.max(this.r,.39);
+     const d=extent*(Math.max(7.2,4.6/camG.aspect)/(2*Math.tan(camG.fov*Math.PI/360))+.55);
+     const center=p.clone();center.y+=this.gap*.24;
+     const eye=center.clone().add(V3(0,d*.10,d));
+     const pull=camG.position.clone(),end=camG.quaternion.clone();
+     camG.position.copy(eye);camG.lookAt(center);
+     camG.position.lerp(pull,full);camG.quaternion.slerp(end,full);
+   }
+   if(full===1&&(!reduceMotion||t>=.35))afterCooling(G.yaw);
+ },
+ exit(){this.w=null;G.drag=0}
+};
+
 SC_.interlude={orbit:true,cam:camG,scene:sceneG,
  enter(){const lv=LEVELS[G.lv];this.lv=lv;galleryMode();say(`<em>One down.</em> Now the ${partLabel(G.part)}.`);acts(`<button class="btn main" data-act="go" type="button">Go to the furnace</button>`);
    const w=buildWork(lv,G.done);this.w=w;setStage([w.root,makePlinth(Math.max(w.width*1.2,3))]);
@@ -4256,15 +4301,16 @@ function plaque(lv,res){
   const hcm=Math.round((lv.bottom-lv.neckY)*lv.cmpx+(res.head?res.head.R*1.7:lv.neckY*lv.cmpx)+(res.foot?footRadius*1.52:0)),w=Math.round(Math.max(res.foot?footRadius*2:lv.baseW*2*lv.cmpx,res.head?res.head.R*2:0));
   const acc=accidentOf(res);return{title:`Second Breath No. ${lv.i+1}${acc?`, “${acc.name}”`:""}, ${new Date().getFullYear()}`,mat:`${lv.dims}, blown glass`,dim:`${hcm} × ${w} × ${w} cm`}}
 SC_.reveal={orbit:true,cam:camG,scene:sceneG,
- enter(){
-   const lv=this.lv=LEVELS[G.lv];galleryMode();A.set(0,0);A.clink();NOTE.unlock("team");
+ enter(mounted=false){
+   this.mounted=mounted;
+   const lv=this.lv=LEVELS[G.lv];galleryMode();A.set(0,0);if(!mounted)A.clink();NOTE.unlock("team");
    this.detail=-1;this.takes=recordTakes(lv.id,G.done);this.preview(0);
    crumb(`No. ${lv.i+1} of ${LEVELS.length} · ${lv.name}`);
-   this.revealTimer=setTimeout(()=>{if(G.scene!=="reveal")return;A.bell();this.controls()},reduceMotion?200:3500);
+   this.revealTimer=setTimeout(()=>{if(G.scene!=="reveal")return;A.bell();this.controls()},mounted||reduceMotion?200:3500);
  },
  preview(index){
    const t=this.takes[index];this.index=index;this.res=t.res;this.total=t.total;this.n=grade(t.total);
-   this.hush=false;this.breathStart=G.t;this.seq=breathSeq(t.res);this.acc=accidentOf(t.res);
+   this.acc=accidentOf(t.res);
    const w=this.w=buildWork(this.lv,t.res);setStage([w.root,makePlinth(Math.max(w.width*1.2,3))]);
    this.views=[w.orb,...(w.handsM||[]),w.bowl].filter(Boolean);
  },
@@ -4281,7 +4327,7 @@ SC_.reveal={orbit:true,cam:camG,scene:sceneG,
      return;
    }
    const lines=verdict(this.res),good=this.n===3?"The glass sits as though it had always been there.":this.n===2?"The curator nods. It holds.":this.n===1?"It stands, but the curator is frowning.":"Every slip left a mark.";
-   say(this.acc?`<em>A happy accident: ${this.acc.name}.</em> ${this.acc.line} <span style="opacity:.7">${DRAG_HINT}</span>`:`<em>${good}</em> ${lines.join(" ")}${this.seq.some(s=>s.own)?" It glows with the breath you blew into it.":""} <span style="opacity:.7">${DRAG_HINT}</span>`);
+   say(this.acc?`<em>A happy accident: ${this.acc.name}.</em> ${this.acc.line} <span style="opacity:.7">${DRAG_HINT}</span>`:`<em>${good}</em> ${lines.join(" ")} <span style="opacity:.7">${DRAG_HINT}</span>`);
    const allDone=LEVELS.every(l=>G.saved[l.id]);
    acts(compare+`<button class="btn inspect" type="button" data-act="inspect">Inspect glass</button><button class="btn" data-act="card" type="button">Save the card</button><button class="btn" data-act="again" type="button">Blow it again</button>`+`<button class="btn${allDone?"":" main"}" data-act="next" type="button">Choose another</button>`+(allDone?`<button class="btn main" data-act="room" type="button">Walk into the room</button>`:""));
    if(focus)document.querySelector(`#acts [data-act="${focus}"]`)?.focus({preventScroll:true});
@@ -4293,7 +4339,7 @@ SC_.reveal={orbit:true,cam:camG,scene:sceneG,
    const fade=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,rgb(GALLERY_BG,0));g.addColorStop(1,rgb(GALLERY_BG,1));c.fillStyle=g;c.fillRect(rx,ry,rw,rh)};
    fade(0,20+dh-170,0,20+dh,0,20+dh-170,cw,171);if(dx>1){fade(dx+120,0,dx,0,dx,20,120,dh);fade(dx+dw-120,0,dx+dw,0,dx+dw-120,20,120,dh)}
    const L=90;let y=1216;c.fillStyle="#2b2d2f";c.font='italic 66px Cormorant,Georgia,serif';c.fillText(pl.title,L,y);y+=56;c.font='30px Karla,Arial,sans-serif';c.fillStyle="#55595c";c.fillText(pl.mat,L,y);y+=42;c.fillText(pl.dim,L,y);y+=42;c.fillText(`After ${lv.name}`,L,y);y+=40;c.font='24px Karla,Arial,sans-serif';let per=lv.period;while(c.measureText(per).width>cw-2*L&&per.includes(","))per=per.slice(0,per.lastIndexOf(","));c.fillText(per,L,y);y+=66;
-   sealDraw(c,L+58,y,this.n,44);breathLine(c,this.seq,L+330,y+22,cw-2*L-330,56,null,3);if(this.acc)stampDraw(c,L+218,y,28);y+=84;c.font='26px Karla,Arial,sans-serif';c.fillStyle="#7c8083";c.fillText("Second Breath, a game made for the artist Qi Zhuo (齐倬)",L,y);return cv},
+   sealDraw(c,L+58,y,this.n,44);if(this.acc)stampDraw(c,L+218,y,28);y+=84;c.font='26px Karla,Arial,sans-serif';c.fillStyle="#7c8083";c.fillText("Second Breath, a game made for the artist Qi Zhuo (齐倬)",L,y);return cv},
  async saveCard(btn){const set=t=>{if(btn)btn.textContent=L(t)};set("Preparing…");const cv=this.card(),name=`second-breath-no-${this.lv.i+1}.png`;
    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));let dl=null;try{if(window.claude&&claude.use)dl=await Promise.race([claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),2500))])}catch(_){}
    const showIt=()=>{showDialog(`<h2>Your catalogue card</h2><p>Press and hold the image, or right-click it, to save it.</p><img alt="Catalogue card for ${this.lv.name}" src="${cv.toDataURL("image/png")}" style="width:100%;height:auto"><button class="btn" id="dOk" type="button">Close</button>`);set("Save the card")};
@@ -4315,9 +4361,8 @@ SC_.reveal={orbit:true,cam:camG,scene:sceneG,
      return;
    }
    if(a==="card"){this.saveCard(b);return}if(a==="again")go("intro",G.lv);if(a==="next"){const j=LEVELS.findIndex((l,n)=>n>G.lv&&!G.saved[l.id]),k=j>=0?j:LEVELS.findIndex(l=>!G.saved[l.id]);go("pick",k>=0?k:G.lv)}if(a==="room")go("room")},
- update(dt){G.drag*=.93;G.yaw+=G.drag*dt*18;const w=this.w;w.root.rotation.y=G.yaw+(reduceMotion?0:.34*sstep(.25,3.3,G.t));
-   const up=reduceMotion?1:sstep(.9,3.4,G.t);dim(lerp(.16,1,up));sceneG.background=col3(mix([52,55,60],GALLERY_BG,up));sceneG.fog.color.copy(sceneG.background);
-   const elapsed=G.t-this.breathStart,e=breatheWork(w,this.seq,elapsed-.5,lerp(.55,.36,up));if(elapsed<this.seq.total+1)A.set(0,e*.75);else if(!this.hush){this.hush=true;A.set(0,0)}
+ update(dt){G.drag*=.93;G.yaw+=G.drag*dt*18;const w=this.w;w.root.rotation.y=G.yaw+(this.mounted||reduceMotion?0:.34*sstep(.25,3.3,G.t));
+   const up=this.mounted||reduceMotion?1:sstep(.9,3.4,G.t);dim(lerp(.16,1,up));sceneG.background=col3(mix([52,55,60],GALLERY_BG,up));sceneG.fog.color.copy(sceneG.background);
    const m=this.views[this.detail];
    if(m){
      // Track the selected glass part in world space while the whole sculpture turns.
@@ -4327,9 +4372,8 @@ SC_.reveal={orbit:true,cam:camG,scene:sceneG,
      camG.position.set(p.x,p.y+(bowl?.28:.105)*d,p.z+d);camG.lookAt(p);
    }else if(PORTRAIT)frame(camG,0,0,w.height/.53,w.frameWidth,0,-.1,0,1);
    else frame(camG,0,w.height*.5-1.05,w.height+3.5,w.frameWidth,-.09,0,0,1.02)},
- draw(c){if(this.detail>=0)return;const a=reduceMotion?1:sstep(2.2,3.4,G.t);if(!a)return;c.save();c.globalAlpha=a;const P=PORTRAIT,pl=plaque(this.lv,this.res),px=P?36:W*.62,py=P?H*.655:H*.58,q=P?1.5:1;c.fillStyle="#2b2d2f";c.font=`italic ${P?34:27}px ${LANG==="zh"?'"Noto Serif SC","Songti SC",serif':"Cormorant,Georgia,serif"}`;c.textAlign="left";let title=pl.title;c.fillText(title,px,py,W-px-24);c.font=`${14*q}px Karla,Arial`;c.fillStyle="#4b4f52";c.fillText(pl.mat+", "+pl.dim,px,py+25*q);
-   const bw=P?300:236,by=py+70*q;breathLine(c,this.seq,px,by,bw,28*q,G.t-this.breathStart-.5,1.5*q);
-   const sx=P?px+bw+90:px+36,sy=P?by-14:by+44;sealDraw(c,sx,sy,this.n,P?40:28);if(this.acc)stampDraw(c,sx+(P?150:100),sy,P?25:17);c.restore()}
+ draw(c){if(this.detail>=0)return;const a=this.mounted||reduceMotion?1:sstep(2.2,3.4,G.t);if(!a)return;c.save();c.globalAlpha=a;const P=PORTRAIT,pl=plaque(this.lv,this.res),px=P?36:W*.62,py=P?H*.655:H*.58,q=P?1.5:1;c.fillStyle="#2b2d2f";c.font=`italic ${P?34:27}px ${LANG==="zh"?'"Noto Serif SC","Songti SC",serif':"Cormorant,Georgia,serif"}`;c.textAlign="left";let title=pl.title;c.fillText(title,px,py,W-px-24);c.font=`${14*q}px Karla,Arial`;c.fillStyle="#4b4f52";c.fillText(pl.mat+", "+pl.dim,px,py+25*q);
+   const sx=px+(P?50:36),sy=py+44*q;sealDraw(c,sx,sy,this.n,P?40:28);if(this.acc)stampDraw(c,sx+(P?150:100),sy,P?25:17);c.restore()}
 };
 
 /* — the room: every finished work, in one space — */
@@ -4344,7 +4388,7 @@ SC_.room={orbit:true,cam:camG,scene:sceneG,
    }));this.px*=this.gap/7;this.span=(list.length-1)*this.gap;
    (function step(){if(G.scene!=="room")return;if(i>=list.length){self.ready=true;return}const lv=list[i],idx=i++,x=(idx-(list.length-1)/2)*self.gap,saved=displayedTake(G.saved[lv.id]);
      const pl=makePlinth(saved?Math.max(buildPlW(lv,saved.res),2.4):2.6);pl.position.x=x;stageG.add(pl);
-     if(saved){const w=buildWork(lv,saved.res);w.root.position.x=x;stageG.add(w.root);self.items.push({lv,w,x,saved,seq:breathSeq(saved.res)})}else{const w=buildWork(lv,{},{mount:false});[w.body,w.extra,w.headM,w.footM].forEach(m=>{if(m){m.material=waitMat;m.castShadow=false}});const add=(r,X,Y,Z,c)=>{const g=ghostMesh(new THREE.SphereGeometry(r,32,20),c,.2);g.position.set(X,Y,Z);w.root.add(g)};
+     if(saved){const w=buildWork(lv,saved.res);w.root.position.x=x;stageG.add(w.root);self.items.push({lv,w,x,saved})}else{const w=buildWork(lv,{},{mount:false});[w.body,w.extra,w.headM,w.footM].forEach(m=>{if(m){m.material=waitMat;m.castShadow=false}});const add=(r,X,Y,Z,c)=>{const g=ghostMesh(new THREE.SphereGeometry(r,32,20),c,.2);g.position.set(X,Y,Z);w.root.add(g)};
        if(lv.parts.foot){
          const guide=bowlGuide(lv,.2),dy=guide.userData.support-w.y0;
          guide.position.add(stoneOutline(lv).centre);
@@ -4355,7 +4399,7 @@ SC_.room={orbit:true,cam:camG,scene:sceneG,
  act(a){if(a==="back"){const i=LEVELS.findIndex(l=>!G.saved[l.id]);go("pick",i<0?0:i)}},
  update(dt){G.drag*=.9;this.px=clamp(this.px-G.drag*dt*60,-this.span/2,this.span/2);
    const t=Math.tan(camG.fov*Math.PI/360),d=PORTRAIT?37:38;camG.position.set(this.px,4.4,d);camG.lookAt(this.px,PORTRAIT?2.9:3.5,0);
-   this.items.forEach(it=>{if(it.w){it.w.root.rotation.y=Math.sin(G.t*.25+it.x)*.22;breatheWork(it.w,it.seq,G.t+it.x*.37,.34)}})},
+   this.items.forEach(it=>{if(it.w){it.w.root.rotation.y=Math.sin(G.t*.25+it.x)*.22;}})},
  draw(c){if(!this.ready){c.fillStyle="#55595c";c.font="15px Karla,Arial";c.textAlign="center";c.fillText("Hanging the room…",W/2,H*.4);c.textAlign="left";return}
    for(const it of this.items){const s=toScreen(new THREE.Vector3(it.x,-.45,1.2),camG);if(s.x<-40||s.x>W+40)continue;c.textAlign="center";c.fillStyle="#2b2d2f";c.font=`italic ${PORTRAIT?30:18}px Cormorant,Georgia,serif`;c.fillText(`No. ${it.lv.i+1}`,s.x,s.y);if(it.saved){c.textAlign="left";sealDraw(c,s.x,s.y+(PORTRAIT?34:20),grade(it.saved.total),PORTRAIT?20:11)}else{c.fillStyle="#5b6064";c.font=`${PORTRAIT?21:12.5}px Karla,Arial`;c.fillText("Still waiting",s.x,s.y+(PORTRAIT?32:18))}c.textAlign="left"}}
 };
@@ -4387,7 +4431,7 @@ $("bView").onclick=()=>{
   const el=$("bView");el.dataset.en=shop3.side?"Workshop view":"Side view";
   el.textContent=L(el.dataset.en);shopLayout()
 };
-$("bRoom2").onclick=()=>{A.init();go("room")};$("bRoom").onclick=()=>{if(["blow","gather","lip","anneal"].includes(G.scene))return;A.init();go("room")};
+$("bRoom2").onclick=()=>{A.init();go("room")};$("bRoom").onclick=()=>{if(["blow","gather","lip","anneal","mountHead"].includes(G.scene))return;A.init();go("room")};
 $("bSound").onclick=()=>{const wasBlocked=A.ctx&&A.ctx.state!=="running";A.unlock();if(!wasBlocked)A.on=!A.on;if(!A.on&&A.ctx)A.set(0,0);A.label();if(A.on)A.bell()};
 $("bAbout").onclick=()=>showDialog(`<h2>About this game</h2>
 <p>Made for the artist Qi Zhuo (齐倬), after his <em>Bubble Game</em> series. The glassblower in the hot shop is a stylised portrait of him.</p>

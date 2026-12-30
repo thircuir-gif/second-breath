@@ -2,7 +2,7 @@
 
 A browser game by Jeremie Thircuir, made for the artist Qi Zhuo (齐倬) after his *Bubble Game* series.
 
-An antique breaks in its gallery. You gather molten glass, colour it, and blow the sphere that takes the place of what was lost. The finished glass glows with the rhythm of the breath you blew into it.
+An antique breaks in its gallery. You gather molten glass, colour it, and blow the sphere that takes the place of what was lost. Once the glass head has cooled, fit it to the stone.
 
 This branch includes the full game and a study of how glass fits against stone.
 
@@ -14,7 +14,9 @@ Try **Guanyin on a dragon throne** and gather enough glass for the base. The blo
 
 The colour bench sits by the jars. The marver has its own clean steel table across the aisle. Choose **Crack off** to lower the blowpipe onto rollers. For a bowl, a second iron called a punty takes the glass back to the fire. For a head or hand, a padded cradle takes the weight before the pipe pulls away. The transfer happens automatically.
 
-When the finished work appears, choose **Inspect glass** to see how the glass meets the stone. Drag or use the left and right arrows to turn. Choose **Next detail** for another glass part and **Full sculpture** to return. A recorded breath returns as a line and a glow. An unblown piece remains still. See [the studio notes](GLASS-ROADMAP.md) for offline packaging and tests.
+For a glass head, wait for the annealer to reach room temperature. Drag or use the left and right arrows to turn the sculpture, then tap **Place the head** or press **Enter** to lower the glass onto the neck.
+
+When the finished work appears, choose **Inspect glass** to see how the glass meets the stone. Drag or use the left and right arrows to turn. Choose **Next detail** for another glass part and **Full sculpture** to return. See [the studio notes](GLASS-ROADMAP.md) for offline packaging and tests.
 
 ## When glass meets stone
 

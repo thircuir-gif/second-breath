@@ -118,7 +118,7 @@ console.log('Passed all '+count+' level/part/mass/rate trials, time to 99% radiu
 const memory=Function(next.slice(next.indexOf('function glassMemory('),next.indexOf('function hotSeed('))+';return glassMemory')();
 assert.deepEqual(memory({sag:.6,phase:9.75},'orb'),{sag:.6,phase:9.75,sagDir:[-1,0,0],lean:0});
 assert.deepEqual(memory({sag:.6},'bowl'),{sag:.6*.45,lean:0});
-assert(next.includes('br:packBreath(s.br),phase:s.phase'));
+assert(next.includes('phase:s.phase,sectors:setGlass(s.sectors)'));assert(!next.includes('s.br.push'));
 for(const key of ['hRes','fRes','hr','r','run'])assert(next.includes('...glassMemory('+key+','));
 for(const lv of game.LEVELS)if(lv.parts.foot){
   const scan=fs.readFileSync('scans/'+lv.id+'.js','utf8');

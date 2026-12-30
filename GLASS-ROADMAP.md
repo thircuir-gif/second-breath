@@ -7,6 +7,14 @@
 
 Start with **Hermanubis**. A single ruby head against pale marble exposes the quality of the glass, the seam and the player’s touch. Then try **Child with a dog** to check an opaque supporting bowl, and **The Cosmic Buddha** to see whether head, hands and base read as one intervention.
 
+## Placing the cooled head · 30 December 2026
+
+Once the head has cooled in the annealer, it hangs just above the neck. Turn the sculpture to inspect the fit. Choose **Place the head** to lower it into position. The camera pulls back to show the join before work continues on another part or the finished piece enters the gallery.
+
+Breath still shapes the hot glass. The finished glass stays still, even on earlier saves. The gallery and catalogue cards no longer show a waveform, and the game no longer records or replays a breath.
+
+Desktop and phone simulations cover all 16 sculptures, the 32 glass joins, touch and keyboard placement, English and Chinese controls, and returning to saved pieces.
+
 ## Supporting the blow · 30 December 2026
 
 Jérémie asked about support while blowing. Heavy gathers now use a separate yoke in the aisle. Its roller head pivots as Qi Zhuo lifts the mouthpiece, so the glass dips and the caliper follows it. He lifts clear before walking or transferring. The furnace bearings and finishing bench keep their own jobs. The colour table moved closer to the jars to leave a clear path.
@@ -94,7 +102,7 @@ The studio test checks both grips against the shaft, lip contact at full seal, f
 
 ## Third pass · Look at the join
 
-The reveal and catalogue card keep the line of the maker’s breath. The end screen no longer counts or times puffs. Earlier saves play their original trace. New saves retain only the samples.
+This pass removed puff counts and timings from the end screen. The breath trace it kept on the reveal and catalogue card was retired on 30 December.
 
 Choose **Inspect glass** after the reveal. Drag or use the left and right arrow keys to turn the sculpture. **Next detail** moves to the other glass parts. **Full sculpture** or Escape returns to the original view. Try the Kneeling Winged Monster in profile, the rolled lip under Child with a dog and both hands of The Cosmic Buddha.
 

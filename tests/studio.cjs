@@ -128,6 +128,37 @@ w.THREE.WebGLRenderer=Renderer;w.THREE.PMREMGenerator=class{fromScene(){return {
  go('pick',0);assert.equal(G.sn.items.length,16);
  const step=(n=1)=>{for(let i=0;i<n;i++){G.t+=1/60;G.sn.update?.(1/60)}};
  step(3);startTraining();step(6);assert.equal(G.scene,'blow');G.train=null;
+ function seatHead(useKeys=false){
+   assert.equal(G.scene,'mountHead');
+   const q=G.sn,wk=q.w,save=JSON.stringify(G.saved),cold=wk.orb;
+   const start=cold.position.clone(),end=q.dest.clone();
+   assert(start.y>end.y+.25&&wk.ports[0].w===0);
+   assert(!('br' in G.done.head));assert($('bRoom').hidden);
+   assert($('acts').textContent.includes('Place the head'));
+   step(8);assert(cold.position.equals(start));
+   if(useKeys){
+     $('bLang').click();assert($('acts').textContent.includes('安放头部'));$('bLang').click();
+     w.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight'}));
+     assert(G.yaw>.09);
+     w.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter'}));
+   }else clickAct('mount');
+   let y=start.y;
+   for(let j=0;j<80;j++){
+     step();assert.equal(G.scene,'mountHead');
+     assert(cold.position.y<=y&&cold.position.y>=end.y);
+     assert.equal(cold.position.x,end.x);assert.equal(cold.position.z,end.z);
+     y=cold.position.y;assert.equal(cold.scale.x,1);
+     if(j===30)assert(y<start.y&&y>end.y);
+     const cam=w.__sb.camG;cam.updateMatrixWorld(true);
+     const c=cold.getWorldPosition(new w.THREE.Vector3()).project(cam);
+     assert(Math.abs(c.x)<.6&&Math.abs(c.y)<.69&&Math.abs(c.z)<1,'head outside fitting view');
+   }
+   assert(cold.position.equals(end)&&q.placed&&wk.ports[0].w===q.r);
+   assert.equal(JSON.stringify(G.saved),save);
+   step(78);assert(['interlude','reveal'].includes(G.scene));
+   assert(G.sn.w.orb.position.distanceTo(end)<1e-6,'head moved on reveal');
+   assert.deepEqual(G.sn.w.orb.geometry.attributes.position.array,cold.geometry.attributes.position.array);
+ }
  function glass(i=0){
     G.lv=i;G.done={};G.part="head";G.recipe={ruby:2};G.mass=1;G.run=newRun(LEVELS[i],"head",1,G.recipe);go("blow");step(4);G.blow=true;step(48);G.blow=false;
     let a=shop3.gobGeo.attributes;assert(a.position.array.every(Number.isFinite));assert(a.wallRatio.array.every(Number.isFinite));
@@ -303,7 +334,7 @@ w.THREE.WebGLRenderer=Renderer;w.THREE.PMREMGenerator=class{fromScene(){return {
    const reset=()=>{startTraining();G.train=null;G.sn.update(dt);return G.run};
    const tick=(n=1,turn=.35)=>{for(let j=0;j<Math.round(n*hz);j++){G.t+=dt;G.turnImpulse=turn;G.sn.update(dt)}};
    const tap=()=>{for(const event of ['keydown','keyup'])w.dispatchEvent(new w.KeyboardEvent(event,{key:' ',code:'Space'}))};
-   let s=reset();tap();tick(.46);assert(s.R>s.R0&&s.br.some(Boolean));
+   let s=reset();tap();tick(.46);assert(s.R>s.R0&&s.blown>0&&!('br' in s));
    for(const station of ['hole','marver']){
      s=reset();G.holds[station]=true;tick(1.3);G.holds[station]=false;tap();tick(1.4);
      assert.equal(s.p,0);assert.equal(s.R,s.R0);
@@ -388,7 +419,7 @@ w.THREE.WebGLRenderer=Renderer;w.THREE.PMREMGenerator=class{fromScene(){return {
     if(tr.split)assert(held,'glass must be caught before the tap');
   }
   assert(held&&!shop3.rest.stand.visible);assert.equal(G.scene,'anneal');
-  G.t=4.5;step();assert.equal(G.scene,'reveal');G.sn.controls();step();
+  G.t=4.5;step();seatHead(p===1);assert.equal(G.scene,'reveal');G.sn.controls();step();
   assert.equal(G.sn.takes.length,p+1);assert(G.done.head.sectors.length===48);
   if(p){const q=G.sn;assert(w.document.querySelector('[data-act="exhibit"]'));q.act('take-1');step();q.act('take-0');q.act('exhibit');step();console.log('Exhibit selected',w.document.querySelector('[data-act="exhibit"]').textContent)}
  }
@@ -559,7 +590,7 @@ w.THREE.WebGLRenderer=Renderer;w.THREE.PMREMGenerator=class{fromScene(){return {
      checkKept(G.sn.w,lv,kept);clickAct('go');assert.equal(G.scene,'gather',label);
      const next=G.run=newRun(lv,part,1,lv.parts[part].recipe);
      next.R=next.Rt;next.tn=1;
-     go('anneal');G.t=4.5;step();
+     go('anneal');G.t=4.5;step();if(part==='head')seatHead();
    }
    assert.equal(G.scene,'reveal',label);checkKept(G.sn.w,lv,kept);
    assert.equal(G.sn.w.handsM.length,lv.hands?.length||0,label);
@@ -572,7 +603,13 @@ w.THREE.WebGLRenderer=Renderer;w.THREE.PMREMGenerator=class{fromScene(){return {
  for(const [lv,kept] of exhibits)checkKept(G.sn.items[LEVELS.indexOf(lv)].root.userData.info,lv,kept);
  console.log(footLevels.length+' bases passed early, middle and late contact at two gather sizes, multipart assembly and reload.');
 
- // Check both saved and new traces, including old counters, at every glass join.
+ // Legacy saves with traces must show the same still glass.
+ for(const lv of LEVELS.filter(l=>l.parts.head&&!l.parts.foot&&l.id!=='column')){
+   G.lv=LEVELS.indexOf(lv);G.done={};G.part='head';
+   const h=G.run=newRun(lv,'head',1,lv.parts.head.recipe);
+   h.R=h.Rt;h.tn=1;go('anneal');G.t=4.5;step();seatHead();
+ }
+ console.log('Cold head placement, contact, keyboard, touch controls, EN/ZH and reveal continuity passed.');
  let seen=0,verticesWithAO=0,stargazerAO=0;
  const {camG}=w.__sb,painted=[];
  const context=$('cv').getContext('2d'),text=context.fillText.bind(context);
@@ -591,6 +628,11 @@ w.THREE.WebGLRenderer=Renderer;w.THREE.PMREMGenerator=class{fromScene(){return {
      score:{total:.83,size:1,col:1,round:1,even:1,wall:1}};
   }
   go('reveal');G.t=5;const q=G.sn;q.controls();step();q.draw(context);
+  assert(!('seq' in q));
+  for(const mesh of q.views){
+    const c=mesh.material.emissive.clone(),size=mesh.scale.clone();
+    for(const t of [.73,1.04,4.5]){G.t=t;q.update(.016);assert(mesh.scale.equals(size)&&mesh.material.emissive.equals(c))}
+  }
   const a=q.w;assert.equal(q.views.length,Number(!!l.parts.head)+Number(!!l.parts.foot)+(l.hands?.length||0));
   assert(Number.isFinite(a.frameWidth)&&a.frameWidth>0);
   assert(a.ports.every(port=>port.toArray().every(Number.isFinite)));
