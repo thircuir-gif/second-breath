@@ -1,12 +1,16 @@
 'use strict';
 // Pack one offline playtest file from this checkout and a local three@0.160.0 installation.
 const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm"), assert=require("node:assert/strict");
-const [three,out]=process.argv.slice(2);
+const [three,out,mode]=process.argv.slice(2);
 if(!out||!three)throw Error("Pass the Three.js package directory followed by a new destination HTML filename.");
 const read=file=>fs.readFileSync(file,"utf8");
 assert.equal(JSON.parse(read(path.join(three,"package.json"))).version,"0.160.0");
-const entries=new Set();
 let html=read("index.html").replace(/^<link [^>]*fonts\.googleapis\.com[^>]*>\s*/gm,"");
+if(mode==="--study"){
+  assert(html.includes('<html lang="en">'));
+  html=html.replace('<html lang="en">','<html lang="en" data-study>');
+}
+const entries=new Set();
 html=html.replace(/<script src="([^"]+)"><\/script>/g,(_,url)=>{
   let file;
   if(url==="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js")file=path.join(three,"build","three.min.js");

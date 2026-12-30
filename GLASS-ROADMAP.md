@@ -7,6 +7,48 @@
 
 Start with **Hermanubis**. A single ruby head against pale marble exposes the quality of the glass, the seam and the player’s touch. Then try **Child with a dog** to check an opaque supporting bowl, and **The Cosmic Buddha** to see whether head, hands and base read as one intervention.
 
+## Supporting the blow · 30 December 2026
+
+Jérémie asked about support while blowing. Heavy gathers now use a separate yoke in the aisle. Its roller head pivots as Qi Zhuo lifts the mouthpiece, so the glass dips and the caliper follows it. He lifts clear before walking or transferring. The furnace bearings and finishing bench keep their own jobs. The colour table moved closer to the jars to leave a clear path.
+
+The game chooses once per gather at 400 cm³ of glass, using the volume as a proxy for weight. This is a gameplay setting. The new stand and movement are original interpretations. Hot Glass Alley's [Glassipedia](https://www.hotglassalley.com/s/glassipedia-hot-glass-alley.pdf) describes bench rollers and furnace yokes. The geometry controls contact and turning. The game does not calculate forces on the hands.
+
+Desktop and phone simulations checked two loads of the same bowl, both roller contacts, breath timing, reversals at 20, 60 and 120 Hz, the 13 bases and all 16 reveals. Browser checks compared a light head with a heavy base and the workshop and side views at phone width. Can a player see when the pipe is ready for the next breath with the captions hidden?
+
+## The finishing bench · 30 December 2026
+
+Jérémie asked for better support at crack-off and a separate marver away from the colours. The frit and its dust stay on the bench by the jars. The clean rolling plate sits across the aisle. The camera follows the glass to the active table.
+
+At crack-off the view cuts to a bench where the pipe settles onto rollers. A second supported iron takes a bowl. For a head or hand, a padded cradle rises to meet the low spots of the actual glass before the tap. The hand-off is timed automatically. The stands and cradle are original models made for the game. The movement uses geometric contact. Fracture and pad compression are approximations.
+
+Desktop and phone simulations checked the two surfaces, contact before and after the tap, Practice, the 13 bases and all 16 reveals. Browser checks covered both releases, colour pickup and rolling at desktop width, plus the bowl transfer and marver at 390 × 844. The next playtest question is whether the pause lets a player see what takes the weight with the captions hidden.
+
+## The full collection · 30 December 2026
+
+Jérémie approved the revised Guanyin fit and asked to carry it through the game. All 13 sculptures that take a glass base now share the timing decision. Each opening follows its own scan. The lion, Siren and child shift over the bowl to centre their asymmetric footprints. The scale of the stone stays fixed. A small gather spreads low. Necks and wrists keep their original centres where the glass reaches the stone. Smaller or tilted orbs move just far enough to close a gap.
+
+The full game opens on the title screen. In the gallery, **Try the fit** opens a prepared study and the menu switches between all 13 bases. It shows completed heads and hands. A real run still asks the player to blow those parts. The existing scans and credits are unchanged. Earlier saves use the new fitting geometry when shown.
+
+Automated scene checks cover two gather sizes and three landings per base on simulated desktop and phone layouts. They check the rolled lip, plinth, annealing, subsequent parts, saved display and legacy records. `node tests/joins.cjs desktop` and `node tests/joins.cjs phone` each compare 532 neck and wrist placements with actual scan triangles. Browser checks included the lion, Child with a dog and the Cosmic Buddha. On a physical phone, does turning the largest bowl still feel responsive during settling?
+
+## Guanyin · The projecting corners · 30 December 2026
+
+Jérémie found that every fit left stone outside the bubble. The old opening reached 1.66 scene units from the centre. A corner of the scanned throne reaches 2.55. Changing the time of the landing could never clear that corner.
+
+Keep the scan at its original scale. The target bubble is now 42 cm across. Its rolled opening follows the outline of the lower stone. A small gather spreads into a shallower bowl. Hot glass still settles farther and spreads more than firm glass. The same fitted geometry appears in the study, the finished work and the gallery, including when reopening an older Guanyin. The fit is a visual approximation.
+
+The scene tests project the lower scan against both rings of the lip on a small gather and across early, middle and late landings. A separate sweep checked 192 combinations at each mesh resolution. In the browser, rotate the firm landing, try again immediately, then alternate the two fits at the same angle. The dark edge of the rock should remain visible through the green glass.
+
+## Ninth pass · When glass meets stone · 30 December 2026
+
+The fitting study opens at `index.html#glass-and-stone`. The regular route is sculpture No. 5. The ROM scan and its existing attribution remain in the game. No new third-party materials were added.
+
+The artist describes the importance of timing in [the ACA Project interview](https://aca-project.fr/portfolio/zhuo-qi-artist/). [Fondation Martell](https://www.fondationdentreprisemartell.com/portfolio/zhuo-qi-jean-charles-miot/) records his collaboration with Jean-Charles Miot. Lowering this particular sculpture onto glass is our interpretation. Its underside defines angular regions of contact. Elapsed cooling, wall thickness and the blown profile determine how much the loaded rim settles and the shoulder widens. The deformation is a visual approximation. A single number records the depth alongside the glass memory. Older saves preserve their earlier shapes.
+
+The shop now waits for a lip seal before admitting air. Steel can chill a stationary wall. Straightening follows distance rolled. A contact at the frit table picks up grains, and the second iron supports the bowl before release. Compare the [Jamestowne rolling example](https://www.nps.gov/jame/the-glassblowing-process-at-the-historic-jamestowne-glasshouse.htm) and [Corning vessel transfer](https://renvenetian.cmog.org/files/goblet-making-blowpipe). A gallery work without a breath trace remains still.
+
+The desktop and phone scene tests check transit taps, contact at three update rates, rolling, two irons, small rims, switching languages, comparing takes and reloading the same imprint. Browser checks include the workshop transfer and early and late landings. Physical phone performance and feedback from the artist and a practising glassblower remain open. Ask whether the first point of contact looks convincing when the figure turns.
+
 ## Eighth pass · Inside the rim
 
 The inner wall of an open vessel now carries the glass recipe and local wall thickness around the rolled lip. This replaces the white highlight layer that let the gallery show through untinted. Closed spheres retain their internal reflections. Compare the Cosmic Buddha’s amber rim in profile and from above, then try a cobalt base.

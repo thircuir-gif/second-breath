@@ -6,7 +6,10 @@ function section(a,b){
   const i=src.indexOf(a),j=src.indexOf(b,i);
   assert(i>=0&&j>i,'Missing '+a+' or '+b);return src.slice(i,j);
 }
-assert(src.includes('updateGlassWall(INS.glass,r,run.tn,run.phase)'));
+const inset=section('function insetUpdate(run)','function renderRect(');
+assert(inset.includes('mesh=INS.glass'));
+assert(inset.includes('updateGlassWall(mesh,r,run.tn,run.phase)'));
+assert(inset.includes('pressBowl(mesh,stoneSeat(mesh,lv,record),.018,record)'));
 assert(!src.includes('scale.setScalar(.955)'));
 const vec=(a,i)=>new THREE.Vector3().fromBufferAttribute(a,i);
 const round=n=>+n.toFixed(4);

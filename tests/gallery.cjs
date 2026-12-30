@@ -4,8 +4,15 @@ const html=fs.readFileSync('index.html','utf8');
 for(const tag of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(tag[1]);
 function region(left,right,source=html){const i=source.indexOf(left);assert(i>=0,left);const j=source.indexOf(right,i);assert(j>i,right);return source.slice(i,j)}
 assert(!/Your breath:|你的气息:|breathNote|["']puffs?["']/.test(html));
-const pack=Function('lerp',region('function packBreath(', 'const REST=')+';return packBreath')((a,b,t)=>a+(b-a)*t);
+const pack=Function('lerp',region('function packBreath(', 'function breathSeq(')+';return packBreath')((a,b,t)=>a+(b-a)*t);
 assert.deepEqual(pack([0,32,71,8,15,72,43,0]),{d:[32,71,8,15,72,43]});
+assert.equal(pack([0,0,0,0,0]),null);
+assert.deepEqual(pack([0,18,7,0]),{d:[0,18,7,0]});
+const sequence=Function("clamp","glassColour",region("function breathSeq(","const envAt=")+";return breathSeq")((x,a,b)=>Math.max(a,Math.min(x,b)),c=>c);
+assert.equal(sequence({head:{br:null}}).length,0);
+assert.equal(sequence({head:{}}).total,0);
+const both=sequence({foot:{br:null},head:{br:{d:[12,72,22]}}});
+assert.equal(both.length,1);assert.equal(both[0].at,0);assert.equal(both[0].k,'head');
 const data=new Map(),ctx={LANG:'en',SC_:{},LEVELS:[{id:'column',i:0,name:'Hermanubis'},{id:'monster',i:1,name:'Monster'}],
  G:{lv:0,scene:'reveal',t:0,saved:{}},camG:{},sceneG:{},NOTE:{unlock(){}},A:{set(){},clink(){},bell(){}},DRAG_HINT:'Drag to walk around it.',reduceMotion:false,
  galleryMode(){},crumb(){},buildWork(lv,res){return {width:5,root:{},res}},setStage(){},makePlinth(){},breathSeq(res){return res.head.br},

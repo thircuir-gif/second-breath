@@ -118,12 +118,37 @@ html[lang^=zh] #title h1{letter-spacing:.02em;line-height:1.1}
   #acts:has(.inspect) .btn{font-size:13px;padding:9px 7px}
   #panel:has(.inspect){gap:5px}
 }
+
+body.shop #say{text-shadow:0 1px 4px #130e09,0 0 7px #130e09}
+#studyPick{min-width:0;max-width:100%;text-overflow:ellipsis;font:inherit;font-size:15px;color:#263930;cursor:pointer;border:0;border-bottom:1px solid #51665a;background:transparent;border-radius:0;padding:7px 0}
+#top:has(#studyPick:not([hidden])) #crumb{display:none}
+@media(max-width:740px){
+ #top:has(#studyPick:not([hidden])){flex-direction:column-reverse;align-items:center;gap:1px;padding:6px 10px}
+ #studyPick{width:min(100%,360px);font-size:14px}
+}
+body.contact #panel{padding-top:24px;background:linear-gradient(transparent,rgba(220,222,223,.95) 32%);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+body.contact #say em{font-size:clamp(22px,2.4vw,34px);line-height:1.2}
+body.contact #say{font-size:16px}
+body.contact #acts{align-items:center}
+body.contact #acts .btn{min-height:44px}
+@media(max-width:520px){body.contact #acts:has([data-act="make"]){display:grid;grid-template-columns:1fr 1fr}body.contact .takes{grid-column:1/-1}}
+body.contact #acts .btn.main{background:#174834;color:#fff;border-color:#174834}
+body.contact #acts .btn.main:hover{background:#236144}
+.heat-track{display:block;width:min(320px,76vw);height:4px;margin:2px auto 10px;background:#bdc2bf}
+.heat-track i{display:block;width:100%;height:100%;background:linear-gradient(to right,#246144,#d57031,#b44621);transform-origin:left}
+@media(max-width:600px),(max-height:540px){
+ body.contact #panel{gap:6px;padding-inline:8px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ body.contact #say{font-size:14px}
+ body.contact #acts .btn{padding:8px 10px;font-size:14px}
+ body.contact #acts .mini{gap:12px}
+}
+
 </style>
 
 <canvas id="gl" aria-label="Glassblowing game"></canvas>
 <div id="air" aria-hidden="true"></div>
 <canvas id="cv" aria-hidden="true"></canvas>
-<div id="top"><div id="crumb"></div><div id="topbtns"><button class="ghost" id="bArtist" type="button">The artist</button><button class="ghost" id="bNote" type="button">Notebook</button><button class="ghost" id="bView" type="button" aria-keyshortcuts="V" hidden>Side view</button><button class="ghost" id="bRoom" type="button">The room</button><button class="ghost" id="bSound" type="button">Sound on</button><button class="ghost" id="bAbout" type="button">About</button><button class="ghost" id="bLang" type="button" lang="zh">中文</button></div></div>
+<div id="top"><div id="crumb"></div><select id="studyPick" hidden></select><div id="topbtns"><button class="ghost" id="bArtist" type="button">The artist</button><button class="ghost" id="bNote" type="button">Notebook</button><button class="ghost" id="bView" type="button" aria-keyshortcuts="V" hidden>Side view</button><button class="ghost" id="bRoom" type="button">The room</button><button class="ghost" id="bSound" type="button">Sound on</button><button class="ghost" id="bAbout" type="button">About</button><button class="ghost" id="bLang" type="button" lang="zh">中文</button></div></div>
 <div id="title" hidden>
   <div class="cn">第二口气</div>
   <h1>Second Breath</h1>
@@ -309,33 +334,33 @@ const LEVELS=[
  {"id":"stargazer","name":"The Stargazer","period":"Western Anatolia, c. 3000 BCE · Cleveland Museum of Art","dims":"Marble, 17.2 cm high","credit":["The Stargazer · 1993.165 · Cleveland Museum of Art, Open Access","3D study after the museum object","https://www.clevelandart.org/art/1993.165"],"parts":{"head":{"r":2.5,"recipe":{"cobalt":1,"opal":1},"wall":0.19,"hint":"One scoop of cobalt and one of opal. Stop just short of five centimetres."}},"headR":123.55,"cmpx":0.02023529411764706,"sagK":0.97,"seed":219,"brief":"She has looked up for five thousand years. Give her a small piece of sky."},
  {id:"column",name:"Hermanubis",period:"Roman, 1st–2nd century CE, Vatican Museums",dims:"marble",credit:["Hermanubis, Vatican Museums","Three D Scans","https://threedscans.com/vatican-museums/hermanubis/"],parts:{head:{r:7,recipe:{ruby:2},wall:.26,hint:"Two scoops of ruby make the deep red on the chip."}},headR:92,cmpx:.076,sagK:.7,seed:3,
   brief:"The neck had been failing for centuries. Tonight the jackal's head came away."},
- {id:"stele",hz:-0.05,name:"Guardian of Lolei",period:"Plaster cast, ca. 1887–90 (unconfirmed), of a Khmer temple relief, Cambodia; Musée Guimet",dims:"plaster cast",credit:["Plaster Cast of a Gatekeeper of the Temple of Lolei, Musée Guimet","Three D Scans","https://threedscans.com/uncategorized/2226/"],parts:{foot:{r:13,recipe:{cobalt:1},wall:.3,hint:"One scoop of cobalt keeps it pale and clear."},head:{r:7,recipe:{cobalt:3},wall:.26,hint:"Three scoops of cobalt turn nearly black-blue and opaque."}},headR:62,footR:238,cmpx:.055,sagK:1.1,seed:31,
+ {id:"stele",hz:-0.05,name:"Guardian of Lolei",period:"Plaster cast, ca. 1887–90 (unconfirmed), of a Khmer temple relief, Cambodia; Musée Guimet",dims:"plaster cast",credit:["Plaster Cast of a Gatekeeper of the Temple of Lolei, Musée Guimet","Three D Scans","https://threedscans.com/uncategorized/2226/"],parts:{foot:{r:13,recipe:{cobalt:1},wall:.3,hint:"One scoop of cobalt keeps it pale and clear."},head:{r:7,recipe:{cobalt:3},wall:.26,hint:"Three scoops of cobalt turn nearly black-blue and opaque."}},headR:62,footR:238,baseO:188,cmpx:.055,sagK:1.1,seed:31,
   brief:"The arch survived. The face it framed did not, and neither did the threshold."},
- {id:"crossed",name:"The Cosmic Buddha",period:"China, probably Henan, Northern Qi, 550–577, National Museum of Asian Art, Smithsonian",dims:"limestone",credit:["Buddha draped in robes portraying the Realms of Desire (CC0)","F1923.15","https://asia.si.edu/object/F1923.15/"],parts:{foot:{r:14,recipe:{amber:2},wall:.32,hint:"Two scoops of amber."},head:{r:7.5,recipe:{amber:2},wall:.27,hint:"The same amber as the base."},hand:{r:4.5,recipe:{amber:2},wall:.24,hint:"The same amber again. One bubble sets the size for both hands."}},hands:[[-1.35,6.32,.5],[1.38,5.39,.54]],handR:56,headR:96,footR:186,cmpx:.075,sagK:1.2,seed:41,
+ {id:"crossed",name:"The Cosmic Buddha",period:"China, probably Henan, Northern Qi, 550–577, National Museum of Asian Art, Smithsonian",dims:"limestone",credit:["Buddha draped in robes portraying the Realms of Desire (CC0)","F1923.15","https://asia.si.edu/object/F1923.15/"],parts:{foot:{r:14,recipe:{amber:2},wall:.32,hint:"Two scoops of amber."},head:{r:7.5,recipe:{amber:2},wall:.27,hint:"The same amber as the base."},hand:{r:4.5,recipe:{amber:2},wall:.24,hint:"The same amber again. One bubble sets the size for both hands."}},hands:[[-1.35,6.32,.5],[1.38,5.39,.54]],handR:56,headR:96,footR:186,baseO:154,cmpx:.075,sagK:1.2,seed:41,
   brief:"The hardest one. It lost its head and hands long before anyone wrote its name down, and the wrists still wait in their sleeves. Tonight the feet go too."},
- {id:"enfant",name:"Child with a dog",period:"Roman, 1st century, Musée de la Romanité, Nîmes",dims:"marble",credit:["Enfant au Chien, Musée de la Romanité, Nîmes","Three D Scans","https://threedscans.com/musee-de-la-romanite/enfant-au-chien/"],parts:{foot:{r:11,recipe:{opal:2},matte:true,wall:.3,hint:"Opal alone goes milky and opaque. It will be sandblasted matte."}},footR:200,baseO:150,cmpx:.06,sagK:.8,seed:8,
+ {id:"enfant",name:"Child with a dog",period:"Roman, 1st century, Musée de la Romanité, Nîmes",dims:"marble",credit:["Enfant au Chien, Musée de la Romanité, Nîmes","Three D Scans","https://threedscans.com/musee-de-la-romanite/enfant-au-chien/"],parts:{foot:{r:15,recipe:{opal:2},matte:true,wall:.3,hint:"Opal alone goes milky and opaque. It will be sandblasted matte."}},footR:245,baseO:211,cmpx:.06,sagK:.8,seed:8,
   brief:"The legs have given way. A child can stay up without feet, if something holds him, and he still won't let go of the dog."},
- {id:"siren",hz:1.87,name:"Siren",period:"Greek or Roman, National Archaeological Museum, Athens",dims:"marble",credit:["Siren, National Archaeological Museum, Athens","Three D Scans","https://threedscans.com/uncategorized/siren/"],parts:{foot:{r:12,recipe:{opal:3,cobalt:1,smoke:1},matte:true,wall:.3,hint:"Mist grey: mostly opal, one scoop each of cobalt and smoke."},head:{r:7,recipe:{opal:3,cobalt:1,smoke:1},matte:true,wall:.26,hint:"Match the base: the same mist grey, three parts opal."},hand:{r:3.5,recipe:{opal:3,cobalt:1,smoke:1},matte:true,wall:.22,hint:"The same mist grey again, small, for the hand she lost."}},hands:[[-.6,5.05,3.05]],handR:30,headR:86,footR:210,baseO:150,cmpx:.06,sagK:.9,seed:11,
+ {id:"siren",hz:1.87,name:"Siren",period:"Greek or Roman, National Archaeological Museum, Athens",dims:"marble",credit:["Siren, National Archaeological Museum, Athens","Three D Scans","https://threedscans.com/uncategorized/siren/"],parts:{foot:{r:15,recipe:{opal:3,cobalt:1,smoke:1},matte:true,wall:.3,hint:"Mist grey: mostly opal, one scoop each of cobalt and smoke."},head:{r:7,recipe:{opal:3,cobalt:1,smoke:1},matte:true,wall:.26,hint:"Match the base: the same mist grey, three parts opal."},hand:{r:3.5,recipe:{opal:3,cobalt:1,smoke:1},matte:true,wall:.22,hint:"The same mist grey again, small, for the hand she lost."}},hands:[[-.6,5.05,3.05]],handR:30,headR:86,footR:255,baseO:220,cmpx:.06,sagK:.9,seed:11,
   brief:"Both ends have gone in one night: the singing head, and the bird's feet. The wings stay folded. The hand she lost long ago gets glass too."},
- {id:"panbacchus",hz:-0.75,name:"Pan and Bacchus",period:"Roman, 1st–2nd century, Musée de la Romanité, Nîmes",dims:"marble",credit:["Pan and Bacchus, Musée de la Romanité, Nîmes","Three D Scans","https://threedscans.com/uncategorized/pan-and-bacchus/"],parts:{foot:{r:14,recipe:{turquoise:2},wall:.32,hint:"Two scoops of turquoise."},head:{r:8,recipe:{turquoise:2},wall:.28,hint:"Use the same turquoise as the base."},hand:{r:4,recipe:{turquoise:2},wall:.24,hint:"A small sphere of the same turquoise, for the hand he lost."}},hands:[[.42,5.2,.05]],handR:36,headR:88,footR:210,baseO:150,cmpx:.09,sagK:1,seed:21,
+ {id:"panbacchus",hz:-0.75,name:"Pan and Bacchus",period:"Roman, 1st–2nd century, Musée de la Romanité, Nîmes",dims:"marble",credit:["Pan and Bacchus, Musée de la Romanité, Nîmes","Three D Scans","https://threedscans.com/uncategorized/pan-and-bacchus/"],parts:{foot:{r:24,recipe:{turquoise:2},wall:.32,hint:"Two scoops of turquoise."},head:{r:8,recipe:{turquoise:2},wall:.28,hint:"Use the same turquoise as the base."},hand:{r:4,recipe:{turquoise:2},wall:.24,hint:"A small sphere of the same turquoise, for the hand he lost."}},hands:[[.42,5.2,.05]],handR:36,headR:88,footR:270,baseO:236,cmpx:.09,sagK:1,seed:21,
   brief:"Pan lost his head and a hand long ago, and he still carries the young god Bacchus. Tonight his footing goes too, and Bacchus holds on."},
- {id:"pan",name:"Pan",period:"Marble, Heraklion Archaeological Museum, Crete",dims:"marble",credit:["Pan, Heraklion Archaeological Museum","Three D Scans","https://threedscans.com/uncategorized/pan/"],parts:{foot:{r:11,recipe:{rose:2},wall:.3,hint:"Two scoops of rose."}},footR:175,cmpx:.063,sagK:.8,seed:51,
+ {id:"pan",name:"Pan",period:"Marble, Heraklion Archaeological Museum, Crete",dims:"marble",credit:["Pan, Heraklion Archaeological Museum","Three D Scans","https://threedscans.com/uncategorized/pan/"],parts:{foot:{r:11,recipe:{rose:2},wall:.3,hint:"Two scoops of rose."}},footR:175,baseO:135,cmpx:.063,sagK:.8,seed:51,
   brief:"The rock he stood on has let him go. A god of wild places should not be surprised."},
  {id:"penelope",name:"Penelope",period:"Plaster cast of a seated figure, Institute of Classical Archaeology, Vienna",dims:"plaster cast",credit:["Penelope, Institut für Klassische Archäologie, Vienna","Three D Scans","https://threedscans.com/vienna/penelope/"],parts:{head:{r:7,recipe:{smoke:3},wall:.26,hint:"Three scoops of smoke go dark and opaque."}},hz:.1,headR:80,cmpx:.076,sagK:.75,seed:61,
   brief:"She has waited a long time with her head bowed. Tonight it came away."},
- {id:"aion",hz:.09,name:"Aion",period:"Roman, 2nd century CE, Louvre",dims:"marble",credit:["Aion, Louvre","Three D Scans","https://threedscans.com/uncategorized/aion/"],parts:{foot:{r:12,recipe:{amber:2,ruby:1},wall:.3,hint:"Two scoops of amber and one of ruby make a burnt orange."},head:{r:7,recipe:{amber:2,ruby:1},wall:.26,hint:"The same burnt orange as the base."}},headR:80,footR:150,cmpx:.08,sagK:.95,seed:71,
+ {id:"aion",hz:.09,name:"Aion",period:"Roman, 2nd century CE, Louvre",dims:"marble",credit:["Aion, Louvre","Three D Scans","https://threedscans.com/uncategorized/aion/"],parts:{foot:{r:12,recipe:{amber:2,ruby:1},wall:.3,hint:"Two scoops of amber and one of ruby make a burnt orange."},head:{r:7,recipe:{amber:2,ruby:1},wall:.26,hint:"The same burnt orange as the base."}},headR:80,footR:150,baseO:94,cmpx:.08,sagK:.95,seed:71,
   brief:"Time itself, with a snake around it. Even time loses its head and its footing here."},
- {id:"amitabha",name:"Amitabha Buddha",period:"China, Sui dynasty, dedicated AD 585, Hebei; British Museum",dims:"marble",credit:["Amitabha Buddha at The British Museum, Scan the World (CC BY-NC-SA 4.0)","Zenodo 21172028","https://zenodo.org/records/21172028"],parts:{foot:{r:12,recipe:{citrine:2},wall:.3,hint:"Two scoops of citrine, for the gilding he has lost."},head:{r:7,recipe:{citrine:2},wall:.26,hint:"The same citrine as the base."},hand:{r:3.5,recipe:{citrine:2},wall:.22,hint:"The same citrine again. One bubble sets the size for both hands."}},hands:[[-.72,5.72,.68],[.78,4.85,.55]],handR:34,headR:84,footR:150,cmpx:.07,sagK:.9,seed:91,
+ {id:"amitabha",name:"Amitabha Buddha",period:"China, Sui dynasty, dedicated AD 585, Hebei; British Museum",dims:"marble",credit:["Amitabha Buddha at The British Museum, Scan the World (CC BY-NC-SA 4.0)","Zenodo 21172028","https://zenodo.org/records/21172028"],parts:{foot:{r:12,recipe:{citrine:2},wall:.3,hint:"Two scoops of citrine, for the gilding he has lost."},head:{r:7,recipe:{citrine:2},wall:.26,hint:"The same citrine as the base."},hand:{r:3.5,recipe:{citrine:2},wall:.22,hint:"The same citrine again. One bubble sets the size for both hands."}},hands:[[-.72,5.72,.68],[.78,4.85,.55]],handR:34,headR:84,footR:150,baseO:106,cmpx:.07,sagK:.9,seed:91,
   brief:"He was dedicated in AD 585, covered in gold and colour. The gold and both hands left long ago. Tonight the head and the lotus leave too."},
- {id:"rombodhi",hz:-0.16,name:"Bodhisattva with a flaming halo",period:"China, Anyang, Henan, Liao or Jin dynasty, 11th–12th century; Royal Ontario Museum",dims:"marble",credit:["Bodhisattva at The Royal Ontario Museum, Scan the World (CC BY-NC-SA 4.0)","Zenodo 21647630","https://zenodo.org/records/21647630"],parts:{foot:{r:13,recipe:{amethyst:2},wall:.3,hint:"Two scoops of amethyst."},head:{r:6.5,recipe:{amethyst:2},wall:.26,hint:"The same amethyst as the base."}},headR:72,footR:225,baseO:165,cmpx:.07,sagK:1,seed:101,
+ {id:"rombodhi",hz:-0.16,name:"Bodhisattva with a flaming halo",period:"China, Anyang, Henan, Liao or Jin dynasty, 11th–12th century; Royal Ontario Museum",dims:"marble",credit:["Bodhisattva at The Royal Ontario Museum, Scan the World (CC BY-NC-SA 4.0)","Zenodo 21647630","https://zenodo.org/records/21647630"],parts:{foot:{r:20,recipe:{amethyst:2},wall:.3,hint:"Two scoops of amethyst."},head:{r:6.5,recipe:{amethyst:2},wall:.26,hint:"The same amethyst as the base."}},headR:72,footR:285,baseO:250,cmpx:.07,sagK:1,seed:101,
   brief:"The halo still burns in the marble. The full face inside it has gone, and so have the waves under the plinth."},
- {id:"lion",hz:0.65,name:"Guardian lion",period:"China, Northern Qi, 550–577; Metropolitan Museum of Art",dims:"stone",credit:["Guardian Lion, Northern Qi Dynasty, at the Metropolitan Museum of Art, Scan the World (CC BY-NC-SA 4.0)","Zenodo 21646444","https://zenodo.org/records/21646444"],parts:{foot:{r:14,recipe:{coral:2},wall:.32,hint:"Two scoops of coral."},head:{r:8.5,recipe:{coral:2},wall:.28,hint:"The same coral as the base. Blow it big: the mane has to hold it."}},headR:155,footR:235,baseO:200,cmpx:.055,sagK:1.15,seed:111,
+ {id:"lion",hz:0.65,name:"Guardian lion",period:"China, Northern Qi, 550–577; Metropolitan Museum of Art",dims:"stone",credit:["Guardian Lion, Northern Qi Dynasty, at the Metropolitan Museum of Art, Scan the World (CC BY-NC-SA 4.0)","Zenodo 21646444","https://zenodo.org/records/21646444"],parts:{foot:{r:19,recipe:{coral:2},wall:.32,hint:"Two scoops of coral."},head:{r:8.5,recipe:{coral:2},wall:.28,hint:"The same coral as the base. Blow it big: the mane has to hold it."}},headR:155,footR:350,baseO:310,cmpx:.055,sagK:1.15,seed:111,
   brief:"He was carved to bare his fangs at anyone who came close. Tonight the fangs go first, and the mane is left waiting around an empty space."},
- {id:"clevstele",hz:0.2,name:"Stele with Shakyamuni and Maitreya",period:"China, Northern Qi, about 570s; Cleveland Museum of Art",dims:"marble",credit:["Stele with Shakyamuni and Maitreya, Cleveland Museum of Art, photogrammetry by Thomas Flynn (CC0)","1993.108","https://clevelandart.org/art/1993.108"],parts:{foot:{r:13,recipe:{emerald:2},wall:.3,hint:"Two scoops of emerald."},head:{r:5.5,recipe:{emerald:1},wall:.24,hint:"One scoop of emerald keeps a small sphere clear."}},headR:62,footR:220,baseO:160,cmpx:.05,sagK:1.05,seed:121,
+ {id:"clevstele",hz:0.2,name:"Stele with Shakyamuni and Maitreya",period:"China, Northern Qi, about 570s; Cleveland Museum of Art",dims:"marble",credit:["Stele with Shakyamuni and Maitreya, Cleveland Museum of Art, photogrammetry by Thomas Flynn (CC0)","1993.108","https://clevelandart.org/art/1993.108"],parts:{foot:{r:13,recipe:{emerald:2},wall:.3,hint:"Two scoops of emerald."},head:{r:5.5,recipe:{emerald:1},wall:.24,hint:"One scoop of emerald keeps a small sphere clear."}},headR:62,footR:265,baseO:230,cmpx:.05,sagK:1.05,seed:121,
   brief:"Two disciples and two bodhisattvas stand by as the Buddha's smile falls away. A small head, a heavy stone: a hard size to judge."},
- {id:"dragonguanyin",name:"Guanyin on a dragon throne",period:"China, Shanxi, Ming dynasty, 14th–15th century; Royal Ontario Museum",dims:"sandstone",credit:["Guanyin on a Dragon Throne at The Royal Ontario Museum, Scan the World (CC BY-NC-SA 4.0)","Zenodo 20208105","https://zenodo.org/records/20208105"],parts:{foot:{r:13,recipe:{emerald:1,citrine:1},wall:.3,hint:"One scoop of emerald and one of citrine make a spring green."}},footR:220,baseO:160,cmpx:.07,sagK:.85,seed:131,
+ {id:"dragonguanyin",name:"Guanyin on a dragon throne",period:"China, Shanxi, Ming dynasty, 14th–15th century; Royal Ontario Museum",dims:"sandstone",credit:["Guanyin on a Dragon Throne at The Royal Ontario Museum, Scan the World (CC BY-NC-SA 4.0)","Zenodo 20208105","https://zenodo.org/records/20208105"],parts:{foot:{r:21,recipe:{emerald:1,citrine:1},wall:.3,hint:"One scoop of emerald and one of citrine make a spring green."}},footR:300,baseO:258,cmpx:.07,sagK:.85,seed:131,
   brief:"She sits among rocks full of animals: a goat, an elephant, a monkey, a deer. The rocks stay. The ground beneath them does not."},
- {id:"monster",name:"Kneeling winged monster",period:"China, Northern Qi, 550–577, Xiangtangshan caves; National Museum of Asian Art, Smithsonian",dims:"limestone",credit:["Kneeling winged monster (CC0)","F1916.345","https://asia.si.edu/object/F1916.345/"],parts:{foot:{r:14,recipe:{jade:2},wall:.32,hint:"Two scoops of jade."},head:{r:8,recipe:{jade:2},wall:.28,hint:"The same jade as the base."}},headR:120,footR:265,cmpx:.055,sagK:1.15,seed:81,
+ {id:"monster",name:"Kneeling winged monster",period:"China, Northern Qi, 550–577, Xiangtangshan caves; National Museum of Asian Art, Smithsonian",dims:"limestone",credit:["Kneeling winged monster (CC0)","F1916.345","https://asia.si.edu/object/F1916.345/"],parts:{foot:{r:15,recipe:{jade:2},wall:.32,hint:"Two scoops of jade."},head:{r:8,recipe:{jade:2},wall:.28,hint:"The same jade as the base."}},headR:120,footR:270,baseO:237,cmpx:.055,sagK:1.15,seed:81,
   brief:"It knelt in a cave at Xiangtangshan for centuries. Tonight the snarl falls away, and so does the ground beneath it."}
 ];
 {const o=["column","penelope","enfant","pan","dragonguanyin","rombodhi","aion","monster","lion","stele","clevstele","siren","panbacchus","amitabha","crossed","stargazer"],df={stargazer:["Steady",2],dragonguanyin:["Gentle",1],amitabha:["Hard",3],rombodhi:["Steady",2],lion:["Hard",3],clevstele:["Hard",3],column:["Gentle",1],penelope:["Gentle",1],enfant:["Gentle",1],pan:["Gentle",1],siren:["Hard",3],panbacchus:["Hard",3],aion:["Steady",2],monster:["Hard",3],stele:["Hard",3],crossed:["Hardest",3]};LEVELS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id));LEVELS.forEach(l=>l.diff=df[l.id])}
@@ -430,13 +455,16 @@ const ZH={
 /* bench */
 "<em>Gather.</em> Hold <b>Gather</b> to dip the pipe in the furnace and wind on molten glass. Stop inside the marked band.":"<em>挑料。</em>按住<b>挑料</b>,把吹管伸进熔炉,卷起熔融的玻璃。在标记的范围内停下。",
 "Glass on the pipe":"管上的玻璃","Too little: the wall will run thin":"太少:壁会变薄","Right for this piece":"正合这件作品","Heavy: slower to blow, quick to sag":"太重:吹得慢,容易下垂","Take it to the frit":"去上色",
-"<em>Colour.</em> Roll the gather through crushed glass. Hot glass glows orange and hides its colour, so judge by the cold chips.":"<em>上色。</em>把料球滚过碎色料。热玻璃发出橙光,遮住了本色,所以要看冷样片来判断。",
+"<em>Colour.</em> Tap a colour to roll through it. Drag left or right to follow the grains. Compare the cold samples.":"<em>上色。</em>点选颜色,让料球滚过色料。左右拖动,观察粘上的颗粒。对比冷却后的色样。",
 "The piece asks for":"作品需要","Yours, cold":"你的,冷却后","Melt it in":"熔入","Clear":"清除","Ruby":"宝石红","Amber":"琥珀","Cobalt":"钴蓝","Amethyst":"紫晶","Opal":"乳白","Smoke":"烟灰","Emerald":"祖母绿","Turquoise":"青绿","Jade":"玉绿","Rose":"玫瑰","Coral":"珊瑚","Citrine":"黄水晶",
+"<em>Lift clear of the rollers.</em> Keep turning.":"<em>抬起吹管，离开滚轮。</em>继续转动。",
+"<em>Settle onto the rollers.</em> Hold Blow to start at the lips.":"<em>将吹管放稳在滚轮上。</em>按住吹气键，吹嘴贴唇后开始吹气。",
 "<em>Onto the yoke.</em> Keep turning.":"<em>把吹管搁在托架上。</em>继续转动。",
 "<em>Reheating.</em> Keep turning.":"<em>回炉加热。</em>继续转动。",
+"<b>Steel chills the glass.</b> Turn back and forth to straighten it.":"<b>钢台会使玻璃降温。</b>来回转动吹管把玻璃滚正。",
 "<em>Rolling on the marver.</em> It straightens the sag and chills the skin.":"<em>在滚料台上滚动。</em>能矫正下垂,也会让表面变凉。",
 "<b>Stiff and stressed.</b> Stop blowing and reheat before it cracks.":"<b>发硬,应力过大。</b>别再吹了,趁它没裂赶紧回炉。",
-"<b>It is sliding off centre.</b> Turn faster, or hold M to roll it on the marver.":"<b>它偏离中心了。</b>转快一点,或按住 M 在滚料台上滚动。",
+"<b>It is sliding off centre.</b> Turn faster, or hold M and keep turning on the steel.":"<b>它偏离中心了。</b>转快一点，或按住 M 在钢台上继续转动。",
 "<b>Too cold to move.</b> Hold G to reheat in the glory hole.":"<b>太冷,吹不动。</b>按住 G 回炉加热。",
 "<b>Keep turning.</b> Swipe back and forth anywhere on the picture.":"<b>继续转动。</b>在画面任意位置来回滑动。",
 "<b>Keep turning.</b> Move the mouse, or alternate the arrow keys.":"<b>继续转动。</b>移动鼠标,或交替按方向键。",
@@ -462,7 +490,7 @@ const ZH={
 "Inspect glass":"细看玻璃","Next detail":"下一处","Full sculpture":"完整作品",
 "Latest":"本次","Previous display":"上次展出","Top score":"最高分","On display":"展出中","Exhibit this":"展出这件","Compare versions":"比较作品","Best result":"最佳成绩","Every slip left a mark.":"每一次失手都留下了印记。",
 "A happy accident: ":"美丽的意外:","Slumped":"塌","It leans the way the heat left it.":"热量离开的方向,就是它倾斜的方向。","Restless":"不安","Every hesitation of the turning stayed in the wall.":"转动时的每一次犹豫,都留在了壁上。","Too much breath":"气太多","It is larger than the figure asked for, and the figure has to live with it.":"它比造像需要的大,造像只好与它共处。","Held breath":"屏息","It stopped early. The figure is left waiting.":"它停得太早,造像还在等待。","The wrong sky":"错的天色","Not the colour on the chip. Nobody would have chosen it on purpose.":"不是样片上的颜色。没有人会故意选它。","Thin skin":"薄皮","The wall is close to nothing, and the light goes straight through.":"壁薄得几乎不存在,光直接穿了过去。",
-"The glass is too large for the figure.":"玻璃对造像来说太大了。","The glass is too small for the figure.":"玻璃对造像来说太小了。","The colour has drifted from the chip.":"颜色偏离了样片。","It has slumped to one side.":"它塌向了一侧。","The wall is lumpy.":"壁面凹凸不平。","The wall came out thin.":"壁太薄。","The wall came out heavy.":"壁太厚。",
+"The glass is too large for the figure.":"玻璃对造像来说太大了。","The glass is too small for the figure.":"玻璃对造像来说太小了。","The small gather spread into a shallow bowl.":"取料较少，玻璃摊成了浅碗。","The colour has drifted from the chip.":"颜色偏离了样片。","It has slumped to one side.":"它塌向了一侧。","The wall is lumpy.":"壁面凹凸不平。","The wall came out thin.":"壁太薄。","The wall came out heavy.":"壁太厚。",
 "The glass sits as though it had always been there.":"玻璃就坐在那里,仿佛一直都在。","The curator nods. It holds.":"策展人点了点头。立得住。","It stands, but the curator is frowning.":"它立住了,但策展人皱起了眉。","This one will stay in the stockroom.":"这件要留在库房了。",
 "Drag to walk around it.":"拖动可绕着它走。","Drag to walk along the row.":"拖动可沿着这一排走。",
 "Save the card":"保存图录卡","Card saved":"已保存","Preparing…":"准备中……","Try again in a moment":"请稍后再试","<h2>Your catalogue card</h2>":"<h2>你的图录卡</h2>","Press and hold the image, or right-click it, to save it.":"长按图片或点右键即可保存。","Close":"关闭",
@@ -474,7 +502,7 @@ const ZH={
 "<b>Turn.</b> Keep the mouse moving, or swipe back and forth on the picture. Stop turning and hot glass sags.":"<b>转管。</b>保持鼠标移动,或在画面上来回滑动。一停下,热玻璃就会下垂。",
 "<b>Blow.</b> Hold the Blow button, or Space. Short breaths near the end. On a phone, swipe with one finger and hold Blow with another.":"<b>吹气。</b>按住“吹气”按钮或空格键。接近尺寸时要短促地吹。在手机上,一根手指滑动,另一根手指按住“吹气”。",
 "<b>Reheat.</b> Hold G, or the Glory hole button. Glass stiffens fast, and blowing cools it faster.":"<b>回炉。</b>按住 G 或“回炉”按钮。玻璃很快变硬,吹气让它冷得更快。",
-"<b>Straighten.</b> Hold M, or the Marver button, to roll out a sag. It chills the glass.":"<b>矫正。</b>按住 M 或“滚料台”按钮,把下垂滚平。这会让玻璃变凉。",
+"<b>Straighten.</b> Hold M or Marver and turn back and forth to straighten the glass. Resting on steel chills it.":"<b>矫正。</b>按住 M 或“滚料台”，来回转动吹管把玻璃滚正。停在钢台上也会降温。",
 "<b>Crack off.</b> Press Enter, or the button, when the bubble fills the dotted caliper.":"<b>敲下。</b>当气泡填满虚线卡尺时,按回车键或按钮。",
 "The chalk sketch on the floor shows the figure and the shape you are blowing. The small study card shows it in true colour.":"地上的粉笔草图画着造像和你正在吹的形状。小样卡片显示真实的颜色。",
 /* about */
@@ -542,7 +570,7 @@ const ZH={
 "The working range":"工作温度","Glass doesn't melt at one temperature. It softens gradually. In this game it works best between about 870 and 1,040 °C. Above that it runs too fast, and near 730 °C it is too stiff to move.":"玻璃没有固定的熔点,它是逐渐变软的。在本游戏中,它在约 870 到 1,040 °C 之间最好加工。再高就流得太快,接近 730 °C 时则硬得动不了。",
 "The wall gets thin fast":"壁会很快变薄","Blowing adds no glass. It spreads the same glass over a bigger surface. When a bubble doubles in width, its surface is four times larger, so its wall is about four times thinner. That's why it can suddenly burst.":"吹气并不增加玻璃,只是把同样多的玻璃摊到更大的表面上。气泡直径增加一倍,表面积变成四倍,壁厚就只剩约四分之一。所以它会突然破裂。",
 "The marver":"滚料台","A marver is a flat steel table. Rolling hot glass across it straightens the shape, and the cold steel chills the outer skin, which helps the glass hold its form. Too much rolling leaves it too cold.":"滚料台是一张平整的钢台。在上面滚动热玻璃能矫正形状,冷钢让表层变凉,帮助玻璃定型。滚得太多就会太冷。",
-"The glory hole":"回炉","The reheating furnace is called a glory hole. Watch the glassblower lift the glass over the stand, lower the pipe onto the yoke and slide it into the heat. The bearings take the weight while you keep turning.":"玻璃冷却后要回炉加热。看吹制师怎样把玻璃举过支架，将吹管轻轻搁在托架上，再把玻璃送进炉膛。滚珠托住吹管，让你能继续转动它。",
+"The glory hole":"回炉","The reheating furnace is called a glory hole. Watch the glassblower lift the glass over the stand, lower the pipe onto the yoke and slide it into the heat. The bearings take the weight while you keep turning. With a heavy gather, a second yoke supports the pipe while you blow. Watch the glass dip as the mouthpiece rises.":"玻璃冷却后要回炉加热。看吹制师怎样把玻璃举过支架，将吹管轻轻搁在托架上，再把玻璃送进炉膛。滚珠托住吹管，让你能继续转动它。料球较重时，吹制区还有一个托架。留意吹嘴抬起时，另一端的玻璃怎样跟着下沉。",
 "Why hot glass hides its colour":"为什么热玻璃看不出颜色","Anything this hot glows, whatever its colour. That orange light drowns out the colour of the glass, so ruby and cobalt look nearly the same in the fire. The true colour only appears as it cools, so glassblowers judge by cold samples.":"任何东西烧到这么热都会发光,不管它是什么颜色。橙光盖住了玻璃的颜色,所以在火中宝石红和钴蓝几乎一样。真实的颜色要冷却后才出现,因此吹制师靠冷样片来判断。",
 "Frit":"色料","Colour often goes on as frit: crushed coloured glass. The gather is rolled through it, and the heat melts it in. More frit means a deeper colour.":"上色常用色料,也就是碾碎的彩色玻璃。把料球滚过色料,热量会把它熔进去。色料越多,颜色越深。",
 "Why glass cracks":"玻璃为什么会裂","Hot glass shrinks as it cools. When one part is much colder than another, the two pull against each other. This is stress, and stiff glass can't relieve it by flowing, so it cracks. Below about 730 °C you must reheat before blowing.":"热玻璃冷却时会收缩。当一部分比另一部分冷得多,两者就互相拉扯,这就是应力。变硬的玻璃无法靠流动来释放应力,于是开裂。低于约 730 °C 时,必须先回炉再吹。",
@@ -553,7 +581,7 @@ const ZH={
 "<em>1 of 5: Turn.</em> Move the mouse to keep the pipe turning. Watch the Turning gauge fill.":"<em>第 1 步,共 5 步:转管。</em>移动鼠标,让吹管保持转动。留意“转动”表上升。",
 "<em>2 of 5: Blow.</em> Keep turning, and hold <b>Blow</b>. The bubble grows towards the dotted caliper.":"<em>第 2 步,共 5 步:吹气。</em>继续转动,按住<b>吹气</b>。气泡会朝虚线卡尺长大。",
 "<em>3 of 5: Reheat.</em> The glass has gone cold and stiff. Hold <b>Glory hole</b> until the Heat gauge is back in the orange.":"<em>第 3 步,共 5 步:回炉。</em>玻璃变冷变硬了。按住<b>回炉</b>,直到“温度”表回到橙色区。",
-"<em>4 of 5: Straighten.</em> The glass has sagged. Hold <b>Marver</b> to roll it straight on the steel table.":"<em>第 4 步,共 5 步:矫正。</em>玻璃下垂了。按住<b>滚料台</b>,在钢台上把它滚正。",
+"<em>4 of 5: Straighten.</em> Hold <b>Marver</b> and turn back and forth to roll the sag out.":"<em>第 4 步,共 5 步:矫正。</em>按住<b>滚料台</b>，来回转动吹管，把下垂的玻璃滚正。",
 "<em>5 of 5: Crack off.</em> It fills the caliper. Press <b>Crack off</b>.":"<em>第 5 步,共 5 步:敲下。</em>它已填满卡尺。按<b>敲下</b>。",
 "<em>5 of 5: Finish.</em> Blow in short breaths until the bubble fills the dotted caliper.":"<em>第 5 步,共 5 步:收尾。</em>短促地吹气,直到气泡填满虚线卡尺。",
 "<h2>Well done</h2>":"<h2>做得好</h2>","That is the whole skill: turn, blow, reheat, straighten, crack off. Real pieces can sag, burst and crack, so watch the gauges. Now choose an antique.":"这就是全部技巧:转管、吹气、回炉、矫正、敲下。真正的作品会下垂、吹破、开裂,所以要留意仪表。现在选一件古物吧。",
@@ -577,6 +605,21 @@ const ZH={
 "plaster cast":"石膏翻制","limestone":"石灰岩","marble":"大理石","bronze":"青铜",
 "Second Breath":"第二口气"
 };
+Object.assign(ZH,{
+ "Returning to the bench. Hold Blow to start at the lips.":"正在回到工作台。按住吹气，吹管贴到嘴唇时开始送气。",
+ "Gather again":"重新取料","This bowl is small.":"碗太小了。","The glass will spread into a shallow bowl under the stone. Keep it or gather again.":"玻璃会在石像下摊成浅碗。可以保留，也可以重新取料。",
+ "<em>Back to the fire.</em> The rim softens as the punty turns.":"<em>回炉。</em> 接杆转动，碗口重新受热变软。",
+ "<em>Transfer.</em> The pipe rests on rollers. The punty takes the weight before the tap.":"<em>接杆。</em> 吹管稳放在滚轮上。接杆托住玻璃后，再轻敲吹管。",
+ "<em>Crack off.</em> The padded cradle takes the weight before the tap.":"<em>敲下。</em> 先用带软垫的托架接住玻璃，再轻敲吹管。",
+ "Try the fit":"试放石像","Choose a sculpture":"选择雕塑",
+ "When glass meets stone":"当玻璃遇见石头","Watch the rim lose its glow. Choose when to lower the stone.":"留意碗口的光如何褪去。由你决定何时放下石像。",
+ "See the rim":"细看碗口","Whole figure":"看全貌","Full game":"完整游戏","Begin cooling":"开始冷却",
+ "Lower the stone":"放下石像","First fit":"第一次","Latest fit":"这一次","Try again":"再试一次",
+ "Blow your own":"自己吹一件","Keep this fit":"保留这一次","Still soft.":"仍然柔软。","The stone settles deep. The shoulder spreads.":"石像深深压下，碗肩向外舒展。",
+ "Giving way.":"刚好让步。","The low edges leave their impression.":"石像底部的凸起在碗口留下印痕。",
+ "Almost cold.":"接近冷却。","The rim holds the stone just inside the opening.":"碗沿托住石像，底部刚好嵌入碗口。",
+ "The weight settles.":"石像缓缓落定。","Soft glass":"玻璃柔软","Cooling glass":"玻璃逐渐冷却","Firming rim":"碗沿逐渐变硬","The rim is firm":"碗沿已定形"
+});
 const ZH_RX=[[/Second Breath No\. (\d+)/g,"《第二口气》第 $1 号"],[/No\. (\d+) of (\d+)/g,"第 $1 件 / 共 $2 件"],[/No\. (\d+)/g,"第 $1 件"],[/(\d+) of (\d+) pieces on their plinths\./g,"$2 件中已有 $1 件上了展台。"],[/Now the (.+?)\./g,"现在做$1。"],[/(\d+) of (\d+) pages found\./g,"已找到 $2 页中的 $1 页。"],[/After (.+)/g,"原作:$1"],[/hour (\d+) of 12/g,"第 $1 / 12 小时"],[/Catalogue card for /g,"图录卡:"],[/, “/g,",“"],[/”, /g,"”,"]];
 const ZH_KEYS=Object.keys(ZH).sort((a,b)=>b.length-a.length);let zhCache=new Map();
 function L(s){if(LANG!=="zh"||typeof s!=="string"||!s)return s;if(ZH_EXACT[s])return ZH_EXACT[s];let o=zhCache.get(s);if(o!=null)return o;o=s;for(const k of ZH_KEYS)if(o.includes(k))o=o.split(k).join(ZH[k]);for(const[a,b]of ZH_RX)o=o.replace(a,b);if(zhCache.size>4000)zhCache=new Map();zhCache.set(s,o);return o}
@@ -588,10 +631,11 @@ const A={on:true,ctx:null,
  label(){const b=$("bSound");if(!b)return;b.textContent=L(!this.on?"Sound off":(this.ctx&&this.ctx.state!=="running")?"Tap for sound":"Sound on")},
  init(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C;this.out=this.ctx.createDynamicsCompressor();this.master=this.ctx.createGain();this.master.gain.value=1.5;this.out.connect(this.master);this.an=this.ctx.createAnalyser();this.an.fftSize=512;this.master.connect(this.an);this.master.connect(this.ctx.destination);this.ctx.onstatechange=()=>this.label();const n=this.ctx.sampleRate*2,b=this.ctx.createBuffer(1,n,this.ctx.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.2+w*.03}this.buf=b;
    const mk=(f,type)=>{const s=this.ctx.createBufferSource();s.buffer=b;s.loop=true;const fl=this.ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=this.ctx.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(this.out);s.start();return{fl,g}};
-   this.roar=mk(200,"lowpass");
+   this.roar=mk(200,"lowpass");this.roll=mk(390,"bandpass");
    const s=this.ctx.createBufferSource(),nn=this.ctx.sampleRate*2,b2=this.ctx.createBuffer(1,nn,this.ctx.sampleRate),d2=b2.getChannelData(0);for(let i=0;i<nn;i++)d2[i]=Math.random()*2-1;s.buffer=b2;s.loop=true;const fl=this.ctx.createBiquadFilter();fl.type="bandpass";fl.frequency.value=700;fl.Q.value=.6;const g=this.ctx.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(this.out);s.start();this.breath={fl,g};const s3=this.ctx.createBufferSource();s3.buffer=b2;s3.loop=true;const f3=this.ctx.createBiquadFilter();f3.type="bandpass";f3.frequency.value=600;f3.Q.value=.45;const g3=this.ctx.createGain();g3.gain.value=0;s3.connect(f3);f3.connect(g3);g3.connect(this.out);s3.start();this.hiss={fl:f3,g:g3};
  }catch(e){this.ctx=null}},
- set(roar,breath){if(!this.ctx)return;const t=this.ctx.currentTime,k=this.on?1:0;this.roar.g.gain.setTargetAtTime(roar*k*.5,t,.15);this.roar.fl.frequency.setTargetAtTime(160+roar*260,t,.2);this.hiss.g.gain.setTargetAtTime(roar*k*.055,t,.15);this.hiss.fl.frequency.setTargetAtTime(480+roar*620,t,.2);this.breath.g.gain.setTargetAtTime(typeof MIC!=="undefined"&&MIC.on?0:breath*k*.3,t,.05);this.breath.fl.frequency.setTargetAtTime(420+breath*900,t,.05)},
+ set(roar,breath,roll=0){if(!this.ctx)return;const t=this.ctx.currentTime,k=this.on?1:0;this.roar.g.gain.setTargetAtTime(roar*k*.5,t,.15);this.roar.fl.frequency.setTargetAtTime(160+roar*260,t,.2);this.hiss.g.gain.setTargetAtTime(roar*k*.055,t,.15);this.hiss.fl.frequency.setTargetAtTime(480+roar*620,t,.2);this.breath.g.gain.setTargetAtTime(typeof MIC!=="undefined"&&MIC.on?0:breath*k*.3,t,.05);this.breath.fl.frequency.setTargetAtTime(420+breath*900,t,.05);
+   this.roll.g.gain.setTargetAtTime(roll*k*.19,t,.038);this.roll.fl.frequency.setTargetAtTime(290+roll*380,t,.045)},
  tone(f,dur,v=.2,type="sine",delay=0){if(!this.ctx||!this.on)return;const t=this.ctx.currentTime+delay,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+dur);o.connect(g);g.connect(this.out);o.start(t);o.stop(t+dur+.02)},
  noise(dur,v,f,delay=0){if(!this.ctx||!this.on)return;const t=this.ctx.currentTime+delay,s=this.ctx.createBufferSource();s.buffer=this.buf;const fl=this.ctx.createBiquadFilter();fl.type="highpass";fl.frequency.value=f;const g=this.ctx.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(this.out);s.start(t,Math.random());s.stop(t+dur+.02)},
  clink(){[2300,3480,5120].forEach((f,i)=>this.tone(f,.9-i*.2,.08/(i+1)))},
@@ -1005,35 +1049,198 @@ function bindGlassContact(info,lv){
   };
   set(0,info.orb,info.orb?.userData.radius);
   info.handsM.forEach((m,i)=>set(1+i,m,info.handsM[0].userData.radius));
-  if(info.bowl)ports[3].set(0,info.y0-body.position.y,0,info.bowlR);
+  if(info.bowl)ports[3].set(-body.position.x,info.y0-body.position.y,-body.position.z,info.bowlR);
   info.ports=ports;
+}
+// Use the lower part of the scan, including the high corners, to describe
+// the opening. Support planes enclose the whole footprint between samples.
+// The inner turn of the glass needs clearance too, not just the outside.
+const stoneOutlines=new WeakMap();
+function stoneOutline(lv){
+  const geom=getStatue(lv).body.geo;
+  if(stoneOutlines.has(geom))return stoneOutlines.get(geom);
+  const points=geom.attributes.position,support=new Float32Array(NU);
+  const low=new Float32Array(NU).fill(Infinity),cs=[],sn=[];
+  // The lion, the child and the Siren have off-centre bases. Centre their
+  // lower footprint over the glass without scaling or editing the scan.
+  const box=new THREE.Box3(),point=new THREE.Vector3();
+  for(let k=0;k<points.count;k++){
+    if(points.getY(k)+lv.bottom*S3<=1.6)box.expandByPoint(point.fromBufferAttribute(points,k));
+  }
+  const centre=box.getCenter(new THREE.Vector3());
+  if(Math.max(Math.abs(centre.x),Math.abs(centre.z))<.31)centre.set(0,0,0);
+  centre.y=0;
+  const span=lv.baseW*S3,scale=Math.min(1,lv.footR/300);
+  let far=0,lowest=Infinity;
+  for(let i=0;i<NU;i++){
+    const a=i*2*Math.PI/NU;cs.push(Math.cos(a));sn.push(Math.sin(a));
+  }
+  for(let k=0;k<points.count;k++){
+    const y=points.getY(k)+lv.bottom*S3;
+    if(y>1.6)continue;
+    const x=points.getX(k)-centre.x,z=points.getZ(k)-centre.z;
+    far=Math.max(far,Math.hypot(x,z));
+    for(let u=0;u<NU;u++)support[u]=Math.max(support[u],x*cs[u]+z*sn[u]);
+    const j=Math.round(Math.atan2(z,x)*NU/(Math.PI*2)+NU)%NU;
+    if(Math.hypot(x,z)>.44*span){
+      low[j]=Math.min(low[j],y);lowest=Math.min(lowest,y);
+    }
+  }
+  const edge=[],load=[];
+  for(let u=0;u<NU;u++){
+    let radius=Infinity,p=0;
+    for(let j=0;j<NU;j++){
+      const dot=cs[(u+NU-j)%NU];
+      if(dot>0)radius=Math.min(radius,(support[j]+.055)/dot);
+      p=Math.max(p,Math.exp(-4*Math.max(0,low[j]-lowest)-6*(1-dot)));
+    }
+    edge.push(radius);load.push(p);
+  }
+  const outline={edge,load,cs,sn,centre,minRadius:far+.31*scale};stoneOutlines.set(geom,outline);return outline;
+}
+function bowlRadius(lv,r){
+  const radius=lv.footR*S3*r.rRatio;
+  // Keep a continuous wall around the corners, even for an early crack-off.
+  return Math.max(stoneOutline(lv).minRadius,radius);
+}
+function stoneSeat(m,lv,r){
+  const P=m.geometry.attributes.position.array.slice(),R=m.userData.radius,C=NU+1;
+  const {edge,load,cs,sn}=stoneOutline(lv);
+  const height=clamp(lv.footR*S3*r.rRatio/R,.56,1);
+  const lip=m.userData.cavity?.userData.rows[0]??Math.round((NV-1)*3/14);
+  // Start the rolled edge outside the footprint. Ease from a close collar
+  // into a round belly, retaining the player's lean below the shoulder.
+  const wall=clamp(.36+.64*(r.tn??1),.52,2.08);
+  for(let u=0;u<=NU;u++){
+    const j=u%NU;
+    const lipR=Math.max(edge[j]+.12, R*((r.rimW||.89)-.085));
+    for(let v=lip;v<NV;v++){
+      const k=3*(v*C+u),t=14*v/(NV-1),y=P[k+1]/R;
+      const blend=sstep(-.49,.36,y);
+      const stem=lipR+R*(.085*sstep(3,4.88,t)+.058*sstep(4.8,7,t));
+      const round=lerp(stem,Math.max(stem,R),sstep(5,8,t));
+      let x=lerp(P[k],cs[j]*round,blend),z=lerp(P[k+2],sn[j]*round,blend);
+      // Keep the shoulder clear even on the thin side of a lopsided gather.
+      const clear=(edge[j]+R*.071*wall)*sstep(-.52,-.04,y);
+      const q=Math.max(1,clear/Math.max(.001,Math.hypot(x,z)));
+      P[k]=x*q;P[k+2]=z*q;
+      P[k+1]=R*(y*height-.91*(1-height));
+    }
+  }
+  return {P,R,load,height,first:.455};
+}
+function pressBowl(m,seat,depth,r){
+  const {P,R,load,height,first}=seat,g=m.geometry,Q=g.attributes.position.array;
+  const C=NU+1,d=clamp(depth,0,.46);
+  for(let v=0;v<NV;v++){
+    for(let u=0;u<C;u++){
+      const k=3*(v*C+u),y=(P[k+1]/R+.91)/height-.91;
+      const force=d*(.49+.51*load[u%NU]),upper=sstep(-.79,.58,y);
+      const shoulder=sstep(-.82,.04,y)*(1-sstep(.05,.63,y));
+      const flare=1+force*shoulder*.46;
+      Q[k]=P[k]*flare;Q[k+1]=P[k+1]-R*force*upper*height*.7;Q[k+2]=P[k+2]*flare;
+    }
+  }
+  g.attributes.position.needsUpdate=true;g.computeVertexNormals();
+  const N=g.attributes.normal.array;
+  for(let v=0;v<NV;v++){
+    const a=3*C*v,b=a+3*NU;
+    for(let j=0;j<3;j++)N[a+j]=N[b+j]=(N[a+j]+N[b+j])*.5;
+  }
+  g.computeBoundingBox();g.computeBoundingSphere();
+  updateGlassWall(m,R,r.tn,r.phase);
+  return R*((first-d+.91)*height-.91);
+}
+function bowlDepth(r,elapsed){
+  // A thicker wall retains heat longer but resists the load.
+  const wall=clamp(r.tn,.5,1.75);
+  const plastic=1-sstep(.02,1,elapsed);
+  return .018+.405*plastic/(.83+.17*wall);
+}
+
+// A small orb can miss the fracture entirely. Work in the scan's frame,
+// keeping the authored centre wherever the actual glass already seats.
+const orbContactFaces=new WeakMap();
+function seatGlassOrb(orb,body,authoredLocalCentre){
+  const c=authoredLocalCentre,stone=body.geometry,p=stone.attributes.position,idx=stone.index.array;
+  const t=new THREE.Triangle(),q=new THREE.Vector3(),near=new THREE.Vector3();
+  // A centre moving by d cannot find a new nearest face beyond the
+  // old minimum + 2d. Cache just that band for the changing live inset.
+  const cache=orbContactFaces.get(orb),pad=.18;
+  const reuse=cache&&cache.stone===stone&&cache.c.distanceToSquared(c)<=pad*pad;
+  const ids=reuse?cache.ids:[],distance=reuse?null:[];
+  let best=Infinity;
+  for(let j=0,n=reuse?ids.length:idx.length;j<n;j+=reuse?1:3){
+    const i=reuse?ids[j]:j;
+    t.a.fromBufferAttribute(p,idx[i]);t.b.fromBufferAttribute(p,idx[i+1]);t.c.fromBufferAttribute(p,idx[i+2]);
+    t.closestPointToPoint(c,q);
+    const d=q.distanceTo(c);
+    if(d<best){best=d;near.copy(q)}
+    if(!reuse&&d<=best+2*pad){ids.push(i);distance.push(d)}
+  }
+  if(!reuse){
+    let n=0;
+    for(let i=0;i<ids.length;i++)if(distance[i]<=best+2*pad)ids[n++]=ids[i];
+    ids.length=n;orbContactFaces.set(orb,{stone,c:c.clone(),ids})
+  }
+  const place=orb.position.copy(c).applyQuaternion(body.quaternion).add(body.position);
+  if(!Number.isFinite(best)||best<1e-6)return place;
+  // The base of an orb is flattened. Its radial extent also changes
+  // with sag, and a wrist turns the same geometry onto its side.
+  const axis=near.sub(c).applyQuaternion(body.quaternion).normalize();
+  const dir=axis.clone().applyQuaternion(orb.quaternion.clone().invert());
+  const ray=new THREE.Ray(new THREE.Vector3(),dir),g=orb.geometry,P=g.attributes.position,I=g.index.array;
+  for(let i=0;i<I.length;i+=3){
+    t.a.fromBufferAttribute(P,I[i]);t.b.fromBufferAttribute(P,I[i+1]);t.c.fromBufferAttribute(P,I[i+2]);
+    if(!ray.intersectTriangle(t.a,t.b,t.c,false,q))continue;
+    const reach=q.length();
+    if(reach>0)place.addScaledVector(axis,Math.max(0,best-.96*reach));
+    break;
+  }
+  return place;
+}
+
+function seatOrbAtPart(mesh,body,lv,r,hand){
+  const q=hand==null?new THREE.Vector3((lv.hx-240)*S3,-lv.neckY*S3+r*.72,lv.hz||0):
+    new THREE.Vector3(hand[0],hand[1]-8.5,hand[2]);
+  return seatGlassOrb(mesh,body,q);
 }
 function workState(lv,done={}){return{head:lv.parts.head?(done.head?"glass":"none"):"intact",foot:lv.parts.foot?(done.foot?"glass":"none"):"intact"}}
 function buildWork(lv,done={},opt={}){
   const st=workState(lv,done),S=getStatue(lv),root=new THREE.Group(),info={st};
   const footR=(lv.footR||120)*S3,headR=(lv.headR||70)*S3,fRes=done.foot,hRes=done.head;
   const fp=lv.parts.foot,hp=lv.parts.head;
-  const bowlR=fRes?footR*fRes.rRatio:footR;
+  const bowlR=fRes?bowlRadius(lv,fRes):footR;
   let y0;
   if(st.foot==="glass")y0=bowlR*1.53-bowlR*.05;else if(st.foot==="none")y0=footR*1.48;else y0=(SH-10-lv.bottom)*S3;
+  // Measure the bowl once. The same rim and contact depth survive reloads.
+  let fitted=null;
+  if(fRes&&opt.fit!==false){
+    fitted=makeGlass("bowl",glassColour(fRes.recipe),fp.matte,{R:bowlR,rimW:fRes.rimW,...glassMemory(fRes,"bowl"),lump:fRes.lump,tn:fRes.tn,seed:lv.seed+1});
+    const depth=Number.isFinite(fRes.imprint?.depth)?fRes.imprint.depth:.018;
+    y0=bowlR*.91+pressBowl(fitted,stoneSeat(fitted,lv,fRes),depth,fRes);
+  }
   info.y0=y0;info.neckY=y0+(lv.bottom-lv.neckY)*S3;info.bowlR=bowlR;info.footR=footR;info.headR=headR;
   const off=lv.bottom*S3+y0,add=(p,z=0)=>{if(!p)return null;const m=pieceMesh(p);m.position.set(0,off,z);root.add(m);return m};
   info.body=add(S.body);info.extra=add(S.extra,-.42);
   if(st.head==="intact")info.headM=add(S.head);
   if(st.foot==="intact"&&S.foot)info.footM=add(S.foot);
   let topY=info.neckY;
-  if(st.head==="glass"){const r=headR*hRes.rRatio,col=glassColour(hRes.recipe),m=makeGlass("orb",col,hp.matte,{R:r,...glassMemory(hRes,"orb"),lump:hRes.lump,tn:hRes.tn,seed:lv.seed});m.position.set((lv.hx-240)*S3,info.neckY+r*.72,lv.hz||0);root.add(m);info.orb=m;topY=info.neckY+r*1.72}
+  if(st.head==="glass"){const r=headR*hRes.rRatio,col=glassColour(hRes.recipe),m=makeGlass("orb",col,hp.matte,{R:r,...glassMemory(hRes,"orb"),lump:hRes.lump,tn:hRes.tn,seed:lv.seed});seatOrbAtPart(m,info.body,lv,r);root.add(m);info.orb=m;topY=info.neckY+r*1.72}
   else if(st.head==="intact")topY=off-(S.head?Math.min(S.head.top,S.body.top):S.body.top);
   topY=Math.max(topY,off-S.body.top);
-  if(st.foot==="glass"){const col=glassColour(fRes.recipe),m=makeGlass("bowl",col,fp.matte,{R:bowlR,rimW:fRes.rimW||(lv.baseW/lv.footR)*1.04,...glassMemory(fRes,"bowl"),lump:fRes.lump,tn:fRes.tn,seed:lv.seed+1});m.position.set(0,bowlR*.91,0);root.add(m);info.bowl=m;
+  if(st.foot==="glass"){const col=glassColour(fRes.recipe),m=fitted||makeGlass("bowl",col,fp.matte,{R:bowlR,rimW:fRes.rimW||(lv.baseW/lv.footR)*1.04,...glassMemory(fRes,"bowl"),lump:fRes.lump,tn:fRes.tn,seed:lv.seed+1});m.position.set(0,bowlR*.91,0);root.add(m);info.bowl=m;
     if(col.op<.55){info.caus=caustic(col,bowlR);root.add(info.caus)}}
   if(st.foot==="none"&&opt.mount!==false){const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,y0+.3,10),new THREE.MeshStandardMaterial({color:0x6f7377,metalness:.8,roughness:.35}));rod.position.y=(y0+.3)/2;rod.castShadow=true;root.add(rod);const foot=new THREE.Mesh(new THREE.CylinderGeometry(.5,.55,.05,24),rod.material);foot.position.y=.025;root.add(foot);info.mount=rod}
   info.handR=(lv.handR||50)*S3;info.handsM=[];if(lv.hands&&done.hand){const hr=done.hand,r=info.handR*hr.rRatio,col=glassColour(hr.recipe),a=makeGlass("orb",col,lv.parts.hand.matte,{R:r,...glassMemory(hr,"orb"),lump:hr.lump,tn:hr.tn,seed:lv.seed+2});if(col.op<.55){a.material.emissive=col3(mix(col.low,col.deep,.45));a.material.emissiveIntensity=.42;a.material.thickness*=.34;if(a.material.userData.edge)a.material.userData.edge.value=col3(mix(col.deep,[255,255,255],.25))}
-    lv.hands.forEach((q,i)=>{const m=i?new THREE.Mesh(a.geometry,a.material):a;if(i)for(const child of a.children){const copy=new THREE.Mesh(child.geometry,child.material);copy.name=child.name;copy.renderOrder=child.renderOrder;m.add(copy)}m.castShadow=a.castShadow;m.userData.kind="orb";m.position.set(q[0],off+q[1]-8.5,q[2]);m.rotation.x=Math.PI/2;root.add(m);info.handsM.push(m)})}
+    lv.hands.forEach((q,i)=>{const m=i?new THREE.Mesh(a.geometry,a.material):a;if(i)for(const child of a.children){const copy=new THREE.Mesh(child.geometry,child.material);copy.name=child.name;copy.renderOrder=child.renderOrder;m.add(copy)}m.castShadow=a.castShadow;m.userData.kind="orb";m.userData.radius=r;m.rotation.x=Math.PI/2;seatOrbAtPart(m,info.body,lv,r,q);root.add(m);info.handsM.push(m)})}
   if(info.bowl){
     const mark=restGlass(info.bowl,bowlR),dy=info.bowl.position.y-bowlR*.91;
+    const centre=stoneOutline(lv).centre;
     root.add(mark);info.footprint=mark;
-    for(const mesh of [info.body,info.extra,info.headM,info.orb,...info.handsM])if(mesh)mesh.position.y+=dy;
+    for(const mesh of [info.body,info.extra,info.headM,info.orb,...info.handsM])if(mesh){
+      mesh.position.sub(centre);mesh.position.y+=dy;
+    }
     info.y0+=dy;info.neckY+=dy;topY+=dy;
     if(info.caus){info.caus.position.x+=mark.position.x;info.caus.position.z+=mark.position.z}
   }
@@ -1063,7 +1270,13 @@ const hotR=1.9,FLOOR=-8,HOLE_X=10,HOLE_R=3,PIPE_L=9.6,LIPS=FLOOR+12.4,UPV=new TH
 // between two ball transfers whose centres straddle the furnace axis.
 const PIPE_R=.085,YOKE={x:HOLE_X-4.18,y:.146,r:.20,halfGap:.21};
 const SEAT=Math.sqrt((YOKE.r+PIPE_R)**2-YOKE.halfGap**2);
-const MAR_Z=-4.7,shop3={b:0,side:false,dt:1/60,pt:performance.now(),uT:{value:0},lastG:V3(0,0,0)};
+const TABLE_X=.2,PLATE_Y=-2.75,FRIT_Z=-7.6,MAR_Z=5;
+const BREAK_AT=V3(-2.7,.26,13.6),ROLL_R=.23,ROLL_GAP=.245,PAD_SLOPE=.24;
+const REST_RISE=Math.sqrt((ROLL_R+PIPE_R)**2-ROLL_GAP**2);
+// Fixed offset from the furnace lane. Choose from the volume actually
+// gathered, in cm³. Inflating a hollow bubble never increases this load.
+const BLOW_REST={x:-4.38,y:1.40,z:-3.25,arm:.64,overhang:2.24,minVolume:400};
+const shop3={b:0,side:false,dt:1/60,pt:performance.now(),uT:{value:0},lastG:V3(0,0,0)};
 function fritCentre(i){return {x:-2.95+(i%6)*1.18,z:i<6?1.5:-1.5}}
 function cvs(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
 const FIRE_FS=`uniform float uT,uK,uFull;varying vec2 vUv;
@@ -1189,7 +1402,7 @@ if(renderer){
       if(!orientation){
         k=.82+.22*m+.095*grain;
         const d=boxDist(x-14.7,z,4.7,7.5);
-        const f=boxDist(x-.2,z-MAR_Z,3.45,1.73);
+        const f=boxDist(x-TABLE_X,Math.min(Math.abs(z-MAR_Z),Math.abs(z-FRIT_Z)),3.45,1.73);
         const track=occ(Math.abs(z+.014*(x+6)**2-1.6),4)*occ(Math.abs(x)-7,11);
         k*=1-.74*occ(d,2.65);k*=1-.47*occ(f,2.05);
         k*=1-.5*occ(z+17,3.6);k*=1-.5*occ(25-x,3.6);
@@ -1389,7 +1602,7 @@ if(renderer){
   // its own UV scale and grain direction. Pack height in R, finish in G.
   const workRand=rng(660243);
   function shopSheet(kind,w,h){
-    const marver=kind==="table",hood=kind==="hood",paint=kind==="paint",wooden=kind==="wood",turning=kind==="turned";
+    const marver=kind==="table"||kind==="frit",hood=kind==="hood",paint=kind==="paint",wooden=kind==="wood",turning=kind==="turned";
     const albedo=cvs(w,h,(c,w,h)=>{
       const line=(x,y,u,v,s,col)=>{c.lineWidth=s;c.strokeStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()};
       const wash=(x,y,rx,ry,rgba)=>{
@@ -1419,7 +1632,7 @@ if(renderer){
           const x=w*(.5+.44*(workRand()+workRand()-1)),y=h*(.18+workRand()*.43);
           line(x,y,x+(workRand()-.5)*6,y+workRand()*h*.32,.5+workRand()*1.8,"rgba(255,255,247,.085)")
         }
-        Object.keys(FRITS).forEach((key,i)=>{
+        if(kind==="frit")Object.keys(FRITS).forEach((key,i)=>{
           const p=fritCentre(i),x=(.5+p.x/7.4)*w,y=(.5+p.z/4)*h;
           wash(x,y,w*.08,h*.133,"rgba(28,18,20,.82)");
           c.fillStyle=FRITS[key].swatch;
@@ -1632,38 +1845,161 @@ if(renderer){
   shop3.embers=new THREE.Points(eg,new THREE.PointsMaterial({color:0xffa040,size:.088,map:radial,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));shop3.embers.frustumCulled=false;sc.add(shop3.embers);
   /* fire on the floor */
   const glow=new THREE.Mesh(new THREE.PlaneGeometry(26,16),new THREE.MeshBasicMaterial({map:radial,color:0xff6a1c,transparent:true,opacity:.34,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.rotation.x=-Math.PI/2;glow.position.set(HOLE_X-7,FLOOR+.03,.5);sc.add(glow);shop3.glow=glow;
-  /* marver, with heaps of crushed colour */
+  // The plate in the front bay is reserved for rolling. Dust and coloured
+  // grains belong to the smaller iron table by the bins, even between takes.
+  function worktable(name,z,finish,paint,frameName){
+    const slab=new THREE.Mesh(dressedBox(7.4,.24,4,.063,true),finish);
+    slab.name=name;slab.position.set(TABLE_X,PLATE_Y-.12,z);
+    slab.receiveShadow=slab.castShadow=true;sc.add(slab);
+    const bench=[],shoes=[];
+    for(const x of [-3.38,3.38])for(const sign of [-1,1]){
+      const edge=sign*1.66;
+      bench.push([x,-2.60,edge,.215,4.96,.215],[x,-5.05,edge,.58,.15,.52],
+        [x-Math.sign(x)*.39,-.817,edge,.171,1.12,.156,0,0,-Math.sign(x)*.77]);
+      shoes.push([x,-.37,edge+sign*.135,.076,.097,.076,Math.PI/2],
+        [x,-3.9,edge+sign*.121,.052,.099,.052,Math.PI/2]);
+    }
+    for(const edge of [-1.66,1.66])bench.push([0,-.37,edge,6.76,.46,.19],[0,-3.9,edge,6.76,.21,.17]);
+    for(const x of [-3.38,3.38])bench.push([x,-.37,0,.21,.45,3.4],[x,-3.9,0,.19,.24,3.4]);
+    batch(slab,stock,paint,frameName,bench).castShadow=true;
+    batch(slab,stud,bright,"Coach bolts",shoes);
+    return slab;
+  }
+  const fritTable=shop3.fritTable=worktable("Colour bench",FRIT_Z,
+    std({...shopSheet("frit",768,384),metalness:.55,roughness:.71,envMapIntensity:1.05}),
+    std({...enamel,color:0x77543e,metalness:.37,roughness:.74}),"Colour bench frame");
+  const mv=shop3.marver=worktable("Rolled steel marver",MAR_Z,
+    std({...shopSheet("table",768,384),metalness:.78,roughness:.52,envMapIntensity:1.25}),dark,"Marver frame");
+  // A heavy, unbroken edge catches the light as the piece rolls across it.
+  batch(mv,stock,steel,"Ground steel apron",[[0,-.18,0,7.31,.14,3.91]]);
 
-  const marverSheet=shopSheet("table",768,384);
-  const mv=new THREE.Mesh(dressedBox(7.4,.24,4,.063,true),std({...marverSheet,metalness:.76,roughness:.64,envMapIntensity:1.25}));
-  mv.name="Rolled steel marver";
-  mv.receiveShadow=true;mv.castShadow=true;sc.add(mv);shop3.marver=mv;
-  const bench=[];
-  for(const x of [-3.38,3.38])for(const z of [-1.66,1.66]){
-    bench.push([x,-2.60,z,.215,4.96,.215],[x,-5.05,z,.58,.15,.52])
-  }
-  for(const z of [-1.66,1.66])bench.push([0,-.37,z,6.76,.46,.19],[0,-3.9,z,6.76,.21,.17]);
-  for(const x of [-3.38,3.38])bench.push([x,-.37,0,.21,.45,3.4],[x,-3.9,0,.19,.24,3.4]);
-  const shoes=[];
-  for(const x of [-3.38,3.38])for(const z of [-1.66,1.66]){
-    shoes.push([x,-.37,z+Math.sign(z)*.135,.076,.097,.076,Math.PI/2]);
-    shoes.push([x,-3.9,z+Math.sign(z)*.121,.052,.099,.052,Math.PI/2]);
-    bench.push([x-Math.sign(x)*.39,-.817,z,.171,1.12,.156,0,0,-Math.sign(x)*.77]);
-  }
-  batch(mv,stock,dark,"Marver frame",bench);
-  batch(mv,stud,bright,"Coach bolts",shoes);
-  const grit=[];
+  const grit=[],fritBeds=[];
   Object.keys(FRITS).forEach((key,i)=>{
-    const tint=new THREE.Color(FRITS[key].swatch),spot=fritCentre(i);
+    const tint=new THREE.Color(FRITS[key].swatch),spot=fritCentre(i),bed=[];
+    fritBeds.push(bed);
     for(let j=0;j<118;j++){
       const a=study()*6.283,r=Math.sqrt(study()),t=.035+study()*.065;
       const x=spot.x+.405*r*Math.cos(a),z=spot.z+.315*r*Math.sin(a);
       const lift=(1-r)*.29*study();
+      bed.push({id:grit.length,dx:x-spot.x,dz:z-spot.z,size:t,top:.034+lift+t*.78,order:Math.abs(x-spot.x)-lift*.55});
       grit.push([x,.154+lift,z,t,t*.68,t*.84,study()*6,study()*6,study()*6,tint.clone().multiplyScalar(.59+study()*.88)])
     }
   });
-  batch(mv,new THREE.IcosahedronGeometry(1,0),std({roughness:.31,metalness:.06,envMapIntensity:1.3}),"Crushed frit",grit);
+  const heap=batch(fritTable,new THREE.IcosahedronGeometry(1,0),std({roughness:.31,metalness:.06,envMapIntensity:1.3}),"Crushed frit",grit);
+  // The crown leaves first. Later passes widen the track across the same heap.
+  for(const bed of fritBeds)bed.sort((a,b)=>a.order-b.order);
+  const pickup=new THREE.InstancedMesh(heap.geometry,heap.material,6*18);
+  pickup.name="Frit on the gather";pickup.count=0;pickup.visible=false;pickup.frustumCulled=false;
+  shop3.frit={beds:fritBeds,heap,pickup,original:heap.instanceMatrix.array.slice()};
   const sizzle=new THREE.Mesh(new THREE.PlaneGeometry(4,4),new THREE.MeshBasicMaterial({map:radial,color:0xff7a24,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));sizzle.rotation.x=-Math.PI/2;sizzle.position.y=.13;mv.add(sizzle);shop3.sizzle=sizzle;
+  // Cut to the finishing bay. Two sliding heads share a rigid bed. The
+  // blowpipe runs between paired rollers, the opposite head takes the punty.
+  {
+    const stand=new THREE.Group();
+    stand.name="Crack-off bench";stand.position.copy(BREAK_AT);sc.add(stand);
+    stand.visible=false;
+    const bed=-5.72,bottom=FLOOR-BREAK_AT.y;
+    const iron=std({...enamel,color:0x465850,metalness:.43,roughness:.73});
+    const brass=std({...knurl,color:0xb18b55,metalness:.72,roughness:.52});
+    const bearing=std({...knurl,bumpScale:.009,color:0xd0d2ce,metalness:.81,roughness:.32,envMapIntensity:1.23});
+    const frame=[],bolts=[];
+    for(const s of [-1,1]){
+      frame.push([0,bed-.22,s*.72,16.6,.45,.21],[s*5.65,bottom+.12,0,1.14,.24,3.24],
+        [s*5.65,(bottom+bed)/2-.13,0,.63,bed-bottom-.38,1.14],[s*5.65,bed-.5,0,1.3,.25,2.08]);
+      for(const z of [-1.22,1.22])bolts.push([s*5.65,bottom+.257,z,.11,.12,.11]);
+    }
+    batch(stand,stock,iron,"Finishing bench frame",frame).castShadow=true;
+    batch(stand,stud,bright,"Finishing bench feet",bolts);
+    const bar=new THREE.Mesh(dressedBox(16.62,.18,1.92,.046),steel);
+    bar.position.y=bed;stand.add(bar);
+    function rollerPair(rest){
+      const wheels=[],washers=[],pins=[],brackets=[];
+      for(const side of [-1,1]){
+        const z=side*ROLL_GAP;
+        const drum=cyl(ROLL_R,ROLL_R,.64,bearing,0,0,z,rest,32);
+        drum.name="Shaft roller";drum.rotation.z=-Math.PI/2;wheels.push(drum);
+        for(const end of [-1,1]){
+          const x=end*.403;
+          brackets.push([x,-.166,z,.135,.429,.34]);
+          pins.push([x,0,z,.071,.27,.071,0,0,Math.PI/2]);
+          washers.push([end*.482,0,z,.108,.053,.108,0,0,Math.PI/2]);
+        }
+      }
+      batch(rest,stock,dark,"Bearing cheeks",brackets);
+      batch(rest,stud,brass,"Bushings",washers);
+      batch(rest,stud,bright,"Axles",pins);
+      return wheels;
+    }
+    const rests=[-1,1].map(sign=>{
+      const rest=new THREE.Group();stand.add(rest);
+      rest.name=sign<0?"Blowpipe rest":"Punty rest";
+      rest.position.y=-REST_RISE;
+      const base=bed+REST_RISE;
+      batch(rest,stock,iron,"Roller carriage",[
+        [0,base+.24,0,1.04,.32,2.01],[0,base*.5-.12,0,.395,-base-.96,.51],
+        [0,base+.54,0,.61,.29,.84],[0,-.72,0,.61,.32,.69],
+        [0,-.39,0,.97,.19,1.36]
+      ]).castShadow=true;
+      const wheels=rollerPair(rest);
+      cyl(.084,.084,.78,brass,0,-.72,.34,rest).rotation.x=Math.PI/2;
+      cyl(.066,.066,.71,dark,0,-.72,.724,rest).rotation.z=-.56;
+      return {rest,wheels};
+    });
+    // Two faces of a shallow, lined V catch closed pieces from below.
+    const cradle=new THREE.Group();cradle.name="Padded catch cradle";stand.add(cradle);
+    const liner=std({...mill,color:0xbfb19b,metalness:.035,roughness:.98,bumpScale:.067});
+    const angle=Math.atan(PAD_SLOPE);
+    for(const side of [-1,1]){
+      const tile=new THREE.Mesh(dressedBox(2,.115,1/Math.cos(angle),.028),liner);
+      tile.rotation.x=-side*angle;
+      tile.position.set(0,PAD_SLOPE*.5-.0575/Math.cos(angle),side*.5);
+      tile.name="Heat-worn lining";tile.receiveShadow=true;cradle.add(tile);
+      const back=new THREE.Mesh(dressedBox(2.04,.104,1.02/Math.cos(angle),.026),dark);
+      back.rotation.copy(tile.rotation);back.position.copy(tile.position);back.position.y-=.11/Math.cos(angle);
+      cradle.add(back)
+    }
+    const socket=cyl(.3,.42,.29,iron,0,-.32,0,cradle);
+    const stem=cyl(.132,.132,1,bright,0,0,0,stand);
+    const sleeve=cyl(.235,.29,.72,dark,0,bed+.45,0,stand);
+    const band=cyl(.26,.26,.09,brass,0,bed+.79,0,stand);
+    shop3.rest={stand,rests,cradle,stem,sleeve,band,bed};
+
+    // A separate floor stand. The head rocks about the brass cross pin,
+    // leaving the upright fixed while the mouthpiece rises.
+    const column=new THREE.Group(),fork=new THREE.Group(),saddle=new THREE.Group();
+    column.name="Blowing yoke";fork.name="Tilting roller head";
+    column.position.set(BLOW_REST.x,BLOW_REST.y,BLOW_REST.z);
+    sc.add(column);column.visible=false;column.add(fork);fork.add(saddle);
+    const foot=FLOOR-BLOW_REST.y;
+    batch(column,stock,iron,"Weighted sole and square socket",[
+      [0,foot+.116,0,2.18,.23,2.32],[0,foot+.284,0,1.06,.15,1.01],
+      [0,(foot-2.08)*.5,0,.46,-foot-2.08,.46],[0,-2.12,0,.58,.36,.58],
+      [0,-.54,0,.56,.19,1.04]
+    ]).castShadow=true;
+    const feet=[],struts=[],ticks=[];
+    for(const side of [-1,1]){
+      for(const z of [-.88,.88])feet.push([side*.83,foot+.25,z,.095,.12,.095]);
+      struts.push([side*.395,foot+.66,0,.13,1.01,.31,0,0,side*.57],
+        [0,-.18,side*.427,.35,.71,.147]);
+    }
+    batch(column,stock,steel,"Braces and pivot ears",struts);
+    batch(column,stud,bright,"Anchor bolts",feet);
+    cyl(.16,.16,1.55,bright,0,-1.31,0,column);
+    for(let i=0;i<8;i++)ticks.push([-.04,-1.83+.144*i,.154,i%4?.085:.16,.024,.015,0,-.22]);
+    batch(column,stock,dark,"Mast graduation",ticks);
+    cyl(.111,.111,.62,brass,0,-2.12,.28,column).rotation.x=Math.PI/2;
+    cyl(.056,.056,.83,dark,0,-2.12,.61,column).rotation.z=-.68;
+    cyl(.138,.138,1.21,brass,0,0,0,column).rotation.x=Math.PI/2;
+    cyl(.205,.205,.685,steel,0,0,0,fork).rotation.x=Math.PI/2;
+    saddle.position.y=BLOW_REST.arm-REST_RISE;
+    batch(saddle,stock,iron,"Roller bridge",[[0,-.381,0,.97,.178,1.33]]);
+    const drums=rollerPair(saddle);
+    const shade=new THREE.Mesh(aoGeo,new THREE.MeshBasicMaterial({
+      map:radial,color:0x100e0d,opacity:.82,transparent:true,depthWrite:false}));
+    shade.scale.set(4.9,1,5.4);shade.position.y=foot+.008;column.add(shade);
+    shop3.blowRest={column,fork,drums,seated:false,lower:0};
+  }
+
   /* the rest of the shop */
   const wood=std({...shopSheet("wood",512,192),roughness:.98,envMapIntensity:.56});
   const counter=new THREE.Mesh(dressedBox(14,.4,4,.056),wood);
@@ -1759,12 +2095,12 @@ if(renderer){
   });
   const gaugePlate=new THREE.Mesh(new THREE.PlaneGeometry(4.92,.92),std({map:panel,roughness:.53,metalness:.24}));
   gaugePlate.position.set(-17,-.56,-10.976);gaugePlate.name="Kiln pyrometer";sc.add(gaugePlate);
-  const beds=[[-17,-13.4,14,8.3],[-3,-13.4,22,7.8],[.2,MAR_Z,12.4,7.5],[12.2,0,14,25]];
+  const beds=[[-17,-13.4,14,8.3],[-3,-13.4,22,7.8],[TABLE_X,MAR_Z,12.4,7.5],[TABLE_X,FRIT_Z,12.4,7.5],[12.2,0,14,25]];
   for(const [x,z,w,d] of beds){
     const shadow=new THREE.Mesh(aoGeo,new THREE.MeshBasicMaterial({map:radial,color:0x120e0c,opacity:.86,transparent:true,depthWrite:false}));
     shadow.position.set(x,FLOOR+.007,z);shadow.scale.set(w,1,d);sc.add(shadow)
   }
-  const sketch=new THREE.Mesh(new THREE.PlaneGeometry(9,13.5),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,opacity:1,polygonOffset:true,polygonOffsetFactor:-2}));sketch.rotation.set(-Math.PI/2,-1.03,.0,"YXZ");sketch.position.set(5.5,FLOOR+.03,4.7);sketch.renderOrder=1;sketch.visible=false;sc.add(sketch);shop3.sketch=sketch;
+  const sketch=new THREE.Mesh(new THREE.PlaneGeometry(9,13.5),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,opacity:1,polygonOffset:true,polygonOffsetFactor:-2}));sketch.rotation.set(-Math.PI/2,-1.03,.0,"YXZ");sketch.position.set(7.65,FLOOR+.03,6.6);sketch.renderOrder=1;sketch.visible=false;sc.add(sketch);shop3.sketch=sketch;
   /* the blower: a stylised portrait of Qi Zhuo, in a navy work shirt and charcoal trousers */
   const skin=std({color:0xb98a68,roughness:.58,envMapIntensity:.45});
   /* sections: [t, rx, rz, ox, oz], t from -.5 (start) to .5 (end), smoothly interpolated */
@@ -2401,10 +2737,18 @@ function paintStreak(col){const x=shop3.streakCtx,w=256,h=64;x.fillStyle="#fffff
 function shopLayout(){
   const a=camH.aspect,g=shop3.lastG,close=shop3.side&&(G.scene==="blow"||G.scene==="failed");
   const furnace=G.scene==="color"?0:sstep(1,11,g.x);
-  const dist=close?Math.max(22.7,37.6/a):Math.max(38.46,42.8/a);
+  const dist=close?Math.max(22.7,37.6/a):G.scene==="color"?Math.max(32.75,40/a):Math.max(38.46,42.8/a);
   const aim=close?V3(g.x-6.12,1.33+Math.min(g.y,0)*.35,g.z):V3(-3.85+.76*g.x,PORTRAIT?-1.45:-1.47,.58*g.z);
-  if(G.scene==="color")aim.set(-3.75,-1.38,MAR_Z*.6);
+  if(G.scene==="color")aim.set(-3.75,-1.38,FRIT_Z*.72);
   const dir=close?(reduceMotion?V3(-.63,.16,1):V3(.25-1.055*furnace,.005+.195*furnace,1)):V3(-.59-.53*furnace,.252,1);
+  if(G.scene==="color")dir.y=.43;
+  if(!close&&G.scene==="blow"){
+    // Keep the suspended bubble clear of the rear table in projection.
+    const bay=shop3.blowRest.column.visible?sstep(0,BLOW_REST.z,g.z):0;
+    dir.y+=.12*sstep(1,4.9,g.z)-.16*bay;
+    dir.x-=.13*bay;
+    aim.x-=.36*bay;
+  }
   camH.position.copy(aim).addScaledVector(dir.normalize(),dist);
   camH.lookAt(aim);camH.updateMatrixWorld();
   sceneH.fog.near=dist+6;sceneH.fog.far=dist+64;
@@ -2412,14 +2756,14 @@ function shopLayout(){
   return{home:{x:0,y:0},hole:{x:HOLE_X,y:0},right,up}}
 function setShopFurniture(){const n=performance.now(),dt=Math.min(.05,(n-shop3.pt)/1000),t=n/1000;shop3.pt=n;shop3.uT.value=reduceMotion?2.7:t;
   const fl=reduceMotion?1:1+.042*Math.sin(t*8.1)*Math.sin(t*3.9)+.016*Math.sin(t*16.3);shop3.fire.intensity=170*fl;shop3.spot.intensity=260*fl;shop3.glow.material.opacity=.21*fl;shop3.faceM.emissiveIntensity=.9*fl;
-  shop3.marver.position.set(.2,-2.87,MAR_Z);shop3.marver.visible=true;if(Math.random()<dt*5)A.noise(.025+Math.random()*.03,.1+Math.random()*.16,2200+Math.random()*2400);
+  if(Math.random()<dt*5)A.noise(.025+Math.random()*.03,.1+Math.random()*.16,2200+Math.random()*2400);
   const P=shop3.embers.geometry.attributes.position.array;shop3.ember.forEach((e,i)=>{e.l-=dt;if(e.l<=0){e.l=1.2+Math.random()*2.6;e.x=HOLE_X-.3;e.y=HOLE_R*.8+Math.random()*.8;e.z=(Math.random()-.5)*4.4;e.vx=-.8-Math.random()*1.8;e.vy=1.1+Math.random()*2.4;e.vz=(Math.random()-.5)*1.1}
     e.vx+=Math.sin(t*2+i)*dt*.6;e.vy+=dt*.2;e.x+=e.vx*dt;e.y+=e.vy*dt;e.z+=e.vz*dt;P[i*3]=e.x;P[i*3+1]=e.y;P[i*3+2]=e.z});shop3.embers.geometry.attributes.position.needsUpdate=true}
 function limb(m,a,b){const d=b.clone().sub(a),len=d.length();m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(UPV,d.normalize());m.scale.y=len}
 function kneeOf(a,c,l1,l2,bend){const d=c.clone().sub(a),m=Math.min(d.length(),l1+l2-.01),x=(l1*l1-l2*l2+m*m)/(2*m),h=Math.sqrt(Math.max(0,l1*l1-x*x)),u=d.normalize(),b=bend.clone().addScaledVector(u,-bend.dot(u)).normalize();return a.clone().addScaledVector(u,x).addScaledVector(b,h)}
 function shopMotion(){
   return shop3.motion||(shop3.motion={
-    lift:0,seal:0,flow:0,air:.42,clock:0,coast:0,feet:[],swing:null,support:-1,
+    lift:0,seal:0,flow:0,touch:false,contactR:0,air:.42,clock:0,coast:0,feet:[],swing:null,support:-1,
     mouthpiece:V3(0,0,0),grips:[V3(0,0,0),V3(0,0,0)],path:null
   });
 }
@@ -2501,7 +2845,10 @@ function poseBlower(P,b,d,grips,phase,steel=0,tools=false){
     // shaft rotates freely through the grip instead of orbiting the hand.
     hand.position.copy(grips[i]);m.grips[i].copy(grips[i]);
     hand.quaternion.setFromUnitVectors(V3(1,0,0),dir);
-    hand.rotateX(side*((i?.21:.345+.52*b)+.273*Math.sin(roll*1.62+i*1.1)*swingQuiet));
+    const freeRoll=side*.273*Math.sin(roll*1.62+i*1.1);
+    // Both hands share the signed stroke on steel, within wrist range.
+    const stroke=clamp((shop3.rig.position.z-MAR_Z)/1.38,-1,1);
+    hand.rotateX(side*(i?.21:.345+.52*b)+swingQuiet*lerp(freeRoll,stroke*(i?.31:.44),m.gripRoll||0));
     const wrist=V3(-.219,-.113,side*.239).applyQuaternion(hand.quaternion).add(hand.position);
     const elbow=kneeOf(s,wrist,2.78,2.645,V3(-.36-.28*b,-1,side*(.59+.237*b)));
     B.arms[i].userData.bend(s,elbow,wrist);
@@ -2519,20 +2866,50 @@ function poseBlower(P,b,d,grips,phase,steel=0,tools=false){
   }
 }
 function holdJacks(grip){
-  shop3.yoke.seated=false;const m=shopMotion();m.flow=m.lift=m.seal=m.coast=shop3.b=0;m.path=null;shop3.sizzle.material.opacity=0;
+  shop3.yoke.seated=false;const m=shopMotion();m.touch=false;m.gripRoll=m.flow=m.lift=m.seal=m.coast=shop3.b=0;m.path=null;shop3.sizzle.material.opacity=0;
   const axes=[1,0].map(i=>UPV.clone().applyQuaternion(shop3.jacks[i].quaternion));
   const handles=axes.map((d,i)=>grip.clone().addScaledVector(d,i?.40:1.31));
   poseBlower(V3(grip.x-1.24,grip.y-.5,0),0,axes,handles,.08,1,true)
+}
+// Enter the side bay from the colour bench or the open aisle. Lift
+// vertically before travelling sideways, even on a quick reversal.
+function routeToRest(m,target,dt,leaving){
+  const rest=shop3.blowRest,p=m.path,station=BLOW_REST.z;
+  const home=!leaving&&!G.holds.hole&&!G.holds.marver;
+  const centered=p.x===0&&p.z===station&&p.y===0;
+  rest.lower=clamp(rest.lower+(home&&centered?1:-1)*dt/.16);
+  rest.seated=rest.lower===1;
+  if(rest.lower>0||p.z<station||(home&&p.z<=0&&Math.abs(p.x)<.05))
+    target.set(0,0,station);
+  else if(home||p.z<0)target.set(0,0,0);
+}
+// Compute the shaft from the pivot outwards. The two contact lines remain
+// tangent to the pipe as both rollers tilt together under the moving grip.
+function rockRest(m,b,R,phase){
+  const rest=shop3.blowRest,{fork,drums,lower}=rest,k=BLOW_REST;
+  const away=Math.abs(m.path.z-k.z),mix=sstep(2.83,.89,away);
+  const lift=.86*(1-sstep(0,1,lower)),back=PIPE_L-k.overhang;
+  const sealAngle=Math.asin((LIPS-.29-k.y)/Math.hypot(back,k.arm))-Math.atan2(k.arm,back);
+  const angle=lerp(.12,sealAngle,b),co=Math.cos(angle),si=Math.sin(angle);
+  fork.rotation.z=-angle;
+  // A turn in the air cannot drive the unloaded rollers.
+  if(rest.seated&&rest.prevPhase!=null)for(const wheel of drums){
+    wheel.rotation.order="ZXY";wheel.rotation.y-=(phase-rest.prevPhase)*PIPE_R/ROLL_R;
+  }
+  rest.prevPhase=rest.seated?phase:null;
+  const tip=k.overhang+1.2*R;
+  return {mix,angle,x:k.x+si*k.arm+co*tip,y:k.y+co*k.arm-si*tip+lift};
 }
 function placeGob(x,y,z,R,T,col,o={}){
   const surfaceT=o.skinT??T,innerT=o.coreT??T;
   const glow=sstep(560,960,T),hot=kelvin(surfaceT),hc=col3(hot);
   shop3.hotU.uCore.value.copy(col3(kelvin(innerT))).multiplyScalar(glow*1.25);
   const m=shopMotion(),dt=clamp(shop3.dt??1/60,0,.05);
-  m.clock+=dt;
+  m.clock+=dt;m.touch=false;
+  const onRest=shop3.blowRest.column.visible&&G.scene==="blow";
   const pressing=!!o.blow&&(!m.path||m.path.x<3.2),steel=o.onMarver||0;
   if(pressing)m.coast=.134;
-  else m.coast=(steel>.02||x>.3||o.retract)?0:Math.max(0,m.coast-dt);
+  else m.coast=(steel>.02||x>.3||o.retract||onRest&&(o.leaving||G.holds.hole||G.holds.marver))?0:Math.max(0,m.coast-dt);
   // Complete the approach during a light tap; retain the seal between
   // closely spaced pulses. A new input reverses the descent in place.
   m.lift=clamp(m.lift+dt*(pressing||m.coast>0?7.5:-3.35));
@@ -2541,10 +2918,13 @@ function placeGob(x,y,z,R,T,col,o={}){
   m.flow+=(pressure*sstep(.72,1,b)-m.flow)*(-Math.expm1(-dt*17));
   // Limit crossing speed independently of input sampling and screen Hz.
   const desired=V3(x,y,o.z??z);
-  if(!m.path)m.path=desired.clone();
+  if(!m.path||o.level)m.path=desired.clone();
+  if(onRest)routeToRest(m,desired,dt,o.leaving);
   const delta=desired.clone().sub(m.path);
   const travel=lerp(15,9.25,sstep(4,7.6,m.path.x));
-  m.path.add(delta.clampLength(0,dt*(Math.abs(delta.x)>1?travel:11.5)));
+  const step=dt*(Math.abs(delta.x)>1?travel:11.5);
+  if(delta.lengthSq()<=step*step)m.path.copy(desired);
+  else m.path.add(delta.setLength(step));
   x=m.path.x;
   // Lift the glass over the stand on entry and exit. Compute the arc
   // from position, so reversing midway retraces the same clearance.
@@ -2559,14 +2939,33 @@ function placeGob(x,y,z,R,T,col,o={}){
   const E=lerp(1.93+.37*y-.21*steel,LIPS-.29,b);
   const free=Math.asin(clamp((E-y)/reach,-.90,.90));
   const pitch=G.scene==="gather"?.168:.086;
-  const th=lerp(free,pitch,passed);
+  let th=o.level?0:lerp(free,pitch,passed);
   y+=passed*(SEAT*(1/Math.cos(th)-1)-dx*Math.tan(th));
+  if(onRest){
+    const r=rockRest(m,b,R,o.phase);
+    x=lerp(x,r.x,r.mix);y=lerp(y,r.y,r.mix);th=lerp(th,r.angle,r.mix);
+  }
+  shapeGlass(shop3.gobGeo,"hot",{R,sag:o.sag,lump:o.lump,phase:o.phase,seed:o.seed,sectors:o.sectors,sagDir:[-1,0,0]});
   const d=V3(Math.cos(th),-Math.sin(th),0);
+  // Seat the actual lowest glass vertex, including sag, rather than the
+  // nominal sphere. Move the shaft, grips and hot body together.
+  const table=G.scene==="color"?shop3.fritTable:shop3.marver;
+  const plateZ=shop3.rig.position.z-table.position.z;
+  if(G.scene==="blow"&&steel>0&&Math.abs(plateZ)<1.63&&Math.abs(x-TABLE_X)<3.18){
+    const P=shop3.gobGeo.attributes.position.array;
+    let depth=0;
+    for(let i=0;i<P.length;i+=3)depth=Math.max(depth,-d.x*P[i]+d.y*P[i+1]);
+    const plane=shop3.marver.position.y+.12;
+    const over=sstep(1.63,1.38,Math.abs(plateZ))*sstep(3.18,2.7,Math.abs(x-TABLE_X));
+    const gap=Math.max(0,y-plane-R-.025);
+    y=lerp(y,plane+depth+gap,over);
+    m.touch=over===1&&gap<.001;
+    m.contactR=depth;
+  }
   seat.seated=passed===1;
   const C=V3(x,y,0).addScaledVector(d,-R*1.2-(o.retract||0));
   const P=C.clone().addScaledVector(d,-PIPE_L);
   m.mouthpiece.copy(P);
-  shapeGlass(shop3.gobGeo,"hot",{R,sag:o.sag,lump:o.lump,phase:o.phase,seed:o.seed,sectors:o.sectors,sagDir:[-1,0,0]});
   shop3.gob.position.set(x,y,0);shop3.gob.rotation.z=Math.PI/2-th;
   shop3.hotMat.emissive.copy(hc);shop3.hotMat.emissiveIntensity=glow*1.25;shop3.hotMat.color.copy(col3(mix(col.deep,[20,14,12],col.op>.3?.2:.55)));
   shop3.streak.offset.x=(o.phase||0)/(Math.PI*2);
@@ -2577,13 +2976,17 @@ function placeGob(x,y,z,R,T,col,o={}){
   shop3.gobL.position.set(x-.2,y+.3,1.2);shop3.gobL.color.copy(hc);shop3.gobL.intensity=glow*90;
   shop3.pipe.position.copy(C).addScaledVector(d,-PIPE_L/2);shop3.pipe.quaternion.setFromUnitVectors(UPV,d);shop3.pipe.rotateY(o.phase||0);shop3.pipe.visible=true;
   shop3.collar.position.copy(C);shop3.collar.quaternion.copy(shop3.pipe.quaternion);shop3.collar.visible=true;shop3.post.visible=false;
+  m.gripRoll=clamp((m.gripRoll||0)+dt*(m.touch?12:-9));
   const grips=[P.clone().addScaledVector(d,1.48-.027*b),P.clone().addScaledVector(d,lerp(3.55,3.83,b)-.26*steel-.76*approach)];
   poseBlower(P,b,d,grips,o.phase,steel);
-  const contact=(1-sstep(.085,.46,Math.abs(y+2.75-R)))*(1-sstep(1.6,2.17,Math.abs(m.path.z-MAR_Z)));
-  const onPlate=contact*(1-sstep(3.16,3.68,Math.abs(x-.2)));
+  // The reflected glow follows the hot glass on the active table only.
+  const contact=m.touch?1:1-sstep(.085,.46,Math.abs(y-PLATE_Y-R));
+  const localX=x-table.position.x;
+  if(shop3.sizzle.parent!==table)table.add(shop3.sizzle);
+  const onPlate=contact*(1-sstep(1.6,2.17,Math.abs(plateZ)))*(1-sstep(3.16,3.68,Math.abs(localX)));
   shop3.sizzle.material.opacity=steel*onPlate*.85*glow;
-  shop3.sizzle.position.set(x-.2,.13,clamp(m.path.z-MAR_Z,-1.5,1.5));
-  shop3.sizzle.scale.setScalar(lerp(.86,.25,clamp(Math.abs(m.path.z-MAR_Z)/1.5)));
+  shop3.sizzle.position.set(localX,.13,clamp(plateZ,-1.5,1.5));
+  shop3.sizzle.scale.setScalar(lerp(.86,.25,clamp(Math.abs(plateZ)/1.5)));
   shop3.lastG.set(x,y,shop3.rig.position.z);shop3.gob.visible=true;shopLayout()}
 
 /* overlay helpers */
@@ -2605,45 +3008,72 @@ function insetPrepare(lv,done,part,recipe){
   const info=buildWork(lv,fake,{mount:false});
   const pl=new THREE.Mesh(new THREE.BoxGeometry(Math.max(info.width*.72,2.2),6,Math.max(info.width*.72,2.2)),plinthMat);pl.position.y=-3;sc.add(pl,info.root);
   INS.scene=sc;INS.info=info;INS.part=part;INS.lv=lv;INS.glass=part==="head"?info.orb:part==="hand"?info.handsM[0]:info.bowl;INS.R=part==="head"?info.headR:part==="hand"?info.handR:info.footR;
-  const ghost=ghostMesh(new THREE.SphereGeometry(INS.R,40,26),glassColour(recipe),.16);
-  ghost.position.copy(INS.glass.position);info.root.add(ghost);
-  camI.aspect=insetRect().w/insetRect().h;camI.updateProjectionMatrix();frame(camI,0,info.height/2-.25,info.height+1.1,info.width+.6,0,0,.28,1.16)}
+  const ghost=part==="foot"?bowlGuide(lv,.16):ghostMesh(new THREE.SphereGeometry(INS.R,40,26),glassColour(recipe),.16);
+  ghost.position.copy(INS.glass.position);info.root.add(ghost);INS.targetY=info.y0;
+  camI.aspect=insetRect().w/insetRect().h;camI.updateProjectionMatrix();
+  if(part==="hand"){
+    const p=INS.glass.position,r=INS.R;
+    camI.position.set(p.x-r*.5,p.y+r*.7,p.z+r*11.8);camI.lookAt(p.x,p.y+r*.45,p.z);
+  }else frame(camI,0,info.height/2-.25,info.height+1.1,info.width+.6,0,0,.28,1.16)}
 function insetUpdate(run){if(!INS.glass)return;const k=run.R/run.Rt,r=INS.R*k,col=glassColour(run.recipe);const t=glassTints(col,run.tn);
   if(INS.glass.userData.seeds){
     INS.glass.material.thickness=.535*clamp(.58+.42*(run.tn??1),.68,1.55)*(INS.part==="hand"?.34:1)
-  }const lv=INS.lv;shapeGlass(INS.glass.geometry,INS.part==="foot"?"bowl":"orb",{R:r,rimW:(lv.baseW/(lv.footR||120))*1.04,...glassMemory(run,INS.part==="foot"?"bowl":"orb"),lump:run.lump,seed:hotSeed(lv,INS.part),...t});
-  updateGlassWall(INS.glass,r,run.tn,run.phase);
-  if(INS.part==="head"){
-    INS.glass.position.y=INS.info.neckY+r*.72;
-    INS.info.ports[0].y=INS.glass.position.y-INS.info.body.position.y;
-    INS.info.ports[0].w=r;
-  }else if(INS.part==="hand"){
-    INS.info.handsM.forEach((m,i)=>INS.info.ports[i+1].w=r);
-  }else if(INS.part==="foot"){
-    INS.glass.geometry.computeBoundingBox();
-    INS.glass.position.y=-INS.glass.geometry.boundingBox.min.y;
-    if(INS.info.footprint)INS.info.footprint.scale.setScalar(r*.97);
-    INS.info.ports[3].w=r;
-    INS.info.ports[3].y=INS.glass.position.y+.57*r-INS.info.body.position.y;
-  }}
+  }
+  const lv=INS.lv,body=INS.info.body,mesh=INS.glass;
+  if(INS.part==="foot"){
+    // Grow smoothly into the guide on the inset. The suspended scan waits
+    // until the glass can accommodate the entire underside.
+    const record={rRatio:k,rimW:1.04*lv.baseW/lv.footR,tn:run.tn,phase:run.phase};
+    const R=bowlRadius(lv,record),scale=lerp(r/R,1,sstep(.55,.9,k));
+    mesh.userData.radius=R;mesh.scale.setScalar(scale);
+    shapeGlass(mesh.geometry,"bowl",{R,rimW:record.rimW,...glassMemory(run,"bowl"),lump:run.lump,seed:lv.seed+1,...t});
+    const y=pressBowl(mesh,stoneSeat(mesh,lv,record),.018,record);
+    mesh.position.y=-mesh.geometry.boundingBox.min.y*scale;
+    const support=mesh.position.y+y*scale;
+    const seat=lerp(INS.targetY,support,sstep(.9,1,k));
+    for(const m of [body,INS.info.headM,INS.info.extra])if(m)m.position.y+=seat-INS.info.y0;
+    INS.info.y0=seat;
+    INS.info.ports[3].y=support-body.position.y;
+    INS.info.ports[3].w=R*scale;
+    INS.info.footprint.scale.setScalar(R*scale*.97);
+    return;
+  }
+  shapeGlass(mesh.geometry,"orb",{R:r,...glassMemory(run,"orb"),lump:run.lump,seed:hotSeed(lv,INS.part),...t});
+  updateGlassWall(mesh,r,run.tn,run.phase);
+  const fitOrb=(orb,index,hand)=>{
+    const p=seatOrbAtPart(orb,body,lv,r,hand),b=body.position;
+    INS.info.ports[index].set(p.x-b.x,p.y-b.y,p.z-b.z,r);
+  };
+  if(INS.part==="head")fitOrb(mesh,0);
+  else INS.info.handsM.forEach((m,i)=>fitOrb(m,i+1,lv.hands[i]));
+}
 function renderRect(sc,q){const s=SC,y=innerHeight-(q.y+q.h)*s;renderer.setScissorTest(true);renderer.setScissor(q.x*s,y,q.w*s,q.h*s);renderer.setViewport(q.x*s,y,q.w*s,q.h*s);renderer.render(sc,camI);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight)}
 function renderInset(){if(INS.scene)renderRect(INS.scene,insetRect())}
-function chipRect(){return PORTRAIT?{x:16,y:78,w:W-32,h:172}:{x:Math.max(250,W*.2),y:52,w:340,h:176}}
+function chipRect(){return PORTRAIT?{x:16,y:78,w:W-32,h:172}:{x:W-322,y:52,w:306,h:156}}
 
 /* lowers the gallery lights themselves, so what is seen through the glass dims with the room */
 function dim(x){key.intensity=2.15*x;fillG.intensity=.73*x;rimG.intensity=1.03*x;innerMat.uniforms.uD.value=x;const f=m=>{if(!m||m.envMapIntensity==null)return;if(m.userData.e0==null)m.userData.e0=m.envMapIntensity;m.envMapIntensity=m.userData.e0*x};f(floorG.material);stageG.traverse(o=>{if(Array.isArray(o.material))[...new Set(o.material)].forEach(f);else f(o.material)})}
 /* ───── the second breath ─────
    While you blow, the strength of your breath is written down ten times a second. The finished glass glows with that same rhythm. */
-function packBreath(a){if(!a||a.length<4)return null;const o=[];let z=0;for(const v of a){if(v<6){if(++z>9||!o.length)continue}else z=0;o.push(v)}while(o.length&&o[o.length-1]<6)o.pop();if(o.length<4)return null;
+function packBreath(a){if(!a||!a.length)return null;const o=[];let z=0;for(const v of a){if(v<6){if(++z>9||!o.length)continue}else z=0;o.push(v)}while(o.length&&o[o.length-1]<6)o.pop();if(!o.length)return null;if(o.length<4){o.unshift(0);o.push(0)}
   const N=Math.min(90,o.length),d=[];for(let i=0;i<N;i++){const f=i/(N-1)*(o.length-1),k=f|0;d.push(Math.round(lerp(o[k],o[Math.min(o.length-1,k+1)],f-k)))}return{d}}
-const REST={d:Array.from({length:40},(_,i)=>Math.round(80*Math.pow(Math.sin(i/39*Math.PI),2)))};
-function breathSeq(res){let at=0;const q=[];for(const k of["foot","head","hand"]){const r=res&&res[k];if(!r)continue;const b=r.br||REST,dur=r.br?clamp(b.d.length/90*10,3.2,9):4;q.push({k,b,at,dur,own:!!r.br,col:glassColour(r.recipe)});at+=dur+.5}q.total=at;return q}
+// An unblown piece stays quiet. A missing record never generates a pulse.
+function breathSeq(res){
+  let at=0;const q=[];
+  for(const k of ["foot","head","hand"]){
+    const r=res?.[k],b=r?.br;
+    if(!Array.isArray(b?.d)||b.d.length<2||!b.d.some(v=>v>0))continue;
+    const dur=clamp(b.d.length/90*10,1.5,9);
+    q.push({k,b,at,dur,own:true,col:glassColour(r.recipe)});at+=dur+.5;
+  }
+  q.total=at;return q;
+}
 const envAt=(s,t)=>{const u=(t-s.at)/s.dur;if(u<0||u>1)return 0;const f=u*(s.b.d.length-1),i=f|0;return lerp(s.b.d[i],s.b.d[Math.min(s.b.d.length-1,i+1)],f-i)/99*sstep(0,.06,u)*sstep(1,.94,u)};
 function glowGlass(m,k,swell=1){if(!m)return;const u=m.userData,e=m.material;if(!u.c0){u.c0=e.emissive.clone().multiplyScalar(e.emissiveIntensity);e.emissiveIntensity=1}e.emissive.setRGB(u.c0.r+u.glow.r*k,u.c0.g+u.glow.g*k,u.c0.b+u.glow.b*k);if(swell)m.scale.setScalar(1+.035*Math.min(1,k)*swell)}
 /* one work, one moment: returns how strongly it is breathing */
 function breatheWork(w,seq,t,amp=.6){const tt=((t%(seq.total+2.2))+seq.total+2.2)%(seq.total+2.2);let m=0;for(const s of seq){const e=envAt(s,tt);m=Math.max(m,e);if(s.k==="head")glowGlass(w.orb,e*amp);else if(s.k==="foot"){glowGlass(w.bowl,e*amp,0);if(w.caus)w.caus.material.opacity=.62+.38*e}else(w.handsM||[]).forEach((h,i)=>{if(!i)glowGlass(h,e*amp);else h.scale.copy(w.handsM[0].scale)})}return m}
 /* the breath as a line, in the colours of the glass, with a point that travels along it */
-function breathLine(c,seq,x,y,w,h,t,lw=1.6){const T=seq.total-.5,now=t==null?-1:t%(seq.total+2.2);for(const s of seq){const x0=x+s.at/T*w,ww=s.dur/T*w,d=s.b.d;c.beginPath();for(let i=0;i<d.length;i++){const X=x0+i/(d.length-1)*ww,Y=y-d[i]/99*h;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle=rgb(mix(s.col.deep,[60,62,66],s.col.op>.5&&s.col.deep[0]>190?.45:.12));c.lineWidth=lw;c.lineJoin="round";c.stroke();
+function breathLine(c,seq,x,y,w,h,t,lw=1.6){if(!seq.length)return;const T=seq.total-.5,now=t==null?-1:t%(seq.total+2.2);for(const s of seq){const x0=x+s.at/T*w,ww=s.dur/T*w,d=s.b.d;c.beginPath();for(let i=0;i<d.length;i++){const X=x0+i/(d.length-1)*ww,Y=y-d[i]/99*h;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.strokeStyle=rgb(mix(s.col.deep,[60,62,66],s.col.op>.5&&s.col.deep[0]>190?.45:.12));c.lineWidth=lw;c.lineJoin="round";c.stroke();
     if(now>=s.at&&now<=s.at+s.dur){const u=(now-s.at)/s.dur;c.beginPath();c.arc(x0+u*ww,y-envAt(s,now)*h,lw*2.4,0,7);c.fillStyle="#2b2d2f";c.fill()}}}
 /* what is missing, drawn as breath on a cold window: only its edge, in the colour it is waiting for */
 const ghostMats=[];
@@ -2652,6 +3082,15 @@ function ghostMat(col){const l=(col.deep[0]+col.deep[1]+col.deep[2])/3,m=new THR
     #include <colorspace_fragment>
   }`});m.opacity=0;return m}
 const ghostTick=function(){const u=this.material.uniforms;u.uO.value=clamp(this.material.opacity*4.5);u.uB.value=reduceMotion?.5:.5-.5*Math.cos(performance.now()/1000*1.25)};
+function bowlGuide(lv,opacity=0){
+  const g=newGeo(),R=lv.footR*S3,record={rRatio:1,rimW:lv.baseW/lv.footR*1.04,tn:1};
+  shapeGlass(g,"bowl",{R,rimW:record.rimW,seed:lv.seed+1});
+  const guide=ghostMesh(g,lv.parts.foot.col,opacity),lip=Math.round((NV-1)*3/14);
+  guide.userData.radius=R;g.setDrawRange(6*NU*lip,6*NU*(NV-1-lip));
+  const y=pressBowl(guide,stoneSeat(guide,lv,record),.018,record);
+  guide.position.y=-g.boundingBox.min.y;guide.userData.support=guide.position.y+y;
+  return guide;
+}
 function ghostMesh(geo,col,o=0){const m=new THREE.Mesh(geo,ghostMat(col));m.material.opacity=o;m.onBeforeRender=ghostTick;m.renderOrder=4;m.userData.kind="ghost";return m}
 
 /* ───── state ───── */
@@ -2680,11 +3119,16 @@ function recordTakes(id,res){
   return takes;
 }
 const go=(name,arg)=>{dim(1);if(G.sn&&G.sn.exit)G.sn.exit();G.scene=name;
-  $("bView").hidden=name!=="blow";$("bRoom").hidden=name==="blow";
+  $("bView").hidden=name!=="blow";$("bRoom").hidden=["blow","lip","anneal","gather","contact"].includes(name);
   if(name==="gather"||(name==="blow"&&G.train)){
     shop3.motion=null;shop3.yoke.seated=false;shop3.lastG.set(0,0,0);shop3.rig.position.z=0
   }
-  G.sn=SC_[name];G.t=0;$("say").innerHTML="";$("acts").innerHTML="";$("title").hidden=true;G.holds={};G.blow=false;G.yaw=0;renderer.toneMappingExposure=1;if(G.sn.enter)G.sn.enter(arg);clearTimeout(G.nt);if(['pick','interlude','reveal','room'].includes(name))G.nt=setTimeout(()=>NOTE.later(),name==='reveal'?9000:1800)};
+  if(shop3.blowRest&&name!=="failed"){
+    const rest=shop3.blowRest;
+    rest.column.visible=name==="blow"&&G.run.V>=BLOW_REST.minVolume;
+    rest.seated=false;rest.lower=0;rest.prevPhase=null;rest.fork.rotation.z=-.12;
+  }
+  G.sn=SC_[name];G.t=0;say("");acts("");crumb("");$("title").hidden=true;G.holds={};G.blow=false;G.yaw=0;renderer.toneMappingExposure=1;if(G.sn.enter)G.sn.enter(arg);clearTimeout(G.nt);if(['pick','interlude','reveal','room'].includes(name))G.nt=setTimeout(()=>NOTE.later(),name==='reveal'?9000:1800)};
 const shop=b=>document.body.classList.toggle("shop",b);
 const RAW={say:"",acts:"",crumb:""};const say=h=>{RAW.say=h;$("say").innerHTML=L(h)};
 const acts=h=>{RAW.acts=h;$("acts").innerHTML=L(h)};
@@ -2697,13 +3141,13 @@ function newRun(lv,part,mass,recipe){
   const p=lv.parts[part],Rt=p.r,Vt=4*Math.PI*Rt*Rt*p.wall;
   const R0=.92*Math.cbrt(3*mass*Vt/(4*Math.PI));
   return{Rt,tStar:p.wall,Vt,V:mass*Vt,R:R0,R0,tn:mass*(Rt/R0)**2,
-    T:1070,skinT:1070,coreT:1070,sectors:Array(48).fill(0),p:0,turn:.8,sag:0,lump:0,stress:0,
+    T:1070,skinT:1070,coreT:1070,sectors:Array(48).fill(0),p:0,turn:.8,spin:1,drive:1,rollZ:0,sag:0,lump:0,stress:0,
     phase:0,place:"air",k:lv.sagK,fail:null,recipe,blown:0,time:0};
 }
 // Sixteen rotating sectors. Each carries skin heat, wall and radial offsets.
 function turnGlass(s,dt,growth,pressure,off,steel,fire){
   const old=s.sectors||Array(48).fill(0), next=new Array(48);
-  const phase=s.phase-dt*s.turn*2.5, strain=growth/Math.max(.01,s.R);
+  const phase=s.phase-.5*s.dPhase, strain=growth/Math.max(.01,s.R);
   const air=!steel&&!fire;
   let sumH=0,sumW=0,sumR=0;
   for(let q=0;q<48;q+=3){
@@ -2722,7 +3166,7 @@ function turnGlass(s,dt,growth,pressure,off,steel,fire){
     const stretch=strain*clamp((h+h1)*.0037-.86*wall+.16*down*off,-.54,.62);
     const pull=dt*.027*s.k*pliant*(.074+.926*off)*(down+.40*(2*down*down-1));
     const press=dt*.195*contact*pliant;
-    const relief=dt*pliant*(steel ? .21+1.24*s.turn : fire ? .32 : .055);
+    const relief=dt*pliant*(steel ? 1.45*s.rolled : fire ? .32 : .055);
     const flow=stretch+pull-press;
     const radial=radius*(1-relief)+flow;
     const thickness=wall*(1-relief*.62)-flow*1.62-dt*.011*pliant*off*down*(air?pressure:0);
@@ -2754,6 +3198,7 @@ function simStep(s,dt,inp){
   const surface=.4, inside=1-surface;
   if(!Number.isFinite(s.skinT+s.coreT)||Math.abs(s.T-surface*s.skinT-inside*s.coreT)>.0001)
     {s.skinT=s.coreT=s.T;if(s.sectors)s.sectors=s.sectors.map((v,i)=>i%3?v:0)}
+  const from=s.place;
   s.time+=dt;s.place=inp.place;
   const air=s.place==="air", steel=s.place==="marver", fire=s.place==="hole";
   const target=air&&inp.blow?(inp.k==null?1:inp.k):0;
@@ -2764,8 +3209,24 @@ function simStep(s,dt,inp){
   const p0=s.p;
   s.p+=(target-p0)*(-Math.expm1(-dt/response));
   const pressure=(p0+s.p)*.5;
-  s.turn=clamp(s.turn-dt*1.05+(inp.turn||0));
-  s.phase+=dt*s.turn*5;
+  // A reversal changes direction without emptying the turning gauge.
+  const impulse=inp.turn||0, drive=Math.sign(impulse)||s.drive||1;
+  s.turn=clamp(s.turn-dt*1.05+Math.abs(impulse));
+  if(!steel||s.place!==from||drive!==s.drive||!s.spin)s.spin=drive;
+  s.drive=drive;
+  const radius=inp.contactR||0;
+  s.dPhase=dt*5*s.turn*s.spin;
+  if(steel&&radius>0){
+    // Roll without slip across a finite width. A long unbroken stroke
+    // turns back at the edge. A reversed gesture turns back earlier.
+    const start=inp.rollZ??s.rollZ??0,limit=1.38;
+    const dz=s.spin*Math.min(4.6,5*radius)*dt*s.turn;
+    const end=clamp(start+dz,-limit,limit);
+    s.rollZ=end;s.dPhase=(end-start)/radius;
+    if(Math.abs(end)>=limit)s.spin=-Math.sign(end);
+  }else s.rollZ=0;
+  s.phase+=s.dPhase;
+  s.rolled=steel&&dt>0?clamp(Math.abs(s.dPhase)/(5*dt)):0;
 
   // Drive the exposed skin first on steel and in the glory hole. Air
   // cools outside, breath cools inside. Exchange between layers conserves
@@ -2799,7 +3260,7 @@ function simStep(s,dt,inp){
   if(s.skinT>1130&&air)s.lump+=dt*pressure*.5;
   if(steel){
     // A cold shell is harder to straighten. Rotation evens the contact.
-    const ease=(.18+.82*clamp((s.skinT-740)/190))*(.78+.22*s.turn);
+    const ease=(.18+.82*clamp((s.skinT-740)/190))*s.rolled;
     s.sag=Math.max(0,s.sag-dt*.5*ease);
     s.lump=Math.max(0,s.lump-dt*.16*ease);
   }
@@ -2821,16 +3282,32 @@ function scoreRun(s,lv,part,rimErr=0){
 
 
 /* ───── input ───── */
-function holdAction(a,on){G.holds[a]=on;if(a==="blow")G.blow=on;document.querySelectorAll(`[data-hold="${a}"]`).forEach(b=>b.classList.toggle("on",on))}
-const PTR=new Map();addEventListener("pointermove",e=>{const q=PTR.get(e.pointerId)||{x:e.clientX,y:e.clientY},dx=e.clientX-q.x,dy=e.clientY-q.y;PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});const d=Math.hypot(dx,dy);G.turnImpulse+=Math.min(d,120)*.0042*(e.pointerType==="touch"?1.6:1);if(G.drag0===e.pointerId&&G.sn&&G.sn.orbit){G.drag+=dx*.008}});
-gl.addEventListener("pointerdown",e=>{A.unlock();PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});G.drag0=e.pointerId;if(G.sn&&G.sn.spaceBlows&&e.pointerType==="mouse"){G.blow=true;G.blowPtr=e.pointerId}try{gl.setPointerCapture(e.pointerId)}catch(_){}});
+const BENCH_PULSE=.1;
+function atBench(){
+  const m=shopMotion();
+  if(shop3.blowRest.column.visible)
+    return shop3.blowRest.seated&&!G.holds.hole&&!G.holds.marver;
+  return !G.holds.hole&&!G.holds.marver&&!shop3.yoke.seated&&!m.touch&&(!m.path||m.path.lengthSq()<.12*.12)
+}
+function pressBlow(){
+  // Capture even a complete down/up between frames. Only a tap made at
+  // the bench can finish the lift and deliver one short pulse.
+  if(!G.blow&&G.scene==="blow"&&atBench())G.sn.puffTime=BENCH_PULSE;
+  G.blow=true
+}
+function holdAction(a,on){G.holds[a]=on;if(a==="blow"){if(on)pressBlow();else G.blow=false}document.querySelectorAll(`[data-hold="${a}"]`).forEach(b=>b.classList.toggle("on",on))}
+const PTR=new Map();addEventListener("pointermove",e=>{const q=PTR.get(e.pointerId)||{x:e.clientX,y:e.clientY},dx=e.clientX-q.x,dy=e.clientY-q.y;PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});const d=Math.hypot(dx,dy);if(d&&G.scene==="blow"){
+  const sign=Math.sign(Math.abs(dx)>=Math.abs(dy)?dx:dy);
+  G.turnImpulse=sign*(Math.abs(G.turnImpulse)+Math.min(d,120)*.0042*(e.pointerType==="touch"?1.6:1))
+}if(G.drag0===e.pointerId&&G.sn&&G.sn.orbit){G.drag+=dx*.008}});
+gl.addEventListener("pointerdown",e=>{A.unlock();PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});G.drag0=e.pointerId;if(G.sn&&G.sn.spaceBlows&&e.pointerType==="mouse"){pressBlow();G.blowPtr=e.pointerId}try{gl.setPointerCapture(e.pointerId)}catch(_){}});
 const ptrUp=e=>{PTR.delete(e.pointerId);if(G.drag0===e.pointerId)G.drag0=null;if(G.blowPtr===e.pointerId){G.blow=false;G.blowPtr=null}for(const k in G.holdPtr)if(G.holdPtr[k]===e.pointerId&&!G.keys["hold_"+k]){holdAction(k,false);delete G.holdPtr[k]}};addEventListener("pointerup",ptrUp);addEventListener("pointercancel",ptrUp);G.holdPtr={};addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("[data-hold],#gl"))e.preventDefault()});
-addEventListener("pointercancel",()=>{G.blow=false});
+addEventListener("pointercancel",()=>{G.blow=false;if(G.scene==="blow")G.sn.puffTime=0});
 addEventListener("keydown",e=>{if(G.scene!=="pick"||!$("dialog").hidden)return;if(e.key==="ArrowLeft"){e.preventDefault();G.sn.move(-1)}else if(e.key==="ArrowRight"){e.preventDefault();G.sn.move(1)}else if(e.key==="Enter"&&!e.repeat){e.preventDefault();G.sn.act("go")}});
 let pickDown=null;gl.addEventListener("pointerdown",e=>{pickDown=e.clientX},true);gl.addEventListener("click",e=>{if(G.scene==="pick"&&pickDown!=null&&Math.abs(e.clientX-pickDown)<10)G.sn.tap(e.clientX/SC)});
 let lastArrow=null;const KEYHOLD={g:"hole",m:"marver"};
 addEventListener("keydown",e=>{
-  if(!$("dialog").hidden)return;
+  if(!$("dialog").hidden||e.target?.tagName==="SELECT")return;
   if(G.scene==="blow"&&e.key.toLowerCase()==="v"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){
     e.preventDefault();$("bView").click();return
   }
@@ -2840,15 +3317,15 @@ addEventListener("keydown",e=>{
       e.preventDefault();G.drag=0;G.yaw+=(e.key==="ArrowLeft"?-1:1)*.10;return
     }
   }
-  if(e.code==="Space"){const t=e.target;if(t&&t.tagName==="BUTTON"&&!(G.sn&&G.sn.spaceBlows))return;e.preventDefault();A.init();if(A.ctx&&A.ctx.state==="suspended")A.ctx.resume();G.blow=true}
+  if(e.code==="Space"){const t=e.target;if(t&&t.tagName==="BUTTON"&&!(G.sn&&G.sn.spaceBlows))return;e.preventDefault();A.init();if(A.ctx&&A.ctx.state==="suspended")A.ctx.resume();pressBlow()}
   const k=e.key.toLowerCase();
   if(KEYHOLD[k]&&!e.repeat){G.keys["hold_"+KEYHOLD[k]]=true;holdAction(KEYHOLD[k],true)}
-  if((e.key==="ArrowLeft"||e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="ArrowDown")&&!e.repeat){if(lastArrow!==e.key)G.turnImpulse+=.42;lastArrow=e.key;e.preventDefault()}
+  if((e.key==="ArrowLeft"||e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="ArrowDown")&&!e.repeat){if(G.scene==="blow"&&lastArrow!==e.key)G.turnImpulse=(e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:1)*.42;lastArrow=e.key;e.preventDefault()}
   if(e.key==="Enter"&&G.sn&&G.sn.spaceBlows&&G.sn.onEnter&&!e.repeat){e.preventDefault();G.sn.onEnter()}
 });
-addEventListener("keyup",e=>{if(e.code==="Space")G.blow=false;const k=e.key.toLowerCase();if(KEYHOLD[k]){G.keys["hold_"+KEYHOLD[k]]=false;holdAction(KEYHOLD[k],false)}});
+addEventListener("keyup",e=>{if(e.key===lastArrow)lastArrow=null;if(e.code==="Space")G.blow=false;const k=e.key.toLowerCase();if(KEYHOLD[k]){G.keys["hold_"+KEYHOLD[k]]=false;holdAction(KEYHOLD[k],false)}});
 for(const ev of["pointerup","touchend","click","keydown"])addEventListener(ev,()=>A.unlock(),{passive:true,capture:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&A.ctx&&A.ctx.state!=="running")A.ctx.resume().catch(()=>{})});
-addEventListener("blur",()=>{G.blow=false;for(const k in G.holds)holdAction(k,false)});
+addEventListener("blur",()=>{G.blow=false;if(G.scene==="blow")G.sn.puffTime=0;for(const k in G.holds)holdAction(k,false)});
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-hold]");if(b){A.unlock();e.preventDefault();PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});G.holdPtr[b.dataset.hold]=e.pointerId;holdAction(b.dataset.hold,true)}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-act]");if(!b||b.disabled)return;A.init();if(A.ctx&&A.ctx.state==="suspended")A.ctx.resume();if(G.sn&&G.sn.act)G.sn.act(b.dataset.act,b)});
 
@@ -2903,7 +3380,7 @@ const NOTES=[
  {id:"range",t:"The working range",d:"Glass doesn't melt at one temperature. It softens gradually. In this game it works best between about 870 and 1,040 °C. Above that it runs too fast, and near 730 °C it is too stiff to move.",s:SVGB('<rect x="14" y="36" width="292" height="18" rx="2"/><rect x="118" y="36" width="96" height="18" fill="currentColor" opacity=".3" stroke="none"/><text x="40" y="76" font-size="13" fill="currentColor" stroke="none">730°</text><text x="104" y="76" font-size="13" fill="currentColor" stroke="none">870°</text><text x="198" y="76" font-size="13" fill="currentColor" stroke="none">1,040°</text>')},
  {id:"wall",t:"The wall gets thin fast",d:"Blowing adds no glass. It spreads the same glass over a bigger surface. When a bubble doubles in width, its surface is four times larger, so its wall is about four times thinner. That's why it can suddenly burst.",s:SVGB('<circle cx="80" cy="45" r="20" stroke-width="9"/><path d="M120 45h36"/><path d="M150 39l7 6-7 6"/><circle cx="222" cy="45" r="38" stroke-width="2.5"/>')},
  {id:"marver",t:"The marver",d:"A marver is a flat steel table. Rolling hot glass across it straightens the shape, and the cold steel chills the outer skin, which helps the glass hold its form. Too much rolling leaves it too cold.",s:SVGB(PIPE+'<circle cx="138" cy="42" r="24"/><path d="M60 68H270M90 68v16M240 68v16" stroke-width="4"/>')},
- {id:"hole",t:"The glory hole",d:"The reheating furnace is called a glory hole. Watch the glassblower lift the glass over the stand, lower the pipe onto the yoke and slide it into the heat. The bearings take the weight while you keep turning.",s:SVGB('<path d="M6 45H201M121 56h20m-10 0v25m-13 0h26"/><circle cx="131" cy="50" r="4"/><circle cx="223" cy="45" r="20"/><path d="M186 24V8H310V82H186V66"/><path d="M186 24Q165 45 186 66" fill="currentColor" opacity=".25" stroke="none"/><path d="M240 62c-12-14 6-18 2-34 16 10 20 22 8 36" />')},
+ {id:"hole",t:"The glory hole",d:"The reheating furnace is called a glory hole. Watch the glassblower lift the glass over the stand, lower the pipe onto the yoke and slide it into the heat. The bearings take the weight while you keep turning. With a heavy gather, a second yoke supports the pipe while you blow. Watch the glass dip as the mouthpiece rises.",s:SVGB('<path d="M6 45H201M121 56h20m-10 0v25m-13 0h26"/><circle cx="131" cy="50" r="4"/><circle cx="223" cy="45" r="20"/><path d="M186 24V8H310V82H186V66"/><path d="M186 24Q165 45 186 66" fill="currentColor" opacity=".25" stroke="none"/><path d="M240 62c-12-14 6-18 2-34 16 10 20 22 8 36" />')},
  {id:"hot",t:"Why hot glass hides its colour",d:"Anything this hot glows, whatever its colour. That orange light drowns out the colour of the glass, so ruby and cobalt look nearly the same in the fire. The true colour only appears as it cools, so glassblowers judge by cold samples.",s:SVGB('<circle cx="70" cy="45" r="28" fill="currentColor" opacity=".3"/><circle cx="160" cy="45" r="28" fill="currentColor" opacity=".3"/><path d="M204 45h22"/><circle cx="270" cy="45" r="28"/>')},
  {id:"frit",t:"Frit",d:"Colour often goes on as frit: crushed coloured glass. The gather is rolled through it, and the heat melts it in. More frit means a deeper colour.",s:SVGB(PIPE+'<circle cx="138" cy="36" r="22"/><path d="M90 76l30-18 16 10 18-12 26 20Z" fill="currentColor" opacity=".3"/>')},
  {id:"crack",t:"Why glass cracks",d:"Hot glass shrinks as it cools. When one part is much colder than another, the two pull against each other. This is stress, and stiff glass can't relieve it by flowing, so it cracks. Below about 730 °C you must reheat before blowing.",s:SVGB('<circle cx="160" cy="45" r="36"/><path d="M166 9l-10 18 12 8-14 16 10 12-6 18"/>')},
@@ -2922,7 +3399,7 @@ const TRAIN=[
  {btn:null,t:()=>matchMedia("(pointer:coarse)").matches?"<em>1 of 5: Turn.</em> Swipe back and forth on the picture to keep the pipe turning. Watch the Turning gauge fill.":"<em>1 of 5: Turn.</em> Move the mouse to keep the pipe turning. Watch the Turning gauge fill."},
  {btn:"blow",t:()=>"<em>2 of 5: Blow.</em> Keep turning, and hold <b>Blow</b>. The bubble grows towards the dotted caliper."},
  {btn:"hole",t:()=>"<em>3 of 5: Reheat.</em> The glass has gone cold and stiff. Hold <b>Glory hole</b> until the Heat gauge is back in the orange."},
- {btn:"marver",t:()=>"<em>4 of 5: Straighten.</em> The glass has sagged. Hold <b>Marver</b> to roll it straight on the steel table."},
+ {btn:"marver",t:()=>"<em>4 of 5: Straighten.</em> Hold <b>Marver</b> and turn back and forth to roll the sag out."},
  {btn:"blow",t:(r)=>r>=.975?"<em>5 of 5: Crack off.</em> It fills the caliper. Press <b>Crack off</b>.":"<em>5 of 5: Finish.</em> Blow in short breaths until the bubble fills the dotted caliper."}];
 function startTraining(returnIndex=0){const lv=LEVELS[0];G.lv=0;G.done={};G.part="head";G.recipe={ruby:2};G.mass=1;G.run=newRun(lv,"head",1,{ruby:2});G.train={i:0,h:0,R:0,returnIndex};G.run.turn=0;paintStreak(glassColour(G.run.recipe));drawSketch(lv,"head",{});go("blow");crumb("Practice bubble")}
 function trainTick(s,dt,sc){const t=G.train,r=s.R/s.Rt;s.fail=null;s.stress=0;if(t.i!==2)s.T=Math.max(s.T,930);if(t.i<3)s.sag=Math.min(s.sag,.12);else s.sag=Math.min(s.sag,.6);s.lump=Math.min(s.lump,.1);s.R=Math.min(s.R,s.Rt*1.06);s.V=Math.max(s.V,4*Math.PI*s.R*s.R*s.tStar*.8);
@@ -2958,13 +3435,14 @@ SC_.pick={orbit:true,cam:camG,scene:sceneG,
      if(saved){const wk=buildWork(lv,displayedTake(saved).res);root=wk.root;h=wk.height;w=wk.width}
      else{root=new THREE.Group();for(const p of[S.body,S.head,S.foot]){if(!p)continue;const m=pieceMesh(p);m.position.y=(SH-10)*S3;root.add(m)}h=(SH-10)*S3-Math.min(S.body.top,S.head?S.head.top:1e9);w=S.body.hw*2}
      root.position.x=x;const pl=makePlinth(Math.max(Math.min(w*1.2,6.6),2.8));pl.position.x=x;stageG.add(pl,root);this.items.push({lv,x,root,pl,h,idx})});
-   acts(`<button class="btn" data-act="prev" type="button" aria-label="Previous antique">‹</button><button class="btn main" data-act="go" type="button">Choose this one<kbd>Enter</kbd></button><button class="btn" data-act="next" type="button" aria-label="Next antique">›</button><div class="mini"><button data-act="label" type="button">Read the label</button><button data-act="train" type="button">Practice</button><button data-act="notes" type="button">Notebook</button></div>`);this.describe()},
+   acts(`<button class="btn" data-act="prev" type="button" aria-label="Previous antique">‹</button><button class="btn main" data-act="go" type="button">Choose this one<kbd>Enter</kbd></button><button class="btn" data-act="next" type="button" aria-label="Next antique">›</button><div class="mini"><button data-act="label" type="button">Read the label</button><button data-act="fit" type="button" hidden>Try the fit</button><button data-act="train" type="button">Practice</button><button data-act="notes" type="button">Notebook</button></div>`);this.describe()},
  describe(){const it=this.items[this.sel],lv=it.lv,d=lv.diff,saved=G.saved[lv.id],dots="●".repeat(d[1])+"○".repeat(3-d[1]),seals=saved?` · Best result <span style="color:#a8261d">${"息".repeat(grade(saved.total))||"no seals"}${saved.accs&&saved.accs.length?" 偶":""}</span>${saved.accs&&saved.accs.length?` <span style="opacity:.75">${saved.accs.join(", ")}</span>`:""}`:"";
    say(`<em>${lv.name}</em> <span style="opacity:.7">${lv.period}</span><br>Needs ${needsText(lv)}. <span aria-label="Difficulty ${d[0]}" style="letter-spacing:.08em">${dots}</span> ${d[0]}${seals}`);
+   const fit=document.querySelector('#acts [data-act="fit"]');if(fit)fit.hidden=!lv.parts.foot;
    const g=document.querySelector('#acts [data-act="go"]');if(g)g.firstChild.textContent=L(saved?"Blow it again":"Choose this one")},
  move(d){const n=clamp(this.sel+d,0,LEVELS.length-1);if(n===this.sel)return;this.sel=n;A.tone(620+n*40,.09,.05,"triangle");this.describe()},
  select(n){if(n!==this.sel){this.sel=n;A.tone(620+n*40,.09,.05,"triangle");this.describe()}},
- act(a){if(a==="prev")this.move(-1);if(a==="next")this.move(1);if(a==="go"){A.clink();go("intro",this.sel)}if(a==="label")showLabel(this.items[this.sel].lv);if(a==="train")startTraining(this.sel);if(a==="notes")NOTE.open()},
+ act(a){if(a==="prev")this.move(-1);if(a==="next")this.move(1);if(a==="go"){A.clink();go("intro",this.sel)}if(a==="fit")contactStudy(this.sel);if(a==="label")showLabel(this.items[this.sel].lv);if(a==="train")startTraining(this.sel);if(a==="notes")NOTE.open()},
  tap(sx){let best=-1,bd=1e9;for(const it of this.items){const s=toScreen(new THREE.Vector3(it.x,it.h*.5,0),camG),q=Math.abs(s.x-sx);if(q<bd){bd=q;best=it.idx}}if(best>=0&&bd<W*.2)this.select(best)},
  update(dt){this.sw+=G.drag;G.drag=0;if(Math.abs(this.sw)>.42){this.move(this.sw<0?1:-1);this.sw=0}if(G.drag0==null)this.sw*=.8;
    const it=this.items[this.sel];this.camX+=(it.x-this.camX)*Math.min(1,dt*5);const t=Math.tan(camG.fov*Math.PI/360),span=PORTRAIT?1.3:2.4;
@@ -2986,7 +3464,9 @@ SC_.intro={orbit:true,cam:camG,scene:sceneG,
    this.off=off;this.shards=[];this.dust=[];this.fall=null;this.phase=0;this.mountT=0;this.lost={};
    this.queue=[];if(lv.parts.head&&S.head)this.queue.push("head");if(lv.parts.foot)this.queue.push("foot");this.next=2.1;
    /* where the figure will end up once it has its glass */
-   const hp=lv.parts.head,fp=lv.parts.foot;this.yFinal=fp?(lv.footR*S3)*1.48:this.y0Whole;
+   const hp=lv.parts.head,fp=lv.parts.foot;
+   this.guide=fp?bowlGuide(lv):null;
+   this.yFinal=fp?this.guide.userData.support:this.y0Whole;
    this.footR=(lv.footR||120)*S3;this.headR=(lv.headR||70)*S3;
    this.plW=Math.max(S.body.hw*2*1.2,fp?this.footR*2.5:0,3);
    const pl=makePlinth(this.plW);setStage([root,pl]);this.pl=pl;
@@ -3030,7 +3510,8 @@ SC_.intro={orbit:true,cam:camG,scene:sceneG,
  buildGhost(){const lv=this.lv;
    this.labels=[];const neckY=this.yFinal+(lv.bottom-lv.neckY)*S3;
    if(lv.parts.head){const g=ghostMesh(new THREE.SphereGeometry(this.headR,48,32),lv.parts.head.col);g.position.set((lv.hx-240)*S3,neckY+this.headR*.72,lv.hz||0);this.root.add(g);this.ghosts.push(g);this.labels.push({pos:new THREE.Vector3(g.position.x+this.headR+.25,g.position.y,0),p:lv.parts.head})}
-   if(lv.parts.foot){const geo=new THREE.LatheGeometry(profile("bowl",(lv.baseW/lv.footR)*1.04).map(p=>new THREE.Vector2(p[0]*this.footR,p[1]*this.footR)),64);const g=ghostMesh(geo,lv.parts.foot.col);g.position.set(0,this.footR*.91,0);this.root.add(g);this.ghosts.push(g);
+   if(lv.parts.foot){const g=this.guide;
+     g.position.add(stoneOutline(lv).centre);this.root.add(g);this.ghosts.push(g);
      const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,this.yFinal,10),new THREE.MeshStandardMaterial({color:0x6f7377,metalness:.8,roughness:.35}));rod.position.y=this.yFinal/2;rod.castShadow=true;rod.scale.y=.01;this.root.add(rod);this.mount=rod;
      this.labels.push({pos:new THREE.Vector3(this.footR+.25,this.footR*.91,0),p:lv.parts.foot})}
    if(lv.hands){const hr=(lv.handR||50)*S3;lv.hands.forEach((q,i)=>{const g=ghostMesh(new THREE.SphereGeometry(hr,32,20),lv.parts.hand.col);g.position.set(q[0],this.yFinal+lv.bottom*S3+q[1]-8.5,q[2]);this.root.add(g);this.ghosts.push(g);if(i===lv.hands.length-1)this.labels.push({pos:new THREE.Vector3(q[0]+hr+.15,g.position.y,0),p:lv.parts.hand})})}
@@ -3059,63 +3540,186 @@ SC_.gather={spaceBlows:true,cam:camH,scene:sceneH,
 };
 
 /* — colour — */
-SC_.color={cam:camH,scene:sceneH,
- enter(){shop(true);hideShopExtras();const lv=LEVELS[G.lv],p=lv.parts[G.part];this.lv=lv;this.p=p;this.frit=-1;this.roll=0;if(!G.recipe)G.recipe={};A.set(.3,0);
-   say((NOTE.unlock("hot"),NOTE.unlock("frit"),0)||`<em>Colour.</em> Roll the gather through crushed glass. Hot glass glows orange and hides its colour, so judge by the cold chips.<br><span style="opacity:.75">${p.hint}</span>`);
+// Keep both instanced buffers for the life of the shop. Clearing the recipe
+// puts the actual shards back, including their original colours and sizes.
+function resetFrit(){
+  const {pickup,heap,original}=shop3.frit;
+  pickup.count=0;pickup.visible=false;
+  heap.instanceMatrix.array.set(original);heap.instanceMatrix.needsUpdate=true
+}
+function fritHeight(index,pass,r,offset){
+  // Height of the sphere when it first touches the exposed crown. The
+  // same colour can be picked up six times, lowering the centre each time.
+  const bed=shop3.frit.beds[index];
+  let height=.025;
+  for(let i=18*pass;i<bed.length;i++){
+    const {dx,dz,top}=bed[i],under=r*r-dx*dx-(dz-offset)**2;
+    if(under>0)height=Math.max(height,top+Math.sqrt(under)-r)
+  }
+  return height
+}
+function liftFrit(key,pass,phase,r){
+  const {pickup,heap,beds}=shop3.frit,bed=beds[Object.keys(FRITS).indexOf(key)];
+  const grain=new THREE.Object3D(),tint=new THREE.Color(),hide=new THREE.Matrix4().makeScale(.001,.001,.001);
+  // Local +Y follows the neck. Match the lathed glass UVs, including
+  // the neck extension at its first two rows. Bake flattened specks into
+  // the hot skin so that the first turns after melting keep the same band.
+  const x=shop3.streakCtx,w=x.canvas.width,h=x.canvas.height;
+  x.save();x.fillStyle=FRITS[key].swatch;
+  for(const chip of bed.slice(18*pass,18*(pass+1))){
+    const {id,dx,dz,size}=chip;
+    const y=clamp(-.29-dx/r,-.8,.64),rad=r*Math.sqrt(1-y*y);
+    const a=Math.PI+phase-clamp(dz/r,-.73,.73);
+    grain.position.set(rad*Math.cos(a),r*y,rad*Math.sin(a));
+    grain.rotation.set(id*.72,a,id*.47);grain.scale.set(size,size*.78,size*.84);grain.updateMatrix();
+    const i=pickup.count++;
+    pickup.setMatrixAt(i,grain.matrix);heap.getColorAt(id,tint);pickup.setColorAt(i,tint);
+    heap.setMatrixAt(id,hide);
+    const u=w*(a/(2*Math.PI)-Math.floor(a/(2*Math.PI)));
+    const v=h*(.10+.90*(Math.acos(y)-.28)/(Math.PI-.28));
+    const d=h*size/(Math.PI*r);
+    x.globalAlpha=.68;
+    for(const shift of [-w,0,w]){
+      x.beginPath();x.ellipse(u+shift,v,d*2.6,d*.95,.17*Math.sin(id),0,Math.PI*2);x.fill()
+    }
+  }
+  x.restore();shop3.streak.needsUpdate=true;
+  pickup.visible=true;pickup.instanceMatrix.needsUpdate=pickup.instanceColor.needsUpdate=true;
+  heap.instanceMatrix.needsUpdate=true
+}
+SC_.color={cam:camH,scene:sceneH,orbit:true,
+ enter(){shop(true);hideShopExtras();const lv=LEVELS[G.lv],p=lv.parts[G.part];this.lv=lv;this.p=p;crumb(`No. ${lv.i+1} · ${lv.name} · ${partLabel(G.part)}`);A.set(.3,0);
+   const prior=G.recipe||{};
+   this.phase=0;this.reset();shop3.gob.add(shop3.frit.pickup);
+   // A retry keeps the previous recipe. Replay its physical pickups.
+   for(const k in prior)for(let i=0;i<prior[k]&&this.queue.length<6;i++)this.queue.push(k);
+   say((NOTE.unlock("hot"),NOTE.unlock("frit"),0)||`<em>Colour.</em> Tap a colour to roll through it. Drag left or right to follow the grains. Compare the cold samples.<br><span style="opacity:.75">${p.hint}</span>`);
    const jars=Object.keys(FRITS).map(k=>`<button class="jar" type="button" data-act="add:${k}"><i style="background:${FRITS[k].swatch}"></i>${FRITS[k].name}</button>`).join("");
-   acts(jars+`<button class="btn" data-act="clear" type="button">Clear</button><button class="btn main" data-act="melt" id="bMelt" type="button">Melt it in</button>`);this.key=null},
- act(a){if(a.startsWith("add:")){const k=a.slice(4),n=Object.values(G.recipe).reduce((s,v)=>s+v,0);if(n<6&&FRITS[k]){this.frit=Object.keys(FRITS).indexOf(k);this.roll=0;G.recipe[k]=(G.recipe[k]||0)+1;A.noise(.14,.24,3000)}}
-   if(a==="clear"){G.recipe={};this.frit=-1}if(a==="melt"){hideShopExtras();G.run=newRun(this.lv,G.part,G.mass,{...G.recipe});paintStreak(glassColour(G.run.recipe));go("blow")}},
- update(dt){const p=this.p,col=glassColour(G.recipe);setShopFurniture();
-   const k=JSON.stringify(G.recipe);if(k!==this.key){this.key=k;paintStreak(col);this.buildChips(col)}
-   const px=hotR/p.r,Vt=4*Math.PI*p.r*p.r*p.wall,r=Math.max(.16,Math.cbrt(3*G.mass*Vt/(4*Math.PI))*.92*px);
-   const bed=this.frit<0?{x:-1.4,z:0}:fritCentre(this.frit);
-   const near=Math.hypot(shop3.lastG.x-bed.x-.2,shop3.lastG.z-MAR_Z-bed.z)<.48;
-   if(near)this.roll+=dt;
-   const stroke=reduceMotion?0:Math.sin(this.roll*2.3)*(this.frit<0?.48:.21);
-   placeGob(bed.x+.2,-2.75+r+(this.frit<0?.025:.115),0,r,1040,col,
-     {phase:stroke/r+G.t*.72,seed:3,tn:1,z:MAR_Z+bed.z+stroke,onMarver:1})},
+   acts(jars+`<button class="btn" data-act="clear" type="button">Clear</button><button class="btn main" data-act="melt" id="bMelt" type="button">Melt it in</button>`);$("bMelt").disabled=!!this.queue.length},
+ reset(){G.recipe={};G.drag=0;this.queue=[];this.doses=[];this.frit=-1;this.roll=0;this.offset=0;this.travel=false;
+   resetFrit();paintStreak(glassColour({}));this.key=null},
+ act(a){
+   if(a.startsWith("add:")){
+     const k=a.slice(4);
+     if(this.doses.length+this.queue.length<6&&Object.keys(FRITS).includes(k))this.queue.push(k)
+   }
+   if(a==="clear")this.reset();
+   if(a==="melt"&&!this.queue.length){
+     hideShopExtras();G.run=newRun(this.lv,G.part,G.mass,{...G.recipe});G.run.phase=this.phase;go("blow");return
+   }
+   $("bMelt").disabled=!!this.queue.length
+ },
+ update(dt){
+   const p=this.p,px=hotR/p.r,Vt=4*Math.PI*p.r*p.r*p.wall,r=Math.max(.16,Math.cbrt(3*G.mass*Vt/(4*Math.PI))*.92*px);
+   setShopFurniture();
+   if(this.queue.length&&!this.travel&&(this.frit<0||this.roll>=(reduceMotion?.12:.32))){
+     this.travel=true;this.frit=Object.keys(FRITS).indexOf(this.queue[0]);
+     this.offset=reduceMotion?0:.18;this.roll=0;this.manual=false;
+     this.height=fritHeight(this.frit,G.recipe[this.queue[0]]||0,r,this.offset);
+     this.lifting=true
+   }
+   const active=this.frit>=0,bed=active?fritCentre(this.frit):{x:-1.4,z:0};
+   const old=this.offset;
+   if(active&&!this.travel){
+     this.roll+=dt;
+     if(G.drag&&!this.manual){this.manual=true;this.target=old}
+     if(this.manual){
+       // Match the path speed limit, even after a large single-frame swipe.
+       // Stop on bare steel before rolling into the opposite bank.
+       this.target=clamp(this.target+G.drag*1.55,bed.z>0?-1.92:-.34,bed.z>0?.34:1.92);
+       const limit=Math.min(dt,shop3.dt)*5;
+       this.offset+=clamp(this.target-this.offset,-limit,limit)
+     }
+     else if(!reduceMotion)this.offset=lerp(.18,-.27,sstep(0,.34,this.roll));
+     // Reversing the stroke unwinds exactly the same angle.
+     this.phase-=(this.offset-old)/r;
+     // Settle into the track after the crown has left the bed.
+     const level=fritHeight(this.frit,this.pass,r,this.offset);
+     this.height+=clamp(level-this.height,-dt*2,dt*2)
+   }
+   G.drag=0;
+   const x=bed.x+TABLE_X,z=FRIT_Z+bed.z+this.offset,g=shop3.lastG;
+   const above=Math.hypot(g.x-x,g.z-z)<.001;
+   const raised=this.travel&&(!above||this.lifting);
+   this.lifting=false;
+   const clearance=raised?.46:active?this.height:.025;
+   placeGob(x,PLATE_Y+r+clearance,0,r,1040,glassColour(G.recipe),
+     {phase:this.phase,seed:3,tn:1,z,onMarver:1});
+   if(this.travel&&!raised&&Math.abs(g.y-r-PLATE_Y-this.height)<.003){
+     const key=this.queue.shift(),pass=G.recipe[key]||0;
+     this.travel=false;this.doses.push(key);this.pass=G.recipe[key]=pass+1;
+     liftFrit(key,pass,this.phase,r);A.noise(.14,.24,3000)
+   }
+   shop3.frit.pickup.rotation.y=this.phase;
+   const melt=$("bMelt");if(melt.disabled!==!!this.queue.length)melt.disabled=!!this.queue.length;
+   if(this.key!==this.doses.length){this.key=this.doses.length;this.buildChips(glassColour(G.recipe))}
+ },
  buildChips(col){if(this.chipSc)disposeGroup(this.chipSc);const sc=new THREE.Scene();sc.background=col3(GALLERY_BG);addSky(sc);sc.environment=sceneG.environment;const lt=new THREE.DirectionalLight(0xffffff,2.3);lt.position.set(-6,9,8);sc.add(lt,new THREE.HemisphereLight(0xffffff,0xd0ccc4,1.3));
    const p=this.p,mk=(c,x)=>{const m=makeGlass("orb",c,p.matte,{R:1,seed:2,tn:1});m.position.set(x,0,0);sc.add(m)};mk(p.col,-1.4);mk(col,1.4);this.chipSc=sc;const q=chipRect();camI.aspect=q.w/q.h;camI.updateProjectionMatrix();camI.position.set(0,.5,9);camI.lookAt(0,-.25,0);this.cx=true},
  renderExtra(){if(this.chipSc){const q=chipRect();camI.aspect=q.w/q.h;camI.updateProjectionMatrix();renderRect(this.chipSc,q)}},
- exit(){if(this.chipSc){disposeGroup(this.chipSc);this.chipSc=null}},
+ exit(){shop3.frit.pickup.removeFromParent();resetFrit();G.drag=G.turnImpulse=0;if(this.chipSc){disposeGroup(this.chipSc);this.chipSc=null}},
  draw(c){if(!this.cx)return;c.fillStyle="#efe6da";c.font=`${PORTRAIT?21:13}px Karla,Arial`;c.textAlign="center";const cq=chipRect();c.fillStyle="#3a3c3f";["The piece asks for","Yours, cold"].forEach((t,i)=>c.fillText(t,cq.x+cq.w*(i?.74:.26),cq.y+cq.h-10));
-   const pips=[];for(const k in G.recipe)for(let n=0;n<G.recipe[k];n++)pips.push(FRITS[k].swatch);const s=toScreen(new THREE.Vector3(-1.2,-3.6,MAR_Z+2.2),camH);pips.forEach((col,i)=>{c.fillStyle=col;c.beginPath();c.arc(s.x-(pips.length-1)*10+i*20,s.y+18,7,0,7);c.fill();c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=1;c.stroke()});c.textAlign="left"}
+   const pips=this.doses.concat(this.queue),s=toScreen(new THREE.Vector3(-1.2,-3.6,FRIT_Z+2.2),camH);
+   pips.forEach((key,i)=>{
+     const col=FRITS[key].swatch,pending=i>=this.doses.length;
+     c.beginPath();c.arc(s.x-(pips.length-1)*10+i*20,s.y+18,7,0,Math.PI*2);
+     c.fillStyle=pending?"#241d1a":col;c.fill();c.strokeStyle=pending?col:"rgba(255,255,255,.65)";
+     c.lineWidth=pending?3:1;c.stroke()
+   });c.lineWidth=1;c.textAlign="left"}
 };
 
 /* — blow — */
 SC_.blow={spaceBlows:true,cam:camH,scene:sceneH,inset:true,
- enter(){shop(true);const lv=LEVELS[G.lv];this.lv=lv;this.pos=0;this.mar=0;this.ending=0;this.coachText="";
+ enter(){shop(true);const lv=LEVELS[G.lv];this.lv=lv;this.pos=0;this.mar=0;this.coachText="";this.leaving=false;
    crumb(`No. ${lv.i+1} · ${lv.name} · ${partLabel(G.part)}`);say(`<span id="coach"></span>`);
    acts(`<button class="btn big" data-hold="blow" type="button">Blow<kbd>hold Space</kbd></button><button class="btn" data-hold="hole" type="button">Glory hole<kbd>hold G</kbd></button><button class="btn" data-hold="marver" type="button">Marver<kbd>hold M</kbd></button>${MIC.allowed()?`<button class="btn" data-act="mic" type="button">Use the microphone<kbd>optional</kbd></button>`:""}<button class="btn main" data-act="crack" id="bCrack" type="button">Crack off<kbd>Enter</kbd></button>`);
+   this.puffTime=0;this.held=false;this.lifting=false;G.turnImpulse=0;lastArrow=null;
    A.set(.35,0);insetPrepare(lv,G.done,G.part,G.run.recipe);if(MIC.allowed()&&MIC.want)MIC.start();else MIC.label()},
  act(a){if(a==="crack")this.onEnter();if(a==="mic"&&MIC.allowed())MIC.toggle()},
- onEnter(){if(this.ending)return;if(G.train&&(G.train.i<4||G.run.R/G.run.Rt<.94))return;this.ending=.001;A.tone(180,.18,.3);A.noise(.08,.4,2400,.1);A.clink();G._afterCrack=G.part==="foot"?"lip":"anneal"},
+ onEnter(){if(G.train&&(G.train.i<4||G.run.R/G.run.Rt<.94))return;
+   if(this.leaving)return;
+   if(shop3.blowRest.seated){this.leaving=true;acts("");this.lifting=false;return}
+   go("transfer")},
  exit(){MIC.stop();shop3.gob.visible=false;shop3.halo.material.opacity=0;INS.glass=null;if(INS.scene){disposeGroup(INS.scene);INS.scene=null}},
  update(dt){const s=G.run,hold=G.holds;
-   const l=shopLayout(),mY=-2.75;setShopFurniture();
-   if(this.ending){this.ending+=dt;if(this.ending>.9){if(G.train){const back=G.train.returnIndex;G.train=null;go("pick",back);showDialog(`<h2>Well done</h2><p>That is the whole skill: turn, blow, reheat, straighten, crack off. Real pieces can sag, burst and crack, so watch the gauges. Now choose an antique.</p><button class="btn" id="dOk" type="button">Choose an antique to begin</button>`);return}go(G._afterCrack);return}}
-   else{
+   const l=shopLayout(),mY=PLATE_Y;setShopFurniture();
+   if(!this.leaving){
      // Advancing toward a station should not heat or flatten distant glass.
      const prev=shop3.lastG,atFire=shop3.yoke.seated&&prev.x>HOLE_X-.92;
-     const onSteel=Math.abs(prev.z-MAR_Z)<.61&&prev.y<=mY+s.R*hotR/s.Rt+.17;
-     const place=hold.hole&&atFire?"hole":hold.marver&&onSteel?"marver":"air";
-     const turnIn=Math.min(G.turnImpulse,.5);G.turnImpulse=0;
-     MIC.tick(dt);const breath=MIC.active&&!G.blow;simStep(s,dt,{blow:(G.blow||MIC.active)&&!hold.hole&&!hold.marver,k:breath?MIC.k:1,turn:turnIn,place});if(!s.br){s.br=[];s.bt=0}s.bt+=dt;if(s.bt>=.1&&s.br.length<900){s.bt=0;s.br.push(Math.round(clamp(s.p)*99))}if(G.train)trainTick(s,dt,this);if(s.turn<.25||s.sag>.25)NOTE.unlock("turn");if(s.T<790||s.T>1130)NOTE.unlock("range");if(s.tn<.62)NOTE.unlock("wall");if(place==="marver")NOTE.unlock("marver");if(place==="hole")NOTE.unlock("hole");if(s.stress>.2)NOTE.unlock("crack");
+     const m=shopMotion(),home=atBench();
+     const place=m.touch?"marver":hold.hole&&atFire?"hole":"air";
+     const turnIn=clamp(G.turnImpulse,-.5,.5);G.turnImpulse=0;
+     MIC.tick(dt);
+     if(!home)this.puffTime=0;
+     else if(G.blow&&!this.held)this.puffTime=BENCH_PULSE;
+     this.held=G.blow;
+     this.lifting=home&&(G.blow||MIC.active||this.puffTime>0);
+     // Intent raises the pipe. Only the closed lips of the preceding
+     // pose admit new air. Any remaining pressure still vents normally.
+     const blowing=this.lifting&&m.seal===1;
+     const strength=G.blow||this.puffTime>0?1:MIC.k;
+     simStep(s,dt,{blow:blowing,k:strength,turn:turnIn,place,contactR:m.contactR,rollZ:prev.z-MAR_Z});
+     if(blowing)this.puffTime=this.puffTime<=dt+1e-7?0:this.puffTime-dt;
+     if(!s.br){s.br=[];s.bt=0}s.bt+=dt;if(s.bt>=.1-1e-7&&s.br.length<900){s.bt=Math.max(0,s.bt-.1);s.br.push(Math.round(clamp(s.p)*99))}if(G.train)trainTick(s,dt,this);if(s.turn<.25||s.sag>.25)NOTE.unlock("turn");if(s.T<790||s.T>1130)NOTE.unlock("range");if(s.tn<.62)NOTE.unlock("wall");if(place==="marver")NOTE.unlock("marver");if(place==="hole")NOTE.unlock("hole");if(s.stress>.2)NOTE.unlock("crack");
      const blend=-Math.expm1(-dt*7.3);
-     this.pos+=((hold.hole?1:0)-this.pos)*blend;this.mar+=((hold.marver&&!hold.hole?1:0)-this.mar)*blend;A.set(.35+this.pos*.6,s.p);
+     this.pos+=((hold.hole?1:0)-this.pos)*blend;this.mar+=((hold.marver&&!hold.hole?1:0)-this.mar)*blend;A.set(.35+this.pos*.6,s.p,clamp(s.rolled*m.contactR*5/4.6));
      if(s.fail){this.failDialog(s.fail);go("failed");return}this.coach(s)}
    const px=hotR/s.Rt,Rw=s.R*px,x=lerp(l.home.x,l.hole.x+1.9,this.pos),y=l.home.y-this.mar*Math.max(0,l.home.y-mY-Rw);
-   const col=glassColour(s.recipe),wob=reduceMotion?0:Math.sin(s.phase*1.7)*s.sag*.08;
-   placeGob(x,y+wob,0,Rw,s.T,col,{sag:s.sag,lump:s.lump,tn:s.tn,phase:s.phase,seed:hotSeed(this.lv,G.part),skinT:s.skinT,coreT:s.coreT,sectors:s.sectors,bubble:Math.cbrt(clamp(1-(s.R0/s.R)**3)),pressure:s.p,blow:(G.blow||MIC.active)&&!hold.hole&&!hold.marver&&!this.ending,onMarver:this.mar,z:MAR_Z*sstep(0,1,this.mar),snap:true,retract:this.ending*3});
+   const col=glassColour(s.recipe),wob=reduceMotion?0:Math.sin(s.phase*1.7)*s.sag*.08*(1-this.mar);
+   placeGob(x,y+wob,0,Rw,s.T,col,{sag:s.sag,lump:s.lump,tn:s.tn,phase:s.phase,seed:hotSeed(this.lv,G.part),skinT:s.skinT,coreT:s.coreT,sectors:s.sectors,bubble:Math.cbrt(clamp(1-(s.R0/s.R)**3)),pressure:this.leaving?0:s.p,blow:this.lifting,leaving:this.leaving,onMarver:this.mar,z:(MAR_Z+s.rollZ)*(hold.marver&&!hold.hole&&s.place==="marver"?1:sstep(0,1,this.mar))});
+   if(this.leaving&&shop3.blowRest.lower===0){go("transfer");return}
    insetUpdate(s)},
  pulse(){document.querySelectorAll("#acts .pulse").forEach(b=>b.classList.remove("pulse"));const st=G.train&&TRAIN[G.train.i],b=st&&st.btn&&document.querySelector(`[data-hold="${st.btn}"]`);if(b)b.classList.add("pulse")},
  coach(s){if(G.train){const r=s.R/s.Rt,t=TRAIN[G.train.i].t(r);if(G.train.i===4){const c=$("bCrack");if(c)c.classList.toggle("pulse",r>=.975)}if(t!==this.coachText){this.coachText=t;const el=$("coach");if(el)el.innerHTML=L(t);this.pulse()}return}if(this.coachHold&&G.t<this.coachHold)return;let t="";const r=s.R/s.Rt;
    if(s.place==="hole")t=`<em>Reheating.</em> Keep turning.`;
+   else if(shop3.blowRest.lower>0&&(G.holds.hole||G.holds.marver))t=`<em>Lift clear of the rollers.</em> Keep turning.`;
    else if(G.holds.hole)t=`<em>Onto the yoke.</em> Keep turning.`;
+   else if(s.place==="marver"&&s.turn<.1)t=`<b>Steel chills the glass.</b> Turn back and forth to straighten it.`;
    else if(s.place==="marver")t=`<em>Rolling on the marver.</em> It straightens the sag and chills the skin.`;
+   else if(shop3.blowRest.column.visible&&!atBench()&&!G.holds.marver)t=`<em>Settle onto the rollers.</em> Hold Blow to start at the lips.`;
+   else if(!atBench()&&!G.holds.marver)t="Returning to the bench. Hold Blow to start at the lips.";
    else if(s.stress>.25)t=`<b>Stiff and stressed.</b> Stop blowing and reheat before it cracks.`;
-   else if(s.sag>.55)t=`<b>It is sliding off centre.</b> Turn faster, or hold M to roll it on the marver.`;
+   else if(s.sag>.55)t=`<b>It is sliding off centre.</b> Turn faster, or hold M and keep turning on the steel.`;
    else if(s.T<790)t=`<b>Too cold to move.</b> Hold G to reheat in the glory hole.`;
    else if(s.turn<.25)t=`<b>Keep turning.</b> ${matchMedia("(pointer:coarse)").matches?"Swipe back and forth anywhere on the picture.":"Move the mouse, or alternate the arrow keys."}`;
    else if(s.T>1130)t=`<b>Very soft.</b> It runs and thins quickly here.`;
@@ -3129,9 +3733,11 @@ SC_.blow={spaceBlows:true,cam:camH,scene:sceneH,inset:true,
  failDialog(f){NOTE.unlock(f==="burst"?"wall":f==="crack"?"crack":"turn");G.failMsg={drip:["It slid off the pipe.","Hot glass is liquid. Without constant turning it sags and falls to the floor. Keep the pipe moving, and roll it straight on the marver."],
    burst:["It blew out.","The wall became too thin for the air inside. Wall thickness comes from how much glass you gathered, so gather more or stop earlier."],
    crack:["It cracked on the pipe.","Glass below about 730 °C is no longer workable. Blowing into stiff glass or plunging it cold into the fire stresses it until it fails."]}[f]},
- draw(c){const s=G.run,l=shopLayout(),home=new THREE.Vector3(l.home.x,l.home.y,0);
+ draw(c){const s=G.run,l=shopLayout(),rest=shop3.blowRest;
+   const home=rest.column.visible?shop3.lastG:new THREE.Vector3(l.home.x,l.home.y,0);
    /* caliper ring, drawn in true screen scale */
-   const a=toScreen(home,camH),b=toScreen(home.clone().addScaledVector(l.right,hotR),camH),rp=Math.hypot(b.x-a.x,b.y-a.y),al=1-clamp(Math.max(this.pos*3+this.mar*3,Math.hypot(shop3.lastG.x,shop3.lastG.z)*1.25));
+   const a=toScreen(home,camH),b=toScreen(home.clone().addScaledVector(l.right,hotR),camH),rp=Math.hypot(b.x-a.x,b.y-a.y);
+   const al=rest.column.visible?sstep(.2,1,rest.lower):1-clamp(Math.max(this.pos*3+this.mar*3,Math.hypot(shop3.lastG.x,shop3.lastG.z)*1.25));
    c.save();c.globalAlpha=al;c.setLineDash([6,6]);c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=1.4;c.beginPath();c.arc(a.x,a.y,rp,0,7);c.stroke();c.setLineDash([]);
    c.strokeStyle="#c9ccd0";c.lineWidth=3;c.beginPath();c.moveTo(a.x,a.y-rp*1.3);c.lineTo(a.x,a.y-rp-2);c.stroke();c.beginPath();c.moveTo(a.x,a.y+rp+2);c.lineTo(a.x,a.y+rp*1.16);c.stroke();
    const r=s.R/s.Rt;c.fillStyle=r>1.03?"#ffb36b":"#efe6da";c.font=`500 ${PORTRAIT?30:20}px Karla,Arial`;c.textAlign="center";c.fillText(`Ø ${(s.R*2).toFixed(1)} / ${(s.Rt*2).toFixed(0)} cm`,a.x,a.y-rp*1.38);c.textAlign="left";c.restore();
@@ -3157,7 +3763,7 @@ SC_.failed={cam:camH,scene:sceneH,
    this.fx.position.copy(shop3.lastG);sceneH.add(this.fx);
    this.light=shop3.gobL.intensity;this.origin=shop3.gobL.position.clone();
    const p=this.fx.position;
-   this.ground=(Math.abs(p.z-MAR_Z)<2&&Math.abs(p.x-.2)<3.7?-2.75:FLOOR)-p.y;
+   this.ground=(Math.abs(p.x-TABLE_X)<3.7&&[MAR_Z,FRIT_Z].some(z=>Math.abs(p.z-z)<2)?PLATE_Y:FLOOR)-p.y;
    this.mat=new THREE.MeshStandardMaterial({color:shop3.hotMat.color,emissive:shop3.hotMat.emissive,
      emissiveMap:shop3.streak,roughness:cold?.2:.29,metalness:0,side:THREE.DoubleSide,toneMapped:false});
    this.heat=shop3.hotMat.emissiveIntensity;this.mat.emissiveIntensity=this.heat;
@@ -3292,14 +3898,144 @@ SC_.failed={cam:camH,scene:sceneH,
  }
 };
 
+/* — Lower onto rollers, take the weight, then separate the irons. — */
+function catchGlass(R,load){
+  const {cradle,stem,sleeve,band,bed}=shop3.rest,g=shop3.gob;
+  const p=g.geometry.attributes.position,point=V3(),half=Math.max(.54,R*.88);
+  let seat=Infinity;
+  // Fit the lined V to the turned glass, including its lean and low spots.
+  for(let i=0;i<p.count;i++){
+    point.fromBufferAttribute(p,i).applyQuaternion(g.quaternion);
+    if(Math.abs(point.x)<half&&Math.abs(point.z)<half)
+      seat=Math.min(seat,point.y-PAD_SLOPE*Math.abs(point.z));
+  }
+  const height=seat-(1-load)*.48;
+  cradle.scale.set(half,half,half);cradle.position.y=height;
+  const length=Math.max(.08,height-.27*half-bed);
+  stem.scale.y=length;stem.position.y=bed+.5*length;
+  sleeve.scale.y=band.scale.y=Math.min(1,length);
+  sleeve.position.y=bed+.45*sleeve.scale.y;band.position.y=bed+.79*sleeve.scale.y;
+}
+SC_.transfer={cam:camH,scene:sceneH,
+ enter(){
+   shop(true);acts("");$("bRoom").hidden=true;A.set(.34,0);
+   this.age=0;this.ready=this.split=this.fire=false;this.caption="";
+   const R=hotR*G.run.R/G.run.Rt;
+   this.bowl=G.part==="foot"&&!G.train;
+   // A cut to the finishing bench avoids sweeping a loaded iron sideways
+   // through the yoke. Lower the pipe vertically into its bearings.
+   const q=this.station=BREAK_AT.clone(),b=shop3.rest;
+   shop3.motion=null;shopMotion().path=q.clone();shop3.yoke.seated=false;
+   b.stand.visible=true;
+   b.rests[0].rest.position.x=-(1.26*R+1.96);
+   b.rests[1].rest.position.x=R+2.18;
+   b.rests[1].rest.visible=this.bowl;
+   for(const part of [b.stem,b.sleeve,b.band,b.cradle])part.visible=!this.bowl;
+   if(this.bowl){
+     const rod=this.rod=new THREE.Group();shop3.rig.add(rod);rod.visible=false;
+     this.steel=new THREE.Mesh(new THREE.CylinderGeometry(PIPE_R,PIPE_R,1,24),shop3.pipe.material);
+     this.button=new THREE.Mesh(new THREE.SphereGeometry(1,24,14),new THREE.MeshStandardMaterial({
+       color:0x471907,emissive:0xff7a1d,roughness:.24,toneMapped:false}));
+     rod.add(this.steel,this.button);
+   }
+   this.update(0)
+ },
+ update(dt){
+   const s=G.run,R=s.R*hotR/s.Rt,m=shopMotion(),q=this.station,b=shop3.rest;
+   this.age+=dt;
+   const t=this.age*(reduceMotion?1.55:1);
+   if(t>=(this.bowl?3.06:1.89)){
+     if(G.train){const back=G.train.returnIndex;G.train=null;go("pick",back);showDialog(`<h2>Well done</h2><p>That is the whole skill: turn, blow, reheat, straighten, crack off. Real pieces can sag, burst and crack, so watch the gauges. Now choose an antique.</p><button class="btn" id="dOk" type="button">Choose an antique to begin</button>`);return}
+     if(this.bowl){go("lip");G.sn.update(0)}else go("anneal");
+     return
+   }
+   this.ready=reduceMotion||t>=.38;
+   const seat=reduceMotion?+(t>.56):sstep(.38,.89,t);
+   const load=reduceMotion?seat:sstep(.89,1.12,t);
+   if(!this.split&&t>=1.26){
+     this.split=true;A.tone(180,.18,.3);A.noise(.08,.4,2400,.1);A.clink()
+   }
+   const pull=reduceMotion?+this.split:sstep(1.26,1.73,t);
+   if(this.bowl&&!this.fire&&t>=1.92){
+     // Cut on the turning glass to the same grip and yoke as the first heat.
+     this.fire=true;b.stand.visible=false;m.path=V3(HOLE_X-(reduceMotion?.05:.34),0,0);A.set(.86,0)
+   }
+   const fire=this.fire,caption=LANG+(fire?"fire":this.bowl?"take":"rest");
+   if(caption!==this.caption){
+     this.caption=caption;
+     say(fire?"<em>Back to the fire.</em> The rim softens as the punty turns.":
+       this.bowl?"<em>Transfer.</em> The pipe rests on rollers. The punty takes the weight before the tap.":
+       "<em>Crack off.</em> The padded cradle takes the weight before the tap.")
+   }
+   const heat=fire?sstep(1.92,2.85,t):0;
+   const feed=reduceMotion?.26:sstep(1.92,2.44,t)-sstep(2.64,3.06,t);
+   const phase=s.phase+(reduceMotion?0:.85*(this.bowl?t:Math.min(t,.89))),g=shop3.gob;
+   const lift=reduceMotion?0:.74*(1-sstep(0,.38,t));
+   setShopFurniture();g.rotation.set(0,0,0);
+   placeGob(fire?HOLE_X-.34+1.12*feed:q.x,fire?0:q.y+lift,fire?0:q.z,
+     R,lerp(s.T,1000,heat),glassColour(s.recipe),{
+       sag:s.sag,lump:s.lump,tn:s.tn,phase,seed:hotSeed(LEVELS[G.lv],G.part),
+       skinT:lerp(s.skinT,1050,heat),coreT:lerp(s.coreT,930,heat),sectors:s.sectors,
+       bubble:Math.cbrt(clamp(1-(s.R0/s.R)**3)),retract:fire?0:1.12*pull,level:!fire
+     });
+   if(fire){
+     shop3.pipe.visible=shop3.collar.visible=false;
+     shapeGlass(shop3.gobGeo,"bowl",{R:R*1.12,rimW:.3,lump:s.lump,seed:hotSeed(LEVELS[G.lv],"foot"),...glassMemory(s,"bowl"),phase});
+     g.rotateX(Math.PI);
+     const a=shop3.gobGeo.attributes;
+     for(let i=0;i<a.color.count;i++){
+       const e=heat*sstep(.08,.67,a.position.getY(i)/R);
+       a.color.array[3*i]+=.13*e;a.color.array[3*i+1]+=.34*e;a.color.array[3*i+2]+=.24*e
+     }
+     a.color.needsUpdate=true
+   }
+   if(this.bowl){
+     const d=UPV.clone().applyQuaternion(shop3.pipe.quaternion).multiplyScalar(fire?-1:1);
+     const pole=V3().fromBufferAttribute(shop3.gobGeo.attributes.position,(NU+1)*(NV-1)).applyQuaternion(g.quaternion);
+     const end=pole.dot(d)+.125-.075*load+1.18*(1-seat);
+     this.rod.visible=true;this.rod.position.copy(g.position).addScaledVector(d,end);
+     this.rod.quaternion.setFromUnitVectors(UPV,d);this.rod.rotateY(phase);
+     // While the pipe lowers, the second iron is already resting opposite.
+     if(!fire)this.rod.position.y=q.y;
+     const length=fire?PIPE_L+R*1.2-end:PIPE_L;
+     this.steel.position.y=.5*length;this.steel.scale.y=length;
+     this.button.scale.set(.219+.09*load,.202-.057*load,.219+.09*load);
+     this.button.material.emissiveIntensity=.97-.56*load;
+   }else catchGlass(R,load);
+   if(!fire)for(const head of b.rests)for(const wheel of head.wheels){
+     wheel.rotation.order="ZXY";wheel.rotation.y=-PIPE_R/ROLL_R*phase;
+   }
+   const aim=fire?V3(HOLE_X-.8,.16,0):q.clone().add(V3(this.bowl?-.2:-.93,-.85,0));
+   const dir=fire?V3(-1.31,.23,1):V3(-.22,.21,1);
+   const span=Math.max(8.8,2.6*R+5.87);
+   const dist=fire?Math.max(18,18.6/camH.aspect):Math.max(12.8,R*4.55+5,span*1.93/camH.aspect);
+   camH.position.copy(aim).addScaledVector(dir.normalize(),dist);camH.lookAt(aim);camH.updateMatrixWorld();
+   sceneH.fog.near=dist+6;sceneH.fog.far=dist+64
+ },
+ exit(){
+   shop3.rest.stand.visible=false;
+   if(this.rod){
+     this.rod.removeFromParent();this.steel.geometry.dispose();this.button.geometry.dispose();this.button.material.dispose();
+     this.steel=this.button=this.rod=null;
+   }
+   shop3.gob.rotation.set(0,0,Math.PI/2);shop3.gob.visible=false;shop3.halo.material.opacity=0;
+   shop3.pipe.visible=shop3.collar.visible=true;shop3.rig.position.z=0;
+   shop3.motion=null;shop3.yoke.seated=false;shop3.lastG.set(0,0,0);shop3.gobL.intensity=0;
+   A.set(0,0)
+ }
+};
+
+
 /* — opening the lip for the feet — */
 SC_.lip={spaceBlows:true,cam:camH,scene:sceneH,
  enter(){shop(true);const lv=LEVELS[G.lv];this.lv=lv;this.rim=.3;shop3.rig.position.z=MAR_Z;shop3.lastG.set(0,.2,MAR_Z);this.target=(lv.baseW/lv.footR)*1.04*G.run.Rt/G.run.R;
-   say((NOTE.unlock("lip"),0)||`<em>Open the lip.</em> Hold <b>Spread the rim</b> to open the hot glass with the jacks. Stop where the figure's base will sit: between the two marks.`);
-   acts(`<button class="btn big" data-hold="blow" type="button">Spread the rim<kbd>hold Space</kbd></button><button class="btn main" data-act="ok" type="button">Done<kbd>Enter</kbd></button>`);A.set(.5,0);shop3.pipe.visible=false;shop3.collar.visible=false;shop3.post.visible=true;shop3.jacks.forEach(j=>j.visible=true)},
+   NOTE.unlock("lip");
+   const small="The glass will spread into a shallow bowl under the stone. Keep it or gather again.";
+   say(this.target>1?"<em>This bowl is small.</em> "+small:`<em>Open the lip.</em> Hold <b>Spread the rim</b> to open the hot glass with the jacks. Stop where the figure's base will sit: between the two marks.`);
+   acts(`<button class="btn big" data-hold="blow" type="button">Spread the rim<kbd>hold Space</kbd></button><button class="btn main" data-act="ok" type="button">Done<kbd>Enter</kbd></button>`+(this.target>1?'<button type="button" class="btn" data-act="regather">Gather again</button>':""));A.set(.5,0);shop3.pipe.visible=false;shop3.collar.visible=false;shop3.post.visible=true;shop3.jacks.forEach(j=>j.visible=true)},
  exit(){shop3.pipe.visible=true;shop3.collar.visible=true;shop3.post.visible=false;shop3.gob.visible=false;shop3.halo.material.opacity=0;shop3.jacks.forEach(j=>j.visible=false);shop3.gob.rotation.set(0,0,Math.PI/2)},
- act(a){if(a==="ok")this.onEnter()},
- onEnter(){G.rimW=this.rim;A.clink();G.rimErr=clamp(Math.abs(this.rim-this.target)/.3);go("anneal")},
+ act(a){if(a==="ok")this.onEnter();if(a==="regather")go("gather")},
+ onEnter(){G.rimW=this.rim;A.clink();G.rimErr=clamp(Math.abs(this.rim-this.target)/.3);go("contact")},
  update(dt){if(G.blow)this.rim=Math.min(1,this.rim+dt*.16);const s=G.run,l=shopLayout();setShopFurniture();
    const R=s.R*(hotR*1.12/s.Rt);shapeGlass(shop3.gobGeo,"bowl",{R,rimW:this.rim,lump:s.lump,seed:this.lv.seed+1,...glassMemory(s,"bowl")});
    const g=shop3.gob,gy=.2,gp=new THREE.Vector3(0,gy,0);g.rotation.z=0;g.position.copy(gp);g.rotation.y=G.t*.9;g.visible=true;
@@ -3309,17 +4045,174 @@ SC_.lip={spaceBlows:true,cam:camH,scene:sceneH,
    const ry=gy+R*.64;this.ry=ry;this.R=R;const grip=new THREE.Vector3(-5.2,ry+1.7,.2);
    shop3.jacks.forEach((j,i)=>{const d=i?1:-1,tip=new THREE.Vector3(0,ry+.05,0).addScaledVector(l.right,d*(this.rim*R+.05));limb(j,grip,tip);j.scale.y=grip.distanceTo(tip)});
    holdJacks(grip)},
- draw(c){const l=shopLayout();[-1,1].forEach(d=>{const q=new THREE.Vector3(0,this.ry,MAR_Z).addScaledVector(l.right,d*this.target*this.R),a=toScreen(q.clone().add(new THREE.Vector3(0,-.3,0)),camH),b=toScreen(q.clone().add(new THREE.Vector3(0,.32,0)),camH);c.strokeStyle="#ffe9c8";c.lineWidth=2;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()})}
+ draw(c){if(this.target>1)return;const l=shopLayout();[-1,1].forEach(d=>{const q=new THREE.Vector3(0,this.ry,MAR_Z).addScaledVector(l.right,d*this.target*this.R),a=toScreen(q.clone().add(new THREE.Vector3(0,-.3,0)),camH),b=toScreen(q.clone().add(new THREE.Vector3(0,.32,0)),camH);c.strokeStyle="#ffe9c8";c.lineWidth=2;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()})}
 };
+
+/* — the moment of contact · every sculpture with a glass base — */
+$("studyPick").onchange=e=>contactStudy(Number(e.target.value));
+function bowlRecord(s){
+  return {br:packBreath(s.br),phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,
+    sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,rimW:G.rimW};
+}
+function contactStudy(index=LEVELS.findIndex(l=>l.id==="dragonguanyin")){
+  if(!LEVELS[index]?.parts.foot)return;
+  G.lv=index;G.part="foot";G.done={};G.train=null;G.drag=0;
+  const lv=LEVELS[G.lv],p=lv.parts.foot;
+  // A prepared study has no invented breath and never writes to the collection.
+  const s=G.run=newRun(lv,G.part,1,{...p.recipe});
+  s.R=s.Rt;s.phase=1.8;s.tn=1;s.sag=.036;s.lump=.045;
+  G.rimW=1.04*lv.baseW/lv.footR;
+  go("contact",true);
+}
+SC_.contact={orbit:true,cam:camG,scene:sceneG,
+ enter(demo){
+   this.demo=demo===true;this.lv=LEVELS[G.lv];this.r=bowlRecord(G.run);
+   this.full=this.demo;this.choice=null;this.first=null;this.latest=null;
+   this.duration=7.5*clamp(Math.pow(this.r.tn,.21),.86,1.22);
+   const assembly={...G.done,foot:this.r};
+   // A study shows the other glass parts at their intended size. This local
+   // display never earns glass, changes a score or skips a workshop step.
+   if(this.demo)for(const part of ["head","hand"]){
+     const p=this.lv.parts[part];
+     if(p)assembly[part]={rRatio:1,tn:1,sag:0,lump:0,recipe:p.recipe};
+   }
+   this.w=buildWork(this.lv,assembly,{fit:false});
+   const w=this.w,R=w.bowlR;this.seat=stoneSeat(w.bowl,this.lv,this.r);
+   this.gap=.55*R;this.light=new THREE.PointLight(0xff8339,0,3.9*R,2);
+   this.light.position.set(0,R*1.57,.54*R);w.root.add(this.light);
+   galleryMode();setStage([w.root,makePlinth(Math.max(w.width*1.46,R*3.1))]);
+   document.body.classList.add("contact");$("bRoom").hidden=true;
+   crumb("Second Breath   ·   "+this.lv.name);
+   this.picker();
+   G.yaw=.39;this.restHeight=w.height;this.state="ready";this.elapsed=0;
+   this.position(0,this.gap);this.warm(this.demo?0:1);this.controls();this.camera();
+ },
+ picker(){
+   if(!this.demo)return;
+   const select=$("studyPick");
+   select.setAttribute("aria-label",L("Choose a sculpture"));
+   select.replaceChildren();
+   for(const lv of LEVELS)if(lv.parts.foot){
+     select.add(new Option(L("No. "+(lv.i+1)+" · "+lv.name),lv.i,false,lv===this.lv));
+   }
+   select.hidden=false;
+ },
+ position(depth,space){
+   const w=this.w;
+   const ySeat=pressBowl(w.bowl,this.seat,depth,this.r);
+   w.bowl.position.y=-w.bowl.geometry.boundingBox.min.y;
+   const support=w.bowl.position.y+ySeat;
+   const y=this.lv.bottom*S3+support+space,dy=y-w.body.position.y;
+   for(const mesh of [w.body,w.headM,w.orb,w.extra,...w.handsM])if(mesh)mesh.position.y+=dy;
+   w.body.position.y=y;
+   w.ports[3].y=support-w.body.position.y;
+   w.ports[3].w=w.bowlR*(1+.13*depth);
+ },
+ warm(h){
+   const w=this.w,mat=w.bowl.material;
+   mat.emissive.setRGB(.86*h,.16*h*h,.012*h);mat.emissiveIntensity=1;
+   this.light.intensity=h*w.bowlR*w.bowlR*2.8;
+   if(w.caus)w.caus.material.opacity=.64-.34*h;
+ },
+ controls(){
+   const ready=this.state==="ready",cool=this.state==="cool",done=this.state==="rest";
+   const btn=(a,t,main=false)=>'<button type="button" class="btn'+(main?' main':'')+'" data-act="'+a+'">'+t+'</button>';
+   const view=btn("view",this.full?"See the rim":"Whole figure");
+   const leave=this.demo?btn("game","Full game"):"";
+   if(ready){
+     say("<em>When glass meets stone</em><br>Watch the rim lose its glow. Choose when to lower the stone.");
+     acts(btn("cool","Begin cooling",true)+view+leave);
+   }else if(cool){
+     say('<span class="heat-track"><i></i></span><span id="rimState" aria-live="polite"></span>');
+     acts(btn("place","Lower the stone",true)+view);
+     this.feedback();
+   }else if(done){
+     const take=t=>'<button type="button" data-act="'+t+'" aria-pressed="'+(this.choice===this[t])+'">'+(t==="first"?"First fit":"Latest fit")+'</button>';
+     const compare=this.first!==this.latest?'<div class="mini takes" role="group" aria-label="Compare versions">'+take("first")+take("latest")+'</div>':"";
+     say(this.choice.time<.32?"<em>Still soft.</em> The stone settles deep. The shoulder spreads.":this.choice.time<.72?"<em>Giving way.</em> The low edges leave their impression.":"<em>Almost cold.</em> The rim holds the stone just inside the opening.");
+     acts(compare+btn("retry","Try again",true)+view+(this.demo?btn("make","Blow your own")+leave:btn("keep","Keep this fit")));
+   }else{say("<em>The weight settles.</em>");acts("")}
+ },
+ feedback(){
+   const e=$("rimState");if(!e)return;
+   const hint=this.elapsed<.32?"Soft glass":this.elapsed<.72?"Cooling glass":this.elapsed<1?"Firming rim":"The rim is firm";
+   if(e.textContent!==L(hint))e.textContent=L(hint);
+   e.previousElementSibling.firstElementChild.style.transform="scaleX("+(1-this.elapsed)+")";
+ },
+ act(a){
+   if(a==="game"&&this.demo){go("title");return}
+   if(a==="make"&&this.demo){go("intro",G.lv);return}
+   if(a==="view"){this.full=!this.full;this.controls();this.camera();return}
+   if((a==="cool"&&this.state==="ready")||(a==="retry"&&this.state==="rest")){
+     if(this.state==="ready")this.full=false;
+     this.state="cool";this.elapsed=0;this.position(0,this.gap);this.warm(1);
+     this.controls();this.camera();A.set(.19,0);return;
+   }
+   if(a==="place"&&this.state==="cool"){
+     this.state="settle";this.anim=0;this.touched=false;
+     this.latest=this.choice={time:this.elapsed,depth:bowlDepth(this.r,this.elapsed)};
+     if(!this.first)this.first=this.choice;
+     this.controls();return
+   }
+   if(this.state!=="rest")return;
+   if((a==="first"||a==="latest")&&this[a]){
+     this.choice=this[a];this.position(this.choice.depth,0);this.controls();
+   }
+   if(a==="keep"&&!this.demo){G.run.imprint={...this.choice};go("anneal")}
+ },
+ camera(){
+   const R=this.w.bowlR;
+   // Reserve the comparison controls before contact so the composition never
+   // jumps while the stone settles or when a second version becomes available.
+   const footer=innerWidth<=520?222:174;
+   const fraction=clamp((this.state==="ready"?$("panel").getBoundingClientRect().height+10:footer)/innerHeight,.14,.41);
+   const top=clamp((this.demo&&innerWidth<=740?90:54)/innerHeight,.055,.22);
+   const extent=this.restHeight+R*((this.seat.first+.91)*this.seat.height-1.48)+this.gap;
+   const h=this.full?extent+.35:2.32*R;
+   const width=this.full?Math.max(this.w.frameWidth,2.56*R):2.65*R;
+   const t=Math.tan(camG.fov*Math.PI/360),d=Math.max(h/(1-fraction-top),width/(camG.aspect*.9))/(2*t)+R*.66;
+   const y=(this.full?extent*.5:1.18*R)-(fraction-top)*t*d;
+   camG.position.set(0,y+d*(this.full?.055:.126),d);camG.lookAt(0,y,0);
+   this.w.root.rotation.y=G.yaw;
+ },
+ update(dt){
+   G.drag*=.91;G.yaw+=G.drag*dt*18;
+   if(this.state==="cool"){
+     this.elapsed=Math.min(1,this.elapsed+dt/this.duration);
+     const h=1-sstep(0,1,this.elapsed);this.warm(h);this.feedback();A.set(.19*h,0);
+   }else if(this.state==="settle"){
+     this.anim+=dt;
+     const t=reduceMotion?1.4:this.anim;
+     const landing=.5,drop=sstep(0,landing,t),sink=1-Math.exp(-Math.max(0,t-landing)*6.2);
+     if(!this.touched&&t>=landing){
+       this.touched=true;A.set(0,0);
+       A.noise(.24,.09,420+920*this.elapsed);A.tone(114+202*this.elapsed,.32,.09);
+     }
+     const done=t>=1.4;
+     this.position(this.choice.depth*(done?1:sink),this.gap*(1-drop));
+     this.warm((1-sstep(0,1,this.elapsed))*(1-sstep(.36,1.4,t)));
+     if(done){this.state="rest";this.controls()}
+   }
+   this.camera();
+ },
+ exit(){$("studyPick").hidden=true;document.body.classList.remove("contact");this.w?.root.remove(this.light);this.seat=null;this.w=null;A.set(0,0)}
+};
+addEventListener("keydown",e=>{
+  if(G.scene!=="contact"||!$("dialog").hidden||["BUTTON","SELECT"].includes(e.target?.tagName)||e.repeat)return;
+  if(e.code==="Space"||e.key==="Enter"){
+    e.preventDefault();G.blow=false;
+    const s=SC_.contact;s.act(s.state==="ready"?"cool":s.state==="rest"?"retry":"place");
+  }else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();G.drag=0;G.yaw+=e.key==="ArrowLeft"?-.14:.14}
+});
 
 /* — annealing: heat leaves, colour arrives, the room gets light — */
 SC_.anneal={cam:camG,scene:sceneG,
  enter(){shop(true);const lv=LEVELS[G.lv];this.lv=lv;const s=G.run;this.dur=reduceMotion?1.2:4.4;
    const sc=scoreRun(s,lv,G.part,G.part==="foot"?(G.rimErr||0):0);
-   const r={br:packBreath(s.br),phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,score:sc,rimW:G.part==="foot"?G.rimW:undefined};G.done[G.part]=r;this.r=r;
+   const r={br:packBreath(s.br),phase:s.phase,sectors:setGlass(s.sectors),R:s.R,rRatio:s.R/s.Rt,sag:s.sag,lump:s.lump,tn:s.tn,recipe:s.recipe,score:sc,rimW:G.part==="foot"?G.rimW:undefined};if(G.part==="foot"&&s.imprint)r.imprint={...s.imprint};G.done[G.part]=r;this.r=r;
    A.set(.12,0);say((NOTE.unlock("anneal"),0)||`<em>In the annealer.</em> Held near 480 °C, then cooled for twelve hours so the stress leaves the glass.`);
-   const p=lv.parts[G.part],col=glassColour(r.recipe),R=G.part==="head"?(lv.headR||70)*S3*r.rRatio:G.part==="hand"?(lv.handR||50)*S3*r.rRatio*1.5:(lv.footR||120)*S3*r.rRatio,kind=G.part==="foot"?"bowl":"orb";
-   const m=makeGlass(kind,col,p.matte,{R,rimW:r.rimW,...glassMemory(r,kind),lump:r.lump,tn:r.tn,seed:hotSeed(lv,G.part)});const foot=this.footShade=restGlass(m,R);m.material.emissive=new THREE.Color(0);this.m=m;this.R=R;
+   const p=lv.parts[G.part],col=glassColour(r.recipe),R=G.part==="head"?(lv.headR||70)*S3*r.rRatio:G.part==="hand"?(lv.handR||50)*S3*r.rRatio*1.5:bowlRadius(lv,r),kind=G.part==="foot"?"bowl":"orb";
+   const m=makeGlass(kind,col,p.matte,{R,rimW:r.rimW,...glassMemory(r,kind),lump:r.lump,tn:r.tn,seed:hotSeed(lv,G.part)});if(r.imprint)pressBowl(m,stoneSeat(m,lv,r),r.imprint.depth,r);const foot=this.footShade=restGlass(m,R);m.material.emissive=new THREE.Color(0);this.m=m;this.R=R;
    setStage([m,makePlinth(R*2.6),foot]);if(col.op<.55)stageG.add(caustic(col,R))},
  update(dt){const k=clamp(G.t/this.dur),e=sstep(.12,.92,k),T=lerp(900,320,sstep(0,.75,k)),glow=sstep(600,900,T);
    dim(lerp(.03,1,e));sceneG.background=col3(mix([10,8,7],GALLERY_BG,e));sceneG.fog.color.copy(sceneG.background);
@@ -3356,9 +4249,11 @@ function accidentOf(res){let best=null;const see=(sev,name,line)=>{if(sev>0&&(!b
   return best}
 function stampDraw(c,x,y,r){c.save();c.translate(x,y);c.rotate(.1);c.strokeStyle="#a8261d";c.fillStyle="#a8261d";c.lineWidth=Math.max(2,r*.12);c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.font=`${r*1.15}px "Noto Serif SC","Songti SC",serif`;c.textAlign="center";c.textBaseline="middle";c.fillText("偶",0,1);c.textBaseline="alphabetic";c.textAlign="left";c.restore()}
 function grade(total){return total>=.86?3:total>=.66?2:total>=.42?1:0}
-function verdict(res){const bad=[];for(const r of Object.values(res)){const s=r.score;if(s.size<.6)bad.push(r.rRatio>1?"The glass is too large for the figure.":"The glass is too small for the figure.");if(s.col<.6)bad.push("The colour has drifted from the chip.");if(s.round<.6)bad.push("It has slumped to one side.");if(s.even<.6)bad.push("The wall is lumpy.");if(s.wall<.6)bad.push(r.tn<1?"The wall came out thin.":"The wall came out heavy.")}return[...new Set(bad)].slice(0,2)}
+function verdict(res){const bad=[];for(const r of Object.values(res)){const s=r.score;if(s.size<.6)bad.push(r.rRatio>1?"The glass is too large for the figure.":r===res.foot?"The small gather spread into a shallow bowl.":"The glass is too small for the figure.");if(s.col<.6)bad.push("The colour has drifted from the chip.");if(s.round<.6)bad.push("It has slumped to one side.");if(s.even<.6)bad.push("The wall is lumpy.");if(s.wall<.6)bad.push(r.tn<1?"The wall came out thin.":"The wall came out heavy.")}return[...new Set(bad)].slice(0,2)}
 function totalOf(res){const v=Object.values(res);return v.reduce((a,r)=>a+r.score.total,0)/v.length}
-function plaque(lv,res){const hcm=Math.round((lv.bottom-lv.neckY)*lv.cmpx+(res.head?res.head.R*1.7:lv.neckY*lv.cmpx)+(res.foot?res.foot.R*1.52:0)),w=Math.round(Math.max(res.foot?res.foot.R*2:lv.baseW*2*lv.cmpx,res.head?res.head.R*2:0));
+function plaque(lv,res){
+  const footRadius=res.foot?lv.parts.foot.r*bowlRadius(lv,res.foot)/(lv.footR*S3):0;
+  const hcm=Math.round((lv.bottom-lv.neckY)*lv.cmpx+(res.head?res.head.R*1.7:lv.neckY*lv.cmpx)+(res.foot?footRadius*1.52:0)),w=Math.round(Math.max(res.foot?footRadius*2:lv.baseW*2*lv.cmpx,res.head?res.head.R*2:0));
   const acc=accidentOf(res);return{title:`Second Breath No. ${lv.i+1}${acc?`, “${acc.name}”`:""}, ${new Date().getFullYear()}`,mat:`${lv.dims}, blown glass`,dim:`${hcm} × ${w} × ${w} cm`}}
 SC_.reveal={orbit:true,cam:camG,scene:sceneG,
  enter(){
@@ -3374,20 +4269,20 @@ SC_.reveal={orbit:true,cam:camG,scene:sceneG,
    this.views=[w.orb,...(w.handsM||[]),w.bowl].filter(Boolean);
  },
  controls(focus){
+   const shown=displayedTake(G.saved[this.lv.id]).res===this.res;
+   const compare=this.takes.length<2?"":`<div class="mini takes" role="group" aria-label="Compare versions">`+
+     this.takes.map((t,k)=>`<button type="button" data-act="take-${k}" aria-pressed="${k===this.index}">${t.label}</button>`).join("")+
+     `<button type="button" class="exhibit" aria-live="polite" data-act="exhibit" aria-disabled="${shown}">${shown?"On display":"Exhibit this"}</button></div>`;
    if(this.detail>=0){
      say("");
      const more=this.views.length>1?'<button class="btn" type="button" data-act="detail-next">Next detail</button>':"";
-     acts(more+'<button class="btn main" type="button" data-act="full">Full sculpture</button>');
+     acts(compare+more+'<button class="btn main" type="button" data-act="full">Full sculpture</button>');
      document.querySelector(focus==="detail-next"?'#acts [data-act="detail-next"]':'#acts [data-act="full"]')?.focus({preventScroll:true});
      return;
    }
    const lines=verdict(this.res),good=this.n===3?"The glass sits as though it had always been there.":this.n===2?"The curator nods. It holds.":this.n===1?"It stands, but the curator is frowning.":"Every slip left a mark.";
    say(this.acc?`<em>A happy accident: ${this.acc.name}.</em> ${this.acc.line} <span style="opacity:.7">${DRAG_HINT}</span>`:`<em>${good}</em> ${lines.join(" ")}${this.seq.some(s=>s.own)?" It glows with the breath you blew into it.":""} <span style="opacity:.7">${DRAG_HINT}</span>`);
    const allDone=LEVELS.every(l=>G.saved[l.id]);
-   const shown=displayedTake(G.saved[this.lv.id]).res===this.res;
-   const compare=this.takes.length<2?"":`<div class="mini takes" role="group" aria-label="Compare versions">`+
-     this.takes.map((t,k)=>`<button type="button" data-act="take-${k}" aria-pressed="${k===this.index}">${t.label}</button>`).join("")+
-     `<button type="button" class="exhibit" aria-live="polite" data-act="exhibit" aria-disabled="${shown}">${shown?"On display":"Exhibit this"}</button></div>`;
    acts(compare+`<button class="btn inspect" type="button" data-act="inspect">Inspect glass</button><button class="btn" data-act="card" type="button">Save the card</button><button class="btn" data-act="again" type="button">Blow it again</button>`+`<button class="btn${allDone?"":" main"}" data-act="next" type="button">Choose another</button>`+(allDone?`<button class="btn main" data-act="room" type="button">Walk into the room</button>`:""));
    if(focus)document.querySelector(`#acts [data-act="${focus}"]`)?.focus({preventScroll:true});
  },
@@ -3443,11 +4338,20 @@ SC_.room={orbit:true,cam:camG,scene:sceneG,
  enter(){galleryMode();crumb("The room");A.set(0,0);this.ready=false;this.items=[];setStage([]);{const i=G.saved[(LEVELS[G.lv]||{}).id]?G.lv:Math.max(0,LEVELS.findIndex(l=>G.saved[l.id]));this.px=(i-(LEVELS.length-1)/2)*7}
    const n=Object.keys(G.saved).length;say(n?`<em>${n} of ${LEVELS.length} pieces on their plinths.</em> <span style="opacity:.7">Drag to walk along the row.</span>`:`<em>The room is empty.</em> Break something first.`);
    acts(`<button class="btn main" data-act="back" type="button">${n<LEVELS.length?"Keep working":"Back to the antiques"}</button>`);
-   const self=this,list=LEVELS.slice();let i=0;this.gap=7;this.span=(list.length-1)*this.gap;
+   const self=this,list=LEVELS.slice();let i=0;this.gap=Math.max(7,...list.map(l=>{
+     const take=displayedTake(G.saved[l.id]);
+     return take?buildPlW(l,take.res)+.45:0;
+   }));this.px*=this.gap/7;this.span=(list.length-1)*this.gap;
    (function step(){if(G.scene!=="room")return;if(i>=list.length){self.ready=true;return}const lv=list[i],idx=i++,x=(idx-(list.length-1)/2)*self.gap,saved=displayedTake(G.saved[lv.id]);
      const pl=makePlinth(saved?Math.max(buildPlW(lv,saved.res),2.4):2.6);pl.position.x=x;stageG.add(pl);
      if(saved){const w=buildWork(lv,saved.res);w.root.position.x=x;stageG.add(w.root);self.items.push({lv,w,x,saved,seq:breathSeq(saved.res)})}else{const w=buildWork(lv,{},{mount:false});[w.body,w.extra,w.headM,w.footM].forEach(m=>{if(m){m.material=waitMat;m.castShadow=false}});const add=(r,X,Y,Z,c)=>{const g=ghostMesh(new THREE.SphereGeometry(r,32,20),c,.2);g.position.set(X,Y,Z);w.root.add(g)};
-       if(lv.parts.head)add(w.headR,(lv.hx-240)*S3,w.neckY+w.headR*.72,lv.hz||0,lv.parts.head.col);if(lv.parts.foot)add(w.footR*.94,0,w.footR*.9,0,lv.parts.foot.col);if(lv.hands)lv.hands.forEach(q=>add(w.handR,q[0],lv.bottom*S3+w.y0+q[1]-8.5,q[2],lv.parts.hand.col));w.root.position.x=x;stageG.add(w.root);self.items.push({lv,x,wait:w})}setTimeout(step,10)})()},
+       if(lv.parts.foot){
+         const guide=bowlGuide(lv,.2),dy=guide.userData.support-w.y0;
+         guide.position.add(stoneOutline(lv).centre);
+         for(const mesh of [w.body,w.headM,w.extra])if(mesh)mesh.position.y+=dy;
+         w.y0+=dy;w.neckY+=dy;w.root.add(guide);
+       }
+       if(lv.parts.head)add(w.headR,(lv.hx-240)*S3,w.neckY+w.headR*.72,lv.hz||0,lv.parts.head.col);if(lv.hands)lv.hands.forEach(q=>add(w.handR,q[0],lv.bottom*S3+w.y0+q[1]-8.5,q[2],lv.parts.hand.col));w.root.position.x=x;stageG.add(w.root);self.items.push({lv,x,wait:w})}setTimeout(step,10)})()},
  act(a){if(a==="back"){const i=LEVELS.findIndex(l=>!G.saved[l.id]);go("pick",i<0?0:i)}},
  update(dt){G.drag*=.9;this.px=clamp(this.px-G.drag*dt*60,-this.span/2,this.span/2);
    const t=Math.tan(camG.fov*Math.PI/360),d=PORTRAIT?37:38;camG.position.set(this.px,4.4,d);camG.lookAt(this.px,PORTRAIT?2.9:3.5,0);
@@ -3455,7 +4359,7 @@ SC_.room={orbit:true,cam:camG,scene:sceneG,
  draw(c){if(!this.ready){c.fillStyle="#55595c";c.font="15px Karla,Arial";c.textAlign="center";c.fillText("Hanging the room…",W/2,H*.4);c.textAlign="left";return}
    for(const it of this.items){const s=toScreen(new THREE.Vector3(it.x,-.45,1.2),camG);if(s.x<-40||s.x>W+40)continue;c.textAlign="center";c.fillStyle="#2b2d2f";c.font=`italic ${PORTRAIT?30:18}px Cormorant,Georgia,serif`;c.fillText(`No. ${it.lv.i+1}`,s.x,s.y);if(it.saved){c.textAlign="left";sealDraw(c,s.x,s.y+(PORTRAIT?34:20),grade(it.saved.total),PORTRAIT?20:11)}else{c.fillStyle="#5b6064";c.font=`${PORTRAIT?21:12.5}px Karla,Arial`;c.fillText("Still waiting",s.x,s.y+(PORTRAIT?32:18))}c.textAlign="left"}}
 };
-function buildPlW(lv,res){return Math.max(res.foot?(lv.footR*S3*res.foot.rRatio)*2.4:0,getStatue(lv).body.hw*2.4)}
+function buildPlW(lv,res){return Math.max(res.foot?bowlRadius(lv,res.foot)*2.4:0,getStatue(lv).body.hw*2.4)}
 
 /* ───── dialogs ───── */
 let dialogDone=null;
@@ -3474,7 +4378,7 @@ const artistPage=()=>showDialog(`<h2>Qi Zhuo <span lang="zh">齐倬</span></h2>
 <button class="btn" id="dOk" type="button">Back to the fire</button>`);
 function applyLang(){document.documentElement.lang=LANG==="zh"?"zh-Hans":"en";const B=$("bLang");B.textContent=LANG==="zh"?"EN":"中文";B.lang=LANG==="zh"?"en":"zh-Hans";
   for(const n of document.querySelectorAll("#title h1,#title p,#title .btn,#topbtns .ghost")){if(n.id==="bLang"||n.id==="bSound")continue;if(!n.dataset.en)n.dataset.en=n.textContent;n.textContent=L(n.dataset.en)}
-  document.querySelector("#title .cn").textContent=LANG==="zh"?"Second Breath":"第二口气";A.label();$("say").innerHTML=L(RAW.say);$("acts").innerHTML=L(RAW.acts);$("crumb").textContent=L(RAW.crumb);if(G.sn){G.sn.coachText="";if(G.sn.describe&&G.scene==="pick")G.sn.describe();if(G.scene==="gather"||G.scene==="blow"||G.scene==="lip"){const lv=LEVELS[G.lv];if(lv&&G.part)drawSketch(lv,G.part,G.done);crumb(`No. ${lv.i+1} · ${lv.name} · ${partLabel(G.part)}`)}}}
+  document.querySelector("#title .cn").textContent=LANG==="zh"?"Second Breath":"第二口气";A.label();$("say").innerHTML=L(RAW.say);$("acts").innerHTML=L(RAW.acts);$("crumb").textContent=L(RAW.crumb);if(G.sn){G.sn.coachText="";if(G.scene==="color")$("bMelt").disabled=!!G.sn.queue.length;if(G.scene==="gather")$("bNext").disabled=G.sn.mass<=.2;if(G.scene==="contact"){G.sn.picker();if(G.sn.state==="cool")G.sn.feedback()}if(G.sn.describe&&G.scene==="pick")G.sn.describe();if(G.scene==="gather"||G.scene==="blow"||G.scene==="lip"){const lv=LEVELS[G.lv];if(lv&&G.part)drawSketch(lv,G.part,G.done);crumb(`No. ${lv.i+1} · ${lv.name} · ${partLabel(G.part)}`)}}}
 $("bLang").onclick=()=>{LANG=LANG==="zh"?"en":"zh";try{localStorage.setItem("sb2.lang",LANG)}catch(_){}closeDialog();applyLang()};
 $("bArtist").onclick=artistPage;$("bNote").onclick=()=>{A.unlock();NOTE.open()};$("toast").onclick=()=>NOTE.open();$("bTrain").onclick=()=>{A.unlock();$("title").hidden=true;startTraining()};$("bArtist2").onclick=artistPage;
 $("bView").onclick=()=>{
@@ -3498,7 +4402,7 @@ function howTo(i){showDialog(`<h2>At the bench</h2>
 <li><b>Blow.</b> Hold the Blow button, or Space. Short breaths near the end. On a phone, swipe with one finger and hold Blow with another.</li>${MIC.allowed()?`
 <li><b>Or use your own breath.</b> Optional: at the bench, press Use the microphone and blow into it. Nothing is recorded or sent anywhere.</li>`:""}
 <li><b>Reheat.</b> Hold G, or the Glory hole button. Glass stiffens fast, and blowing cools it faster.</li>
-<li><b>Straighten.</b> Hold M, or the Marver button, to roll out a sag. It chills the glass.</li>
+<li><b>Straighten.</b> Hold M or Marver and turn back and forth to straighten the glass. Resting on steel chills it.</li>
 <li><b>Crack off.</b> Press Enter, or the button, when the bubble fills the dotted caliper.</li></ul>
 <p class="small">The chalk sketch on the floor shows the figure and the shape you are blowing. The small study card shows it in true colour.</p>
 <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dTry" type="button">Try a practice bubble</button><button class="btn" id="dOk" type="button">Go to the gallery</button></div>`,()=>go("pick",i));$("dTry").onclick=()=>{dialogDone=null;$("dialog").hidden=true;$("title").hidden=true;startTraining(i)}}
@@ -3514,6 +4418,6 @@ function loop(now){
   if(G.sn&&G.sn.draw)G.sn.draw(ctx);
   requestAnimationFrame(loop)}
 window.__sb={NOTE,TRAIN,startTraining,MIC,A,shop3,shopLayout,camH,camG,G,LEVELS,simStep,newRun,scoreRun,go,getStatue,glassColour,colourMatch,FRITS,renderer};
-if(renderer){shop3.gob.visible=false;paintStreak(glassColour({}));applyLang();say("Bringing the antiques up from storage…");loadScans().then(()=>{say("");go("title");requestAnimationFrame(loop)}).catch(e=>{say("The scans could not be loaded in this browser. Try a current version of Chrome, Safari or Firefox.");console.error(e)})}
+if(renderer){shop3.gob.visible=false;paintStreak(glassColour({}));applyLang();say("Bringing the antiques up from storage…");loadScans().then(()=>{say("");if(location.hash==="#glass-and-stone"||document.documentElement.hasAttribute("data-study"))contactStudy();else go("title");requestAnimationFrame(loop)}).catch(e=>{say("The scans could not be loaded in this browser. Try a current version of Chrome, Safari or Firefox.");console.error(e)})}
 else{say("This game needs WebGL, and this browser has it switched off. Turn on hardware acceleration and reload.")}
 </script>

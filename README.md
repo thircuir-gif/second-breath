@@ -4,13 +4,25 @@ A browser game by Jeremie Thircuir, made for the artist Qi Zhuo (齐倬) after h
 
 An antique breaks in its gallery. You gather molten glass, colour it, and blow the sphere that takes the place of what was lost. The finished glass glows with the rhythm of the breath you blew into it.
 
-This is the glass study development branch. The [original online game](https://claude.ai/artifact/Fw7HTe3h8BJGVGa32GLy2h) is a separate build.
+This branch includes the full game and a study of how glass fits against stone.
 
 Use **Begin** to enter the gallery. **The Stargazer** is the sixteenth sculpture, after **The Cosmic Buddha**. Choose **Read the label** for the history of the marble figure, then **Choose this one**. Aim for a five-centimetre sphere with one scoop of cobalt and one of opal. The artist figure in the hot shop is a hand-shaped interpretation of Qi Zhuo.
 
-Choose **Practice** for a first look at the hot shop. During blowing, choose **Side view** or press **V** to see the grip, shoulders and mouth up close. The same control returns to **Workshop view**. Move the mouse or swipe to turn the pipe. Hold **Space** to blow, **G** to reheat and **M** to roll the glass on the steel table. Give the glass time to reach each station. The touch buttons perform the same actions.
+Choose **Practice** for a first look at the hot shop. During blowing, choose **Side view** or press **V** to see the grip, shoulders and mouth up close. The same control returns to **Workshop view**. Move the mouse or swipe to turn the pipe. Hold **Space** to blow, **G** to reheat and **M** to reach the steel table. Keep turning on the steel to straighten the glass. A stationary touch cools one side. A tap at the bench gives a short breath once the lips seal. Hold through the return from the furnace to blow as soon as the pipe is in position. Give the glass time to reach each station. The touch buttons perform the same actions.
 
-When the finished work appears, choose **Inspect glass** to see how the glass meets the stone. Drag or use the left and right arrows to turn. Choose **Next detail** for another glass part and **Full sculpture** to return. The artist’s breath survives as a line and a glow. See [the studio notes](GLASS-ROADMAP.md) for offline packaging and tests.
+Try **Guanyin on a dragon throne** and gather enough glass for the base. The blowpipe settles onto a separate yoke as you reach the blowing station. Watch the rollers tilt as you raise the mouthpiece in **Side view**. Keep turning. Qi Zhuo lifts the pipe clear before moving on. With a light gather, as for **Hermanubis**, he blows freehand.
+
+The colour bench sits by the jars. The marver has its own clean steel table across the aisle. Choose **Crack off** to lower the blowpipe onto rollers. For a bowl, a second iron called a punty takes the glass back to the fire. For a head or hand, a padded cradle takes the weight before the pipe pulls away. The transfer happens automatically.
+
+When the finished work appears, choose **Inspect glass** to see how the glass meets the stone. Drag or use the left and right arrows to turn. Choose **Next detail** for another glass part and **Full sculpture** to return. A recorded breath returns as a line and a glow. An unblown piece remains still. See [the studio notes](GLASS-ROADMAP.md) for offline packaging and tests.
+
+## When glass meets stone
+
+For any sculpture with a glass base (Nos. 3–15), spread the rim with the jacks, choose **Begin cooling**, then **Lower the stone**. A hot bowl spreads as the stone settles. A cool rim holds it higher. Drag to turn the join. Use **Try again** and compare **First fit** with **Latest fit**. Choose **Keep this fit** to carry the selected profile through annealing and finish any remaining parts.
+
+To practise with a prepared bowl, choose **Try the fit** in the gallery. Use the sculpture menu at the top to switch works. The other glass parts appear at the intended size. This preview leaves the collection alone. **Blow your own** starts the selected sculpture in the workshop. **Full game** returns to the title.
+
+Add `#glass-and-stone` to the game URL to start with Guanyin. To package an offline copy of the full game, run `node tools/pack.cjs node_modules/three game.html` with Three.js 0.160.0 and a fresh filename. Add `--study` to start in the preview.
 
 ## Run it
 
